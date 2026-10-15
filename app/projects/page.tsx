@@ -1,67 +1,117 @@
-import Link from 'next/link';
-import { projectStories } from '../lib/caseStudies';
-import { caseStudyContent, portfolioContent } from '../lib/portfolio';
+import type { Metadata } from 'next';
+import Button from '../components/ui/Button';
+import Chip from '../components/ui/Chip';
+import Container from '../components/ui/Container';
+import Section from '../components/ui/Section';
+import SectionHeader from '../components/ui/SectionHeader';
+import ScrollReveal from '../components/ScrollReveal';
+import ProjectsExplorer from '../components/projects/ProjectsExplorer';
+import type { ProjectCardData } from '../components/projects/ProjectCard';
+import {
+  filterProjects,
+  getConceptProjects,
+  getFeaturedProjects,
+  projectFilters,
+  type Project,
+} from '../lib/projects';
+
+export const metadata: Metadata = {
+  title: 'Projects | Le Hoang Thien',
+  description:
+    'Case studies of the production platforms Le Hoang Thien has built, with the engineering decisions behind each one.',
+};
+
+function toCard(p: Project): ProjectCardData {
+  return {
+    id: p.id,
+    title: p.title,
+    tagline: p.story.tagline,
+    impact: p.story.impact,
+    tech: p.story.tech ?? [],
+    metrics: p.metrics.map(({ key, label, compact }) => ({ key, label, compact })),
+    live: p.story.links?.live,
+  };
+}
 
 export default function ProjectsPage() {
-  const getStory = (id: string) => projectStories[id as keyof typeof projectStories] as (typeof projectStories)[keyof typeof projectStories] & {
-    skills?: string[];
-    tech?: string[];
-  };
+  const cards = getFeaturedProjects().map(toCard);
+  const groups = Object.fromEntries(
+    projectFilters.map((f) => [f, filterProjects(f).map((p) => p.id)]),
+  );
+  const concepts = getConceptProjects();
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#0f172a_0%,_#020617_45%,_#01030a_100%)] px-6 py-12 text-slate-100">
-      <section className="mx-auto flex max-w-6xl flex-col gap-10">
-        <div className="space-y-4">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Projects</p>
-          <h1 className="text-4xl font-semibold text-white md:text-5xl">Featured case studies</h1>
-          <p className="max-w-2xl text-slate-300">The portfolio uses the existing Phase 3 drafts as the source of truth for featured work.</p>
-        </div>
+    <main>
+      <Section className="pb-8 md:pb-10 lg:pb-12">
+        <Container>
+          <SectionHeader
+            as="h1"
+            eyebrow="Projects"
+            title="Case studies"
+            description="Products I have built end to end, and the engineering decisions behind them."
+          />
+        </Container>
+      </Section>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {caseStudyContent.projects.map((project) => (
-            <article key={project.id} className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/30">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm uppercase tracking-[0.3em] text-cyan-200">{project.status}</p>
-                <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.35em] text-cyan-100">Case Study</span>
-              </div>
-              <h2 className="mt-4 text-2xl font-semibold text-white">{project.title}</h2>
-              <div className="mt-2 text-sm text-slate-300">
-                <div className="flex gap-2 flex-wrap">
-                  {(getStory(project.id)?.skills || []).map((s) => (
-                    <span key={s} className="rounded-full border border-slate-700 bg-slate-950/70 px-2 py-1 text-[11px] text-slate-200">{s}</span>
-                  ))}
-                </div>
-                <div className="mt-2 flex gap-2 flex-wrap">
-                  {(getStory(project.id)?.tech || []).map((t) => (
-                    <span key={t} className="rounded-full border border-slate-700 bg-slate-950/60 px-2 py-1 text-[11px] text-slate-300">{t}</span>
-                  ))}
-                </div>
-              </div>
-              <ul className="mt-5 space-y-2 text-sm text-slate-300">
-                {Object.entries(project.metrics).slice(0, 4).map(([key, value]) => (
-                  <li key={key} className="flex items-center justify-between border-b border-slate-800 pb-2 last:border-b-0 last:pb-0">
-                    <span className="capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
-                    <strong className="text-cyan-100">{String(value)}</strong>
+      <Section aria-labelledby="case-studies-heading" className="pt-0 md:pt-0 lg:pt-0">
+        <Container>
+          <h2 id="case-studies-heading" className="sr-only">
+            Case studies
+          </h2>
+          <ProjectsExplorer
+            filters={projectFilters}
+            projects={cards}
+            groups={groups}
+            defaultFilter={projectFilters[0]}
+          />
+        </Container>
+      </Section>
+
+      {concepts.length > 0 ? (
+        <Section aria-labelledby="concept-heading" className="pt-0 md:pt-0 lg:pt-0">
+          <Container>
+            <ScrollReveal>
+              <h2 id="concept-heading" className="sr-only">
+                Concept
+              </h2>
+              <ul className="grid gap-6">
+                {concepts.map((p) => (
+                  <li
+                    key={p.id}
+                    className="rounded-2xl border border-dashed border-line bg-surface-2 p-6 md:p-7"
+                  >
+                    <Chip tone="accent" mono>
+                      Concept
+                    </Chip>
+                    <h3 className="mt-4 text-h4">{p.title}</h3>
+                    <p className="mt-1 text-body-s text-muted">{p.story.tagline}</p>
+                    <p className="mt-4 max-w-2xl text-body text-muted">
+                      This is an idea still taking shape, not a finished case study.
+                    </p>
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={`/projects/${project.id}`} className="inline-flex rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-400/20">
-                  Open case study
-                </Link>
-                {(() => {
-                  const story = projectStories[project.id as keyof typeof projectStories] as
-                    | (typeof projectStories)[keyof typeof projectStories] & { links?: { live?: string } }
-                    | undefined;
-                  return story?.links ? (
-                    <a href={story.links.live} target="_blank" rel="noreferrer" className="inline-flex rounded-full border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm text-slate-100 hover:border-cyan-400/60 hover:bg-slate-800">Open live</a>
-                  ) : null;
-                })()}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+            </ScrollReveal>
+          </Container>
+        </Section>
+      ) : null}
+
+      <Section tone="muted" aria-labelledby="projects-contact-heading">
+        <Container>
+          <ScrollReveal>
+            <SectionHeader
+              id="projects-contact-heading"
+              title="Working on something similar?"
+              description="I am happy to talk through the details behind any of these projects."
+              action={
+                <Button href="/contact" size="lg">
+                  Contact
+                </Button>
+              }
+            />
+          </ScrollReveal>
+        </Container>
+      </Section>
     </main>
   );
 }
