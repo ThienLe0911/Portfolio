@@ -1,10 +1,59 @@
+import Link from 'next/link';
+import { profile } from '../lib/cv';
+import { GithubIcon, LinkedInIcon, MailIcon } from './icons';
+import { navLinks } from './navigation';
+import Container from './ui/Container';
+
+const contacts = [
+  { label: 'Email', href: `mailto:${profile.email}`, icon: <MailIcon size={18} /> },
+  { label: 'LinkedIn', href: profile.linkedin, icon: <LinkedInIcon size={18} /> },
+  { label: 'GitHub', href: profile.github, icon: <GithubIcon size={18} /> },
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950/90 text-slate-300">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-sm md:flex-row md:items-center md:justify-between">
-        <p>© 2026 Le Hoang Thien</p>
-        <p className="text-slate-400">Portfolio built with Next.js, TypeScript, and TailwindCSS.</p>
-      </div>
+    <footer className="border-t border-line bg-surface">
+      <Container className="py-10 md:py-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-xs">
+            <p className="font-heading text-body font-semibold text-fg">{profile.name}</p>
+            <p className="mt-1 text-body-s text-muted">
+              {profile.title} · {profile.yearsLabel}
+            </p>
+          </div>
+
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[44px] items-center text-body-s text-muted transition-colors duration-fast ease-primary hover:text-fg"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            {contacts.map((c) => (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-body-s text-muted transition-colors duration-fast ease-primary hover:text-fg"
+                >
+                  {c.icon}
+                  {c.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="mt-8 border-t border-line pt-6 text-caption text-muted">
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+      </Container>
     </footer>
   );
 }
