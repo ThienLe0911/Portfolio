@@ -1,24 +1,26 @@
 # Phase 2 — Hero (English, Variant A)
 
-## Headline
-Le Hoang Thien — Product-Focused Engineer Designing Reliable Systems at Scale
+## Role label
+Fullstack Developer · 4 yrs
 
-## Subheadline (choose one)
-- I combine product thinking with engineering rigor to turn ideas into reliable, scalable products.
-- Driving discovery, architecture, and execution to deliver measurable user impact.
+## Headline
+Fullstack Developer designing reliable systems at scale
+
+## Subheadline
+Four years building and optimizing web and mobile products — from checkout and identity flows to internal platforms — with React, Next.js, Node.js and Flutter.
 
 ## CTAs
 - Primary: View Projects
-- Secondary: Download Resume (PDF)
+- Secondary: Download Resume
 
 ## Microcopy
-Resume (PDF) — Full summary of experience, technologies, and project outcomes.
+Resume (PDF) — experience, skills and project outcomes.
 
 ## Image
 - Avatar: Docs/info/avatar.png
-- Alt text: "Portrait of Le Hoang Thien — Product-Focused Engineer"
+- Alt text: "Portrait of Le Hoang Thien — Fullstack Developer"
 
 ## Notes for implementation
 - Provide `headline`, `subheadline`, `primaryCTA`, and `secondaryCTA` as content keys for easy swapping.
-- Primary CTA should link to the Projects section; secondary CTA should download `Docs/info/resume.pdf` (or the resume file present in `Docs/info`).
+- Primary CTA should link to the Projects section; secondary CTA should download `/resume/Le-Hoang-Thien-Fullstack-Developer.pdf` (served from `public/resume`).
 - Keep the hero layout minimal and let dev handle responsive stacking for mobile.

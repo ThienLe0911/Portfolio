@@ -1,33 +1,121 @@
-import { portfolioContent } from '../lib/portfolio';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ScrollReveal from '../components/ScrollReveal';
+import { ArrowRightIcon } from '../components/icons';
+import Button from '../components/ui/Button';
+import Card from '../components/ui/Card';
+import Container from '../components/ui/Container';
+import { cx } from '../components/ui/cx';
+import Section from '../components/ui/Section';
+import SectionHeader from '../components/ui/SectionHeader';
+import { education } from '../lib/cv';
+import { getTimeline } from '../lib/timeline';
+
+export const metadata: Metadata = {
+  title: 'Timeline | Le Hoang Thien',
+  description: 'How Le Hoang Thien grew from front-end foundations to owning products end to end.',
+};
 
 export default function TimelinePage() {
-  return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#0f172a_0%,_#020617_45%,_#01030a_100%)] px-6 py-12 text-slate-100">
-      <section className="mx-auto flex max-w-6xl flex-col gap-10">
-        <div className="space-y-4">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Timeline</p>
-          <h1 className="text-4xl font-semibold text-white md:text-5xl">Milestones from the project docs</h1>
-          <p className="max-w-2xl text-slate-300">This timeline is rendered directly from the Phase 2 content bundle to keep the portfolio easy to update.</p>
-        </div>
+  const items = getTimeline();
 
-        <div className="space-y-6">
-          {portfolioContent.timeline.map((item, index) => (
-            <article key={item.id} className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/30">
-              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                <div className="flex gap-4">
-                  <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/10 text-sm font-semibold text-cyan-100 md:flex">{String(index + 1).padStart(2, '0')}</div>
-                  <div>
-                    <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">{item.period ?? item.date ?? 'Milestone'}</p>
-                    <h2 className="mt-2 text-2xl font-semibold text-white">{item.title}</h2>
-                    <p className="mt-3 max-w-3xl text-slate-300">{item.description}</p>
-                  </div>
-                </div>
-                <span className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-sm text-slate-200">{item.slug}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+  return (
+    <main>
+      <Section>
+        <Container>
+          <SectionHeader
+            as="h1"
+            eyebrow="Timeline"
+            title="From front-end foundations to systems thinking"
+            description="The path so far: what I built at each stage and what it taught me."
+          />
+
+          <ol className="mt-12 md:mt-16">
+            {items.map((item, index) => (
+              <li
+                key={item.id}
+                className={cx(
+                  'relative border-l border-line pb-12 pl-6 md:pl-10',
+                  index === items.length - 1 && 'pb-0',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cx(
+                    'absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2',
+                    item.isCurrent ? 'border-accent bg-accent' : 'border-line bg-bg',
+                  )}
+                />
+                <ScrollReveal delay={index * 60}>
+                  <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">{item.period}</p>
+                  <h2 className="mt-2 text-h3">{item.title}</h2>
+                  {item.org ? (
+                    <p className="mt-1 text-body-s font-medium text-fg">
+                      {item.org.company} <span className="text-muted">· {item.org.role}</span>
+                    </p>
+                  ) : null}
+                  <p className="mt-3 max-w-[68ch] text-body text-muted">{item.description}</p>
+
+                  {item.highlights.length > 0 ? (
+                    <ul className="mt-5 max-w-[68ch] space-y-2">
+                      {item.highlights.map((h) => (
+                        <li key={h} className="flex gap-3 text-body-s text-fg">
+                          <span aria-hidden="true" className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
+                  {item.caseStudies.length > 0 ? (
+                    <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-body-s">
+                      <span className="text-muted">Case studies:</span>
+                      {item.caseStudies.map((c) => (
+                        <Link
+                          key={c.slug}
+                          href={`/projects/${c.slug}`}
+                          className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-accent hover:underline"
+                        >
+                          {c.title}
+                          <ArrowRightIcon size={16} />
+                        </Link>
+                      ))}
+                    </p>
+                  ) : null}
+                </ScrollReveal>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+
+      <Section tone="muted" aria-labelledby="education-title">
+        <Container>
+          <SectionHeader id="education-title" eyebrow="Education" title="Where I studied" />
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            {education.map((e) => (
+              <li key={e.school}>
+                <Card className="p-6">
+                  <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">{e.period}</p>
+                  <h3 className="mt-2 text-h4">{e.degree}</h3>
+                  <p className="mt-1 text-body-s text-muted">{e.school}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container className="text-center">
+          <h2 className="text-h2">Want to talk about what I could build with you?</h2>
+          <div className="mt-8 flex justify-center">
+            <Button href="/contact" size="lg">
+              Get in touch
+            </Button>
+          </div>
+        </Container>
+      </Section>
     </main>
   );
 }

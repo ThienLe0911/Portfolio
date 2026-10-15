@@ -6,101 +6,110 @@
     "notes": "Phase 2 content bundle for dev integration"
   },
   "hero": {
-    "headline": "Le Hoang Thien — Product-Focused Engineer Designing Reliable Systems at Scale",
-    "subheadline": "I combine product thinking with engineering rigor to turn ideas into reliable, scalable products.",
+    "role_label": "Fullstack Developer · 4 yrs",
+    "headline": "Fullstack Developer designing reliable systems at scale",
+    "subheadline": "Four years building and optimizing web and mobile products — from checkout and identity flows to internal platforms — with React, Next.js, Node.js and Flutter.",
     "ctas": {
       "primary": {
         "label": "View Projects",
         "href": "/projects"
       },
       "secondary": {
-        "label": "Download Resume (PDF)",
-        "href": "Docs/assets/profile/resume.pdf"
+        "label": "Download Resume",
+        "href": "/resume/Le-Hoang-Thien-Fullstack-Developer.pdf"
       }
     },
-    "microcopy": "Resume (PDF) — Full summary of experience, technologies, and project outcomes.",
+    "microcopy": "Resume (PDF) — experience, skills and project outcomes.",
     "image": {
       "src": "Docs/assets/profile/avatar.png",
-      "alt": "Portrait of Le Hoang Thien — Product-Focused Engineer"
+      "alt": "Portrait of Le Hoang Thien — Fullstack Developer"
     }
   },
   "about": {
-    "short_blurb": "Le Hoang Thien — Product-focused engineer. I design and build impactful products with reliable, scalable architectures.",
+    "short_blurb": "A fullstack developer who started on the front end and grew into owning products end to end — from UI architecture to APIs, data and reliability.",
     "extended_story": [
-      "I blend product thinking with engineering skills to turn ideas into practical solutions. My role is to define architecture and technical decisions that keep products stable and scalable.",
-      "My approach is iterative and data-informed: I start with discovery, validate hypotheses quickly, then design systems aligned with product goals. I prioritize clear trade-offs—reducing complexity where appropriate and investing in reliability where it matters most.",
-      "I have contributed to projects such as myU, MyU ID, Events Platform, and Hung Hau House—covering product discovery, backend architecture, authentication integration, and end-to-end feature delivery. Each project sharpened my ability to choose technical trade-offs that drive product outcomes.",
-      "Currently, I am expanding my expertise in system architecture, observability, and operational reliability. I focus on measuring product success through data and ensuring systems deliver on those commitments."
+      "I started in 2022 as a front-end developer, building enterprise interfaces and learning how a product behaves at scale: reusable components, configuration-driven design, and performance work that cut initial load time in half.",
+      "Since late 2024 I have worked across the whole stack on commerce and internal platforms — ordering and payments, identity and access, real-time content and server-driven mobile screens. Each project taught me to treat reliability as a feature: tracing, caching and clear trade-offs instead of heroics.",
+      "Today I am deepening my grounding in system design, observability and secure identity, aiming to design systems rather than only build features."
     ],
     "engineering_journey": [
-      "Lead product discovery and define success metrics for core features.",
-      "Design backend architecture and APIs for user-facing applications (e.g., myU).",
-      "Build authentication and identity solutions (MyU ID), including SSO integrations.",
-      "Architect event-driven platforms: contract design, data pipelines, and delivery models.",
-      "Deliver full-stack solutions for smaller projects (Hung Hau House), from UI/UX to backend.",
-      "Align engineering choices with product management to prioritize the roadmap by user impact.",
-      "Tech stack: Next.js, TypeScript, Node.js, TailwindCSS, cloud infrastructure.",
-      "Focus areas: observability, testing, performance, and maintainability."
+      "Front-end foundations in enterprise software",
+      "Full-stack ownership of commerce and internal platforms",
+      "Reliability: caching, tracing, rate limiting, indexing",
+      "Next: system design and architecture"
     ]
   },
   "metrics": [
     {
-      "id": "active_users_2026",
-      "label": "Active users (snapshot)",
-      "value": 184908,
+      "id": "users_managed",
+      "label": "Users managed",
+      "value": 223864,
+      "display": "223K+",
       "unit": "users",
-      "description": "Monthly active users across the myU ecosystem (snapshot 2026)."
+      "description": "Registered users on the MyU ID identity platform."
     },
     {
-      "id": "survey_responses_events",
+      "id": "transactions_processed",
+      "label": "Transactions processed",
+      "value": 317084,
+      "display": "317K+",
+      "unit": "transactions",
+      "description": "Transactions processed on the myU commerce platform."
+    },
+    {
+      "id": "survey_responses",
       "label": "Survey responses",
       "value": 270524,
+      "display": "270K+",
       "unit": "responses",
-      "description": "Total survey responses collected across the Events Platform."
+      "description": "Responses collected across 48 events on the Events Platform."
     },
     {
-      "id": "featured_projects",
-      "label": "Featured projects",
+      "id": "years_building",
+      "label": "Years building products",
       "value": 4,
-      "unit": "projects",
-      "description": "Number of featured case studies planned for the portfolio."
+      "display": "4+",
+      "unit": "years",
+      "description": "Professional experience since 2022, from front end to full stack."
     }
   ],
   "timeline": [
     {
-      "id": "events-peak-2026-01-24",
-      "title": "Events Platform — Peak production usage",
-      "date": "2026-01-24",
-      "description": "Dynamic form/survey platform used for large events. 48 events organized; 270,524 survey responses; peak 3,325 responses on 2026-01-24.",
-      "slug": "/projects/events"
+      "id": "growing-toward-architecture",
+      "period": "Now",
+      "title": "Growing toward system design",
+      "description": "Deepening system design, observability, performance engineering and secure identity — the skills that turn feature work into dependable architecture.",
+      "experience": null,
+      "highlights": [],
+      "caseStudies": []
     },
     {
-      "id": "events-high-concurrency-2025-12-01-2026-01-31",
-      "title": "Events Platform — High-concurrency handling & FE features",
-      "period": "Dec 2025 - Jan 2026",
-      "description": "Handled traffic spikes (up to 2,433 responses/hour, 103 responses/minute). Implemented dynamic form builder, Office365 SSO (MSAL), Excel export, and QR check-in.",
-      "slug": "/projects/events"
+      "id": "fullstack-ownership",
+      "period": "Oct 2024 – Present",
+      "title": "Full-stack ownership of commerce and internal platforms",
+      "description": "Owning features end to end across web, mobile and backend: ordering and payments in myU; identity, real-time content and server-driven UI in Ngôi Nhà Hùng Hậu.",
+      "experience": "hunghau",
+      "highlights": [
+        "Integrated MoMo, ZaloPay, VNPay and GHN logistics through APIs and webhooks.",
+        "Cut lock contention and query time at peak traffic with Redis caching, rate limiting and indexing.",
+        "Designed a server-driven UI so mobile screens change without app releases."
+      ],
+      "caseStudies": [
+        "myu",
+        "hung-hau-house"
+      ]
     },
     {
-      "id": "myu-2026-snapshot",
-      "title": "myU — Orders & growth snapshot",
-      "period": "2026 (snapshot)",
-      "description": "Production e-commerce/ticketing site with measurable business impact: total orders and active users. Peak orders/day recorded.",
-      "slug": "/projects/myu"
-    },
-    {
-      "id": "myu-id-auth-platform",
-      "title": "MyU ID — Identity & SSO platform",
-      "period": "Ongoing",
-      "description": "Built OAuth2-based SSO, social login (Google/Facebook/Apple), OTP flows, device management, and structured logging.",
-      "slug": "/projects/myu-id"
-    },
-    {
-      "id": "hung-hau-2026-06-01",
-      "title": "Hung Hau House — Architecture & platform update",
-      "date": "2026-06-01",
-      "description": "Next.js + API + data layer architecture with emphasis on SSR/CSR patterns, auth (MSAL), hydration handling, and performance improvements.",
-      "slug": "/projects/hung-hau-house"
+      "id": "frontend-foundations",
+      "period": "Feb 2022 – Oct 2024",
+      "title": "Front-end foundations in enterprise software",
+      "description": "Built reusable Angular components and responsive UIs for enterprise products, learning how performance and configuration design shape what users feel.",
+      "experience": "dxc",
+      "highlights": [
+        "Cut initial load time by 50% with lazy loading, code splitting and image compression.",
+        "Turned product onboarding into configuration — from about a week to a few hours, with no code changes."
+      ],
+      "caseStudies": []
     }
   ],
   "learning": {
@@ -131,12 +140,12 @@
     "linkedin": "https://www.linkedin.com/in/thien-le-hoang-074313208/",
     "github": "https://github.com/ThienLe0911",
     "email": "lehollo09112000@gmail.com",
-    "resume": "Docs/assets/profile/resume.pdf"
+    "resume": "/resume/Le-Hoang-Thien-Fullstack-Developer.pdf"
   },
   "assets": {
     "profile": {
       "avatar": "Docs/assets/profile/avatar.png",
-      "resume": "Docs/assets/profile/resume.pdf"
+      "resume": "/resume/Le-Hoang-Thien-Fullstack-Developer.pdf"
     },
     "project_covers": {
       "myu": null,

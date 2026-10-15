@@ -4,7 +4,7 @@
 
 Build a premium personal portfolio website for Le Hoang Thien.
 
-The portfolio should present the journey of a Product-Focused Engineer who is evolving toward Software Engineering through real-world product development, system thinking, and engineering growth.
+The portfolio should present the journey of a Fullstack Developer who is evolving toward Software Engineering through real-world product development, system thinking, and engineering growth.
 
 The website is intended to support job applications, recruiter evaluation, and professional presentation.
 
@@ -32,7 +32,7 @@ The website is intended to support job applications, recruiter evaluation, and p
 
 ## Core Statement
 
-Product-Focused Engineer Designing Reliable Systems at Scale
+Fullstack Developer Designing Reliable Systems at Scale
 
 ## Supporting Narrative
 

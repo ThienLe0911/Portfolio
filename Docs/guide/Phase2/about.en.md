@@ -1,28 +1,22 @@
 # Phase 2 — About (English)
 
 ## Short blurb
-Le Hoang Thien — Product-focused engineer. I design and build impactful products with reliable, scalable architectures.
+A fullstack developer who started on the front end and grew into owning products end to end — from UI architecture to APIs, data and reliability.
 
 ## Extended story
 
-I blend product thinking with engineering skills to turn ideas into practical solutions. My role is to define architecture and technical decisions that keep products stable and scalable.
+I started in 2022 as a front-end developer, building enterprise interfaces and learning how a product behaves at scale: reusable components, configuration-driven design, and performance work that cut initial load time in half.
 
-My approach is iterative and data-informed: I start with discovery, validate hypotheses quickly, then design systems aligned with product goals. I prioritize clear trade-offs—reducing complexity where appropriate and investing in reliability where it matters most.
+Since late 2024 I have worked across the whole stack on commerce and internal platforms — ordering and payments, identity and access, real-time content and server-driven mobile screens. Each project taught me to treat reliability as a feature: tracing, caching and clear trade-offs instead of heroics.
 
-I have contributed to projects such as myU, MyU ID, Events Platform, and Hung Hau House—covering product discovery, backend architecture, authentication integration, and end-to-end feature delivery. Each project sharpened my ability to choose technical trade-offs that drive product outcomes.
-
-Currently, I am expanding my expertise in system architecture, observability, and operational reliability. I focus on measuring product success through data and ensuring systems deliver on those commitments.
+Today I am deepening my grounding in system design, observability and secure identity, aiming to design systems rather than only build features.
 
 ## Engineering journey
-- Lead product discovery and define success metrics for core features.
-- Design backend architecture and APIs for user-facing applications (e.g., myU).
-- Build authentication and identity solutions (MyU ID), including SSO integrations.
-- Architect event-driven platforms: contract design, data pipelines, and delivery models.
-- Deliver full-stack solutions for smaller projects (Hung Hau House), from UI/UX to backend.
-- Align engineering choices with product management to prioritize the roadmap by user impact.
-- Tech stack: Next.js, TypeScript, Node.js, TailwindCSS, cloud infrastructure.
-- Focus areas: observability, testing, performance, and maintainability.
+- Front-end foundations in enterprise software
+- Full-stack ownership of commerce and internal platforms
+- Reliability: caching, tracing, rate limiting, indexing
+- Next: system design and architecture
 
 ## CTAs
 - View Projects
-- Download Resume (PDF)
+- Download Resume

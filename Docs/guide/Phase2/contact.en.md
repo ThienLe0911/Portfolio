@@ -6,12 +6,12 @@
 - Email: lehollo09112000@gmail.com
 
 ## Resume
-- Label: Download Resume (PDF)
-- File: Docs/assets/profile/resume.pdf
+- Label: Download Resume
+- File: /resume/Le-Hoang-Thien-Fullstack-Developer.pdf (served from public/resume)
 
 ## Avatar
 - File: Docs/assets/profile/avatar.png
-- Alt text: Portrait of Le Hoang Thien — Product-Focused Engineer
+- Alt text: Portrait of Le Hoang Thien — Fullstack Developer
 
 ## Notes for implementation
 - Open external links in new tab.
