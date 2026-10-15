@@ -95,15 +95,15 @@ export const projectStories: Record<string, ProjectStory> = {
   },
   'face-verification': {
     tagline: 'Optional security module',
-    summary: 'A draft concept for stronger proof-of-presence and trust in sensitive verification flows.',
+    summary: 'A concept for stronger proof-of-presence and trust in sensitive verification flows.',
     categories: [],
     sections: [
       ['Overview', 'Face Verification is positioned as an optional trust layer for user verification scenarios where identity confidence matters.'],
       ['Problem', 'Some flows need better proof-of-presence than a simple credential check. The main challenge is adding security without hurting usability.'],
-      ['Architecture', 'This draft concept relies on a dedicated verification step, secure data flow, and clear separation from the core auth experience.'],
+      ['Architecture', 'The concept relies on a dedicated verification step, secure data flow, and clear separation from the core auth experience.'],
       ['Challenges', 'This module needs extra trust, privacy, and operational safeguards before it should be promoted to a public-facing case study.'],
       ['Trade-offs', 'The approach favors stronger verification and trust at the cost of added complexity and security review.'],
-      ['Results', 'This remains an optional placeholder until the product and security requirements are fully defined.']
+      ['Results', 'This stays a concept until the product and security requirements are fully defined.']
     ]
   }
 };
