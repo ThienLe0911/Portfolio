@@ -82,8 +82,8 @@ export const projectStories: Record<string, ProjectStory> = {
       deeplinkAndroid: 'https://hrm.hexagon.xyz/open-app-android',
     },
     skills: ['Architecture', 'Admin UX', 'Data Flow'],
-    // D6: giữ MSSQL (chủ site xác nhận); thêm Next.js 16, React 19, Socket.IO, AWS S3 theo CV.
-    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Sequelize', 'MSSQL', 'TanStack Query', 'Socket.IO', 'AWS S3'],
+    // D6 (chốt lại 2026-10-16): MySQL, khớp CV; thêm Next.js 16, React 19, Socket.IO, AWS S3 theo CV.
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Sequelize', 'MySQL', 'TanStack Query', 'Socket.IO', 'AWS S3'],
     sections: [
       ['Overview', 'Hung Hau House is an architecture-led platform that blends admin workflows with a modern Next.js app-router implementation. The goal was to keep the product maintainable while delivering better UX and performance.'],
       ['Problem', 'The project needed to support several business modules at once while avoiding hydration mismatch, keeping auth consistent, and balancing SSR and client-side performance.'],

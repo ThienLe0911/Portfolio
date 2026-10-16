@@ -163,7 +163,7 @@ Vision có ưu tiên cao hơn spec, nên các điểm dưới đây **không đ�
 - **D1–D3:** vision docs (File 1, File 2, MasterPlan) cần đồng bộ. Việc này là task riêng T01, trình diff cho user duyệt trước khi sửa.
 - **D3:** dùng 4 metrics của File 2 với "4+ Years". Con số 223K+/317K+/270K+ lấy nguyên từ File 2 (tôi không kiểm chứng được).
 - **D5:** dùng CV mới làm file tải về, nguyên bản. PDF này có số điện thoại nên số sẽ công khai qua file tải; user có thể thay file bất cứ lúc nào (task T02 chỉ đổi đường dẫn).
-- **D6 — đã trả lời (2026-10-15):** Hung Hau House dùng **MSSQL**; myU thêm **Flutter và Edge.js**; Hung Hau House ghi thêm **Next.js 16, React 19, Socket.IO, AWS S3**. Lưu ý: file CV PDF gốc ghi MySQL cho Ngôi Nhà Hùng Hậu, nên PDF và site đang không khớp nhau; user có thể sửa CV nếu muốn đồng nhất.
+- **D6 — đã trả lời (2026-10-15), chốt lại 2026-10-16:** Hung Hau House / Ngôi Nhà Hùng Hậu dùng **MySQL** (lúc đầu user trả lời MSSQL, sau đó đổi; CV PDF vốn ghi MySQL nên nay site và CV khớp nhau); myU thêm **Flutter và Edge.js**; Hung Hau House ghi thêm **Next.js 16, React 19, Socket.IO, AWS S3**.
 - **D4 — lệch khi triển khai (2026-10-15):** route transition làm bằng CSS animation, không dùng `framer-motion` (xem tasks.md, T10). Vẫn không thêm thư viện mới.
 
 **Ghi chú nhỏ (áp dụng theo thứ tự ưu tiên, không cần quyết riêng):**
