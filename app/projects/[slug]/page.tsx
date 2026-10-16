@@ -152,7 +152,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
         ) : null}
 
         <Container className="py-10 md:py-16 lg:py-20">
-          <div className="grid gap-8 lg:grid-cols-[13rem_minmax(0,68ch)] lg:gap-16">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[13rem_minmax(0,68ch)] lg:gap-16">
             <SectionNav items={navItems} />
 
             <div>

@@ -14,8 +14,6 @@ export default function ScrollReveal({
   children: React.ReactNode;
   /** Trễ (ms) để stagger rất ngắn; nên ≤ 120. */
   delay?: number;
-  /** @deprecated Chỉ còn slide-up; tham số giữ để code cũ biên dịch, sẽ gỡ ở T19. */
-  direction?: 'up' | 'left' | 'right' | 'none';
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);

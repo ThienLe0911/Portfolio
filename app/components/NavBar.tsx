@@ -21,7 +21,7 @@ export default function NavBar() {
       <div className="border-b border-line bg-bg/85 backdrop-blur-md">
         <Container>
           <nav aria-label="Primary" className="flex h-16 items-center justify-between gap-6">
-            <Link href="/" className="font-heading text-body font-semibold tracking-tight text-fg">
+            <Link href="/" className="inline-flex min-h-[44px] items-center font-heading text-body font-semibold tracking-tight text-fg">
               {profile.name}
             </Link>
 

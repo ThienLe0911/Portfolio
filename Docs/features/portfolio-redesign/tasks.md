@@ -14,8 +14,12 @@
 | T09 | Xong | drawer qua portal; kiểm 375/768/desktop |
 | T10 | Xong, lệch D4 | route fade bằng CSS, xem ghi chú bên dưới |
 | T18 | Xong | D6 đã trả lời; thêm `role`, `impact`, `categories` |
-| T01, T08 | Chờ duyệt | bản nháp ở [content-proposal.md](content-proposal.md) |
-| T11–T17, T19, T20 | Chưa bắt đầu | T14–T17 chờ commit nền tảng để tạo worktree |
+| T01, T08 | Xong | đã duyệt và áp dụng (content-proposal.md); chỉ `Phase2/plan.md` giữ nguyên có chủ đích |
+| T11–T13 | Xong | Home: 8 section ở `app/components/home/*` |
+| T14, T15, T17 | Xong | giao 3 `dev` song song (worktree), đã merge; T15 sửa thêm lỗi tràn ngang mobile khi tự kiểm |
+| T16 | Xong | `app/lib/timeline.ts` + `/timeline` |
+| T19 | Xong | gỡ `direction` và `engineering_journey`; sửa chữ "draft" ở Face Verification |
+| T20 | Xong, còn mục chưa kiểm | xem báo cáo giai đoạn; chưa chạy Playwright/screenshot đủ 5 route x 4 độ rộng x 2 theme |
 
 **Lệch so với kế hoạch (T10 / D4):** route transition dùng CSS animation thay vì `framer-motion`. Lý do: bản `framer-motion` đặt `opacity:0` inline và phụ thuộc `requestAnimationFrame`; khi frame bị chặn thì nội dung kẹt ẩn. CSS animation không phụ thuộc JS. Reveal theo cuộn vốn đã dùng IntersectionObserver. Hệ quả: `framer-motion` vẫn nằm trong `package.json` nhưng không còn import nào (không đụng `package.json` theo D4).
 
