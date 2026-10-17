@@ -19,7 +19,7 @@ export const projectStories: Record<string, ProjectStory> = {
   myu: {
     tagline: 'E-commerce and order platform',
     summary: 'Built a production-grade commerce platform with strong observability, payment reliability, and scalable module boundaries.',
-    role: 'Full-Stack Developer',
+    role: 'Full-stack Developer',
     impact: '317K+ transactions processed across orders, payments and operations.',
     categories: ['Platform'],
     links: {
@@ -73,7 +73,7 @@ export const projectStories: Record<string, ProjectStory> = {
   'hung-hau-house': {
     tagline: 'Architecture-focused web platform',
     summary: 'Shaped a modern web platform with clear app-router architecture, hybrid SSR/CSR patterns, and dependable auth/data flows.',
-    role: 'Full-Stack Developer',
+    role: 'Full-stack Developer',
     impact: 'A maintainable Next.js foundation with consistent auth and clearer data flow.',
     categories: ['Internal Tools'],
     links: {

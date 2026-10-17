@@ -1,6 +1,6 @@
 # Validation: Portfolio UI Redesign
 
-- **Trạng thái:** kế hoạch kiểm chứng (2026-10-16). Báo cáo kết quả được ghi ở mục "Báo cáo" bên dưới sau khi chạy.
+- **Trạng thái:** đã chạy validate lần 1 (2026-10-16/17). Kết quả ở mục "Báo cáo".
 - **Spec:** [spec.md](spec.md) — D1–D6 đã duyệt. **Tasks:** [tasks.md](tasks.md).
 - **Phân vai:** `reviewer` đối chiếu code với spec (read-only); `qa` chạy kiểm thử thực tế bằng Playwright. Hai bên độc lập với người viết và độc lập với nhau. Không bên nào được sửa code sản phẩm.
 
@@ -39,4 +39,48 @@
 - Màn hình test chuẩn: 360×800, 768×1024, 1024×768, 1440×900; cả hai theme.
 
 ## Báo cáo
-(chưa có)
+
+**Kết luận: đạt có điều kiện.** Không có Blocker. 1 Major đã sửa và kiểm lại; các Minor còn lại và 1 điểm AC-13 chờ user quyết.
+
+### Cách chạy
+- `reviewer` (đọc code, độc lập): đối chiếu `app/**`, dữ liệu và spec.
+- `qa` (Playwright 1.64.1, Chromium, bản `next start`; cài ngoài repo, `package.json` không đổi): 201 test, 196 pass, 5 fail (các lỗi đều là phát hiện thật, xem bên dưới). 80 tổ hợp route × 4 viewport × 2 theme không có console error, không 4xx/5xx ngoài `/projects/nope`. axe-core wcag2a+aa: 0 violation trên 40 lần chạy. `tsc --noEmit` và `next build` sạch.
+- AC-16 do PM kiểm bằng `git diff f4ebb9a..HEAD -- app/lib/caseStudies.ts`.
+
+### Kết quả theo AC
+| AC | Kết quả | Ghi chú |
+|---|---|---|
+| AC-1 Theme | Đạt | 8/8; 0 khung sai theme; storage bị chặn vẫn chạy |
+| AC-2 AA | Đạt | axe 0 violation; token ≥ 6,6:1 (chữ), nền nút 7,8–9,0:1 |
+| AC-3 Font | Đạt | Sora / Manrope / JetBrains Mono; không còn Inter |
+| AC-4 Nav | Đạt (còn 2 Minor) | m-1, m-2 bên dưới |
+| AC-5 Home | Đạt | thứ tự đúng; không emoji/orb/ticker/animation vô hạn |
+| AC-6 | Đạt (Minor) | chính tả vai trò đã thống nhất "Full-stack Developer" ở dữ liệu |
+| AC-7 | Đạt | khớp Phụ lục A; không SĐT trên UI |
+| AC-8 | Đạt | 223K+ / 317K+ / 270K+ / 4+ |
+| AC-9 | Đạt | 1/2 cột; chip lọc đúng; Concept tách khối |
+| AC-10 | Đạt sau sửa | M-1 đã sửa (xem dưới) |
+| AC-11 | Đạt | NOW → Oct 2024 – Present → Feb 2022 – Oct 2024; Education |
+| AC-12 | Đạt | PDF 200 `application/pdf`, tải được từ Nav/Hero/Contact/drawer |
+| AC-13 | Đạt có điều kiện | 1 lần khớp "source of truth" ở case study MyU ID (văn bản kỹ thuật hợp lệ) — chờ user quyết |
+| AC-14 | Đạt | reduced-motion và tắt JS đều hiển thị đủ nội dung |
+| AC-15 | Đạt | 80 ca không cuộn ngang; build/tsc sạch |
+| AC-16 | Đạt | chỉ có thay đổi D6, trường metadata mới (`role`, `impact`, `categories`) và việc gỡ chữ "draft/placeholder" ở Face Verification (ngoài D6, làm để đạt AC-13) |
+
+### Phát hiện và xử lý
+| # | Mức | Phát hiện | Xử lý |
+|---|---|---|---|
+| M-1 | Major | Scroll-spy của anchor nav tô sáng sai mục ở ≥ 768px (dải IntersectionObserver rộng hơn mỗi section) | **Đã sửa**: tính theo vị trí cuộn + khoá ngắn sau khi bấm. Kiểm lại: 6/6 lần bấm đúng (desktop và 360 trên Face Verification), cuộn ở 4 vị trí đúng |
+| m-1 | Minor | `/projects/nope` (404) vẫn đánh dấu "Projects" là active | **Chưa sửa**: cần danh sách slug trong NavBar (client) hoặc cờ not-found; chi phí lớn hơn lợi ích. Ghi nhận |
+| m-2 | Minor | Link "Home" ở footer rộng 37,9px | **Đã sửa** (`min-w-[44px]`) |
+| m-3 | Minor | "Case studies:" ở /timeline xuống dòng lệch ở 360px | **Đã sửa** (nhãn riêng một dòng ở mobile); chưa chụp lại |
+| Minor | Minor | Vai trò viết 3 kiểu (Fullstack / Full-Stack / Full-stack) | **Đã sửa** phần dữ liệu case study → "Full-stack Developer"; nhãn định vị "Fullstack Developer" theo D1 giữ nguyên |
+| AC-13 | Biên | "…a secure, shared source of truth" trong Problem của MyU ID | **Chờ user quyết**: giữ (kỹ thuật hợp lệ) hay đổi từ |
+| i-1 | Info | Hung Hau House không có metrics trên card | Giữ: không có dữ liệu, BR-1 cấm bịa số |
+| i-3 | Info | Viền token light ~1,28:1 < 3:1 (WCAG 1.4.11) | Chỉ ảnh hưởng viền trang trí; chữ/icon bên trong đạt |
+
+### Chưa kiểm
+Lighthouse/hiệu năng (Phase 8), Firefox/WebKit (chỉ Chromium), thiết bị cảm ứng thật. BR-4 (đúng 1 CTA chính) kiểm thủ công: Home có hai nút primary theo FR-5 (hero và CTA cuối trang), các trang còn lại có đúng một. 5 test fail của qa gồm 2 lỗi AC-10 (M-1), 2 lỗi nav (m-1, m-2) và 1 lỗi bố cục timeline; sau sửa chưa chạy lại toàn bộ bộ Playwright, mới kiểm lại M-1 bằng tay.
+
+### Tài liệu kiểm thử
+Bộ test Playwright và 80 ảnh chụp nằm ở thư mục tạm `/private/tmp/claude-501/-Users-thienlehoang-Portfolio/3cb3c147-94af-4757-a055-134e8409d9e9/scratchpad/e2e/` (ngoài repo, có thể mất). Muốn giữ lâu dài cần đưa vào repo và thêm `@playwright/test` làm devDependency; việc này là quyết định của user.

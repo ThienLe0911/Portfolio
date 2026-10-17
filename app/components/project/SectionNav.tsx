@@ -15,6 +15,7 @@ export interface SectionNavItem {
 export default function SectionNav({ items }: { items: SectionNavItem[] }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? '');
   const listRef = useRef<HTMLUListElement>(null);
+  const lockUntil = useRef(0);
   const key = items.map((item) => item.id).join('|');
 
   useEffect(() => {
@@ -23,28 +24,29 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (hash && ids.includes(hash)) setActiveId(hash);
 
-    if (!('IntersectionObserver' in window)) return;
+    // Mục active = mục cuối cùng có đỉnh đã đi qua đường mốc (ngay dưới các thanh sticky).
+    // Chạm đáy trang thì mục cuối cùng active. Sau khi bấm anchor, bỏ qua scroll-spy một lúc
+    // để mục vừa bấm không bị ghi đè trong lúc trang đang cuộn / khi không cuộn tới đỉnh được.
+    const LINE = 160;
+    const update = () => {
+      if (Date.now() < lockUntil.current) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= LINE) current = id;
+      }
+      if (atBottom) current = ids[ids.length - 1];
+      setActiveId(current);
+    };
 
-    // Dải theo dõi: từ dưới thanh sticky tới ~45% chiều cao viewport.
-    // Mục active = mục cuối cùng (theo thứ tự) đang giao với dải này.
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        const current = ids.filter((id) => visible.has(id)).pop();
-        if (current) setActiveId(current);
-      },
-      { rootMargin: '-120px 0px -55% 0px', threshold: 0 },
-    );
-
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    if (!hash) update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [key]);
 
   // Thanh ngang: đưa mục đang xem vào giữa vùng nhìn thấy.
@@ -82,7 +84,10 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={active ? 'true' : undefined}
-                onClick={() => setActiveId(item.id)}
+                onClick={() => {
+                  lockUntil.current = Date.now() + 1000;
+                  setActiveId(item.id);
+                }}
                 className={cx(
                   'inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 text-body-s transition-colors duration-fast ease-primary',
                   'lg:-ml-px lg:w-full lg:rounded-none lg:border-l-2',

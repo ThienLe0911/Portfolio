@@ -69,7 +69,7 @@ export default function TimelinePage() {
 
                   {item.caseStudies.length > 0 ? (
                     <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-body-s">
-                      <span className="text-muted">Case studies:</span>
+                      <span className="w-full text-muted sm:w-auto">Case studies:</span>
                       {item.caseStudies.map((c) => (
                         <Link
                           key={c.slug}
