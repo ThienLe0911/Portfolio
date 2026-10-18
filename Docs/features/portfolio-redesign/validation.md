@@ -40,7 +40,7 @@
 
 ## Báo cáo
 
-**Kết luận: đạt có điều kiện.** Không có Blocker. 1 Major đã sửa và kiểm lại; các Minor còn lại và 1 điểm AC-13 chờ user quyết.
+**Kết luận: đạt.** Không có Blocker. 1 Major đã sửa và kiểm lại. AC-13 được user miễn trừ có chủ đích. Còn 1 Minor đã biết, chưa sửa (m-1).
 
 ### Cách chạy
 - `reviewer` (đọc code, độc lập): đối chiếu `app/**`, dữ liệu và spec.
@@ -62,7 +62,7 @@
 | AC-10 | Đạt sau sửa | M-1 đã sửa (xem dưới) |
 | AC-11 | Đạt | NOW → Oct 2024 – Present → Feb 2022 – Oct 2024; Education |
 | AC-12 | Đạt | PDF 200 `application/pdf`, tải được từ Nav/Hero/Contact/drawer |
-| AC-13 | Đạt có điều kiện | 1 lần khớp "source of truth" ở case study MyU ID (văn bản kỹ thuật hợp lệ) — chờ user quyết |
+| AC-13 | Đạt (có miễn trừ) | 1 lần khớp "source of truth" ở case study MyU ID. **User quyết giữ (2026-10-18)**: MyU ID là nền tảng định danh mà các service khác dùng, nên đây là thuật ngữ kỹ thuật đúng nghĩa, không phải chữ nội bộ |
 | AC-14 | Đạt | reduced-motion và tắt JS đều hiển thị đủ nội dung |
 | AC-15 | Đạt | 80 ca không cuộn ngang; build/tsc sạch |
 | AC-16 | Đạt | chỉ có thay đổi D6, trường metadata mới (`role`, `impact`, `categories`) và việc gỡ chữ "draft/placeholder" ở Face Verification (ngoài D6, làm để đạt AC-13) |
@@ -75,12 +75,12 @@
 | m-2 | Minor | Link "Home" ở footer rộng 37,9px | **Đã sửa** (`min-w-[44px]`) |
 | m-3 | Minor | "Case studies:" ở /timeline xuống dòng lệch ở 360px | **Đã sửa** (nhãn riêng một dòng ở mobile); chưa chụp lại |
 | Minor | Minor | Vai trò viết 3 kiểu (Fullstack / Full-Stack / Full-stack) | **Đã sửa** phần dữ liệu case study → "Full-stack Developer"; nhãn định vị "Fullstack Developer" theo D1 giữ nguyên |
-| AC-13 | Biên | "…a secure, shared source of truth" trong Problem của MyU ID | **Chờ user quyết**: giữ (kỹ thuật hợp lệ) hay đổi từ |
+| AC-13 | Biên | "…a secure, shared source of truth" trong Problem của MyU ID | **User quyết giữ nguyên (2026-10-18)** — miễn trừ có chủ đích |
 | i-1 | Info | Hung Hau House không có metrics trên card | Giữ: không có dữ liệu, BR-1 cấm bịa số |
 | i-3 | Info | Viền token light ~1,28:1 < 3:1 (WCAG 1.4.11) | Chỉ ảnh hưởng viền trang trí; chữ/icon bên trong đạt |
 
 ### Chưa kiểm
-Lighthouse/hiệu năng (Phase 8), Firefox/WebKit (chỉ Chromium), thiết bị cảm ứng thật. BR-4 (đúng 1 CTA chính) kiểm thủ công: Home có hai nút primary theo FR-5 (hero và CTA cuối trang), các trang còn lại có đúng một. 5 test fail của qa gồm 2 lỗi AC-10 (M-1), 2 lỗi nav (m-1, m-2) và 1 lỗi bố cục timeline; sau sửa chưa chạy lại toàn bộ bộ Playwright, mới kiểm lại M-1 bằng tay.
+Lighthouse/hiệu năng (Phase 8), Firefox/WebKit (chỉ Chromium), thiết bị cảm ứng thật. BR-4 (đúng 1 CTA chính) kiểm thủ công: Home có hai nút primary theo FR-5 (hero và CTA cuối trang), các trang còn lại có đúng một. 5 test fail của qa gồm 2 lỗi AC-10 (M-1), 2 lỗi nav (m-1, m-2) và 1 lỗi bố cục timeline; **Chạy lại toàn bộ sau sửa (2026-10-18, `npm run test:e2e`): 200 pass, 0 fail, 1 skipped** (skipped = m-1 `test.fixme`).
 
 ### Tài liệu kiểm thử
-Bộ test Playwright và 80 ảnh chụp nằm ở thư mục tạm `/private/tmp/claude-501/-Users-thienlehoang-Portfolio/3cb3c147-94af-4757-a055-134e8409d9e9/scratchpad/e2e/` (ngoài repo, có thể mất). Muốn giữ lâu dài cần đưa vào repo và thêm `@playwright/test` làm devDependency; việc này là quyết định của user.
+Bộ test Playwright được user cho phép giữ trong repo (2026-10-18): thư mục `e2e/`, devDependencies `@playwright/test` và `@axe-core/playwright`. Chạy bằng `npm run test:e2e` (tự build và khởi động server production ở cổng 3100; dùng server có sẵn bằng `E2E_BASE_URL`). Lỗi m-1 được đánh dấu `test.fixme` trong `e2e/tests/ac4-nav.spec.ts`. Kết quả và ảnh chụp ghi vào `e2e/results/`, `e2e/shots/` (git ignore).
