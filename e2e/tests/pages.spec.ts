@@ -258,7 +258,7 @@ test('AC-12 resume asset 200 application/pdf; Resume buttons Nav/Hero/Contact(/d
   }
   // Contacts
   await go(page, '/contact');
-  const c = await page.evaluate(() => Array.from(document.querySelectorAll('#content a, footer a')).filter((a) => /^(mailto:|https?:)/.test(a.getAttribute('href') || '')).map((a) => ({ t: a.textContent?.trim(), href: a.getAttribute('href'), target: a.target, rel: a.rel, where: a.closest('footer') ? 'footer' : 'main' })));
+  const c = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLAnchorElement>('#content a, footer a')).filter((a) => /^(mailto:|https?:)/.test(a.getAttribute('href') || '')).map((a) => ({ t: a.textContent?.trim(), href: a.getAttribute('href'), target: a.target, rel: a.rel, where: a.closest('footer') ? 'footer' : 'main' })));
   console.log('contact links:', JSON.stringify(c));
   for (const x of c) {
     if (x.href!.startsWith('mailto:')) expect.soft(x.href).toBe('mailto:lehollo09112000@gmail.com');
