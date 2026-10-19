@@ -104,7 +104,7 @@ Approved Metrics
 * 223K+ Users Managed
 * 317K+ Transactions Processed
 * 270K+ Survey Responses
-* 3+ Years Building Products
+* 4+ Years Building Products
 
 Do not display revenue metrics.
 

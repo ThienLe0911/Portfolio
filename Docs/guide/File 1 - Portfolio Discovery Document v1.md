@@ -20,7 +20,7 @@ Instead, it should feel like the story of an engineer evolving from frontend dev
 
 # Positioning Statement
 
-Product-Focused Engineer Designing Reliable Systems at Scale
+Fullstack Developer Designing Reliable Systems at Scale
 
 ---
 
@@ -164,7 +164,7 @@ Became increasingly interested in scalability, architecture, and software engine
 
 Today
 
-Product-Focused Engineer Designing Reliable Systems at Scale
+Fullstack Developer Designing Reliable Systems at Scale
 
 ---
 
