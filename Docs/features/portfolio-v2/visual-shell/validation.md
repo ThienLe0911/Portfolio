@@ -4,8 +4,9 @@
 - **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
 - **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 768×1024, 1024×768, 1440×900; theme light và dark.
 
-## Baseline (T0)
-(chưa chạy)
+## Baseline (T0) — 2026-12-13, nhánh `feat/v2-visual-shell` tại `5c1e11e` (code = main)
+- `npm run build`: thành công; **First Load JS chung 87,1 kB**.
+- `npm run test:e2e`: **200 pass, 1 skip** (skip = `test.fixme` m-1). Không có test đỏ sẵn từ trước.
 
 ## AC-1 — Theme và token
 
