@@ -4,13 +4,14 @@ import { cx } from './cx';
 type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'md' | 'lg';
 
+// v2 (L1 FR-3): góc vuông, viền 1.5px, không bóng; hover đổi nền/viền thay cho nâng khối.
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,border-color,box-shadow,color] duration-fast ease-primary disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-none font-semibold transition-[background-color,border-color,color] duration-fast ease-primary disabled:pointer-events-none disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent shadow-card hover:bg-accent/90 hover:shadow-card-hover',
-  secondary: 'border border-line bg-surface text-fg hover:border-accent/50 hover:bg-surface-2',
-  ghost: 'text-fg hover:bg-surface-2',
+  primary: 'border-[1.5px] border-fg bg-fg text-bg hover:border-accent hover:bg-accent hover:text-on-accent',
+  secondary: 'border-[1.5px] border-line bg-transparent text-fg hover:border-accent hover:text-accent',
+  ghost: 'text-fg underline-offset-4 hover:text-accent hover:underline',
 };
 
 // Chiều cao tối thiểu 44px (touch target, Phase 5).
@@ -49,7 +50,7 @@ export default function Button(props: ButtonProps) {
     const isInternal = href.startsWith('/') && !download && !external;
     if (isInternal) {
       return (
-        <Link href={href} className={classes}>
+        <Link href={href} className={classes} data-ui="button" data-variant={variant}>
           {children}
         </Link>
       );
@@ -58,6 +59,8 @@ export default function Button(props: ButtonProps) {
       <a
         href={href}
         className={classes}
+        data-ui="button"
+        data-variant={variant}
         download={download || undefined}
         {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
       >
@@ -68,7 +71,7 @@ export default function Button(props: ButtonProps) {
 
   const { variant: _v, size: _s, className: _c, children: _ch, href: _h, ...rest } = props;
   return (
-    <button type="button" className={classes} {...rest}>
+    <button type="button" className={classes} data-ui="button" data-variant={variant} {...rest}>
       {children}
     </button>
   );

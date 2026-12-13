@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { profile } from '../lib/cv';
 import { GithubIcon, LinkedInIcon, MailIcon } from './icons';
-import { navLinks } from './navigation';
+import { navLinks, remoteTag } from './navigation';
 import Container from './ui/Container';
 
 const contacts = [
@@ -12,13 +12,16 @@ const contacts = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="border-t border-line bg-surface/80">
       <Container className="py-10 md:py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <p className="font-heading text-body font-semibold text-fg">{profile.name}</p>
             <p className="mt-1 text-body-s text-muted">
               {profile.title} · {profile.yearsLabel}
+            </p>
+            <p className="mt-3 inline-block border border-dashed border-line px-2.5 py-1 font-mono text-caption uppercase tracking-[0.08em] text-muted">
+              {remoteTag}
             </p>
           </div>
 
@@ -50,7 +53,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <p className="mt-8 border-t border-line pt-6 text-caption text-muted">
+        <p className="mt-8 border-t border-line/40 pt-6 font-mono text-caption text-muted">
           © {new Date().getFullYear()} {profile.name}
         </p>
       </Container>

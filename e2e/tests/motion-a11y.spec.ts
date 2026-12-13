@@ -28,7 +28,7 @@ test('AC-14 reduced motion: content visible immediately, no reveal hidden state,
   console.log('reduced-motion scroll-behavior:', report['/'].scrollBehavior);
   // client-side nav under reduced motion: no page-in animation
   await go(page, '/');
-  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Projects' }).click();
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' }).click(); // v2 L1: nhãn nav 'Projects' → 'Work'
   await page.waitForURL('**/projects');
   const anims = await page.evaluate(() => document.getAnimations().filter((a) => (a.effect?.getComputedTiming().duration as number) > 20).map((a) => (a as any).animationName));
   expect.soft(anims, 'animations after client nav (reduce)').toEqual([]);
@@ -65,7 +65,7 @@ test('AC-14 JS disabled: Home content fully visible (no reveal hiding), all sect
       return { bad: bad.slice(0, 5), text: document.body.innerText, bg: getComputedStyle(document.body).backgroundColor };
     });
     expect.soft(res.bad, `${r} hidden elements w/o JS`).toEqual([]);
-    expect.soft(res.bg, `${r} dark via CSS w/o JS`).toBe('rgb(14, 17, 22)');
+    expect.soft(res.bg, `${r} dark via CSS w/o JS`).toBe('rgb(14, 26, 43)');
     if (r === '/') for (const t of ['Fullstack Developer designing reliable systems at scale', 'Growing from front end', 'Work that runs in production', '223K+', '317K+', '270K+', '4+', 'Featured projects', 'What I work with', 'How I got here', 'What I am working on next', 'Get in touch', 'Download Resume'])
       expect.soft(res.text, `Home (no JS) contains ${t}`).toContain(t);
     if (r === '/projects') for (const t of ['myU', 'MyU ID', 'Events Platform', 'Hung Hau House', 'Face Verification']) expect.soft(res.text, `/projects (no JS) ${t}`).toContain(t);

@@ -16,7 +16,7 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div className="animate-reveal">
             {profile.availability.open ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-caption text-muted">
+              <p className="inline-flex items-center gap-2 rounded-none border border-line bg-surface px-3.5 py-1.5 text-caption text-muted">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
                 {profile.availability.label}
               </p>

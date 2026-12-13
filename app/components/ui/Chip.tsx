@@ -14,12 +14,13 @@ export default function Chip({
 }) {
   return (
     <span
+      data-ui="chip"
       className={cx(
-        'inline-flex items-center rounded-full border px-3 py-1 text-caption',
+        'inline-flex items-center rounded-none border px-2.5 py-1 text-caption',
         mono && 'font-mono',
         tone === 'accent'
-          ? 'border-accent/30 bg-accent/10 text-accent'
-          : 'border-line bg-surface text-muted',
+          ? 'border-accent/50 bg-accent-soft text-accent'
+          : 'border-line/40 bg-surface text-muted',
         className,
       )}
     >

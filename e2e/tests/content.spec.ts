@@ -84,7 +84,7 @@ test('AC-6 role label consistency and positioning; legacy wording absent', async
   const title = await page.title();
   const desc = await page.locator('meta[name=description]').getAttribute('content');
   console.log('title:', title, '| description:', desc);
-  expect.soft(title).toMatch(/Fullstack Developer/);
+  expect.soft(title).toMatch(/Full-?stack Developer/); // v2 L1 FR-8: tiêu đề theo CV mới ("Full-stack")
   await ctx.close();
 });
 

@@ -76,7 +76,7 @@ export async function go(page: Page, route: string) {
 export async function effectiveTheme(page: Page) {
   return page.evaluate(() => {
     const c = getComputedStyle(document.body).backgroundColor;
-    return c === 'rgb(247, 247, 244)' ? 'light' : c === 'rgb(14, 17, 22)' ? 'dark' : 'unknown:' + c;
+    return c === 'rgb(244, 241, 234)' ? 'light' : c === 'rgb(14, 26, 43)' ? 'dark' : 'unknown:' + c;
   });
 }
 

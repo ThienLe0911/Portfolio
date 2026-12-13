@@ -10,7 +10,7 @@ import { profile } from '../lib/cv';
 import avatar from '../../Docs/assets/profile/avatar.png';
 
 export const metadata: Metadata = {
-  title: 'Contact | Le Hoang Thien',
+  title: 'Contact',
   description:
     'Get in touch with Le Hoang Thien, a Fullstack Developer, by email, LinkedIn or GitHub, or download the resume.',
 };
@@ -68,7 +68,7 @@ export default function ContactPage() {
                       {...(c.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
                       className="group flex min-h-[56px] items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card transition-[box-shadow,border-color] duration-std ease-primary hover:border-accent/40 hover:shadow-card-hover"
                     >
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-2 text-accent">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-line/40 bg-surface-2 text-accent">
                         {c.icon}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -96,7 +96,7 @@ export default function ContactPage() {
               <p className="mt-3 text-caption text-muted">PDF · 2 pages</p>
 
               {profile.availability.open ? (
-                <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 text-body-s">
+                <p className="mt-8 inline-flex items-center gap-2.5 rounded-none border border-line bg-surface px-4 py-2 text-body-s">
                   <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-success" />
                   <span>{profile.availability.label}</span>
                 </p>

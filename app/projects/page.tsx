@@ -16,7 +16,7 @@ import {
 } from '../lib/projects';
 
 export const metadata: Metadata = {
-  title: 'Projects | Le Hoang Thien',
+  title: 'Work',
   description:
     'Case studies of the production platforms Le Hoang Thien has built, with the engineering decisions behind each one.',
 };
