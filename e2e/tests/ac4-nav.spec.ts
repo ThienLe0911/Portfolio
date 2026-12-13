@@ -2,8 +2,9 @@ import { test, expect, Page } from '@playwright/test';
 import { newPage, go, OK_ROUTES, ROUTES, record, scrollThrough } from './helpers';
 
 const expectedActive: Record<string, string | null> = {
-  '/': 'Home', '/projects': 'Projects', '/projects/myu': 'Projects', '/projects/myu-id': 'Projects', '/projects/events': 'Projects',
-  '/projects/hung-hau-house': 'Projects', '/projects/face-verification': 'Projects', '/timeline': 'Timeline', '/contact': 'Contact',
+  // v2 L1: brand về `/` nên Home không còn link riêng; Work = /projects, Experience = /timeline.
+  '/': null, '/projects': 'Work', '/projects/myu': 'Work', '/projects/myu-id': 'Work', '/projects/events': 'Work',
+  '/projects/hung-hau-house': 'Work', '/projects/face-verification': 'Work', '/timeline': 'Experience', '/contact': 'Contact',
 };
 
 test('AC-4 desktop nav: links, active state aria-current, toggle, Resume CTA', async ({ browser }) => {
@@ -14,7 +15,7 @@ test('AC-4 desktop nav: links, active state aria-current, toggle, Resume CTA', a
     await expect(nav).toBeVisible();
     const labels = await nav.getByRole('link').allInnerTexts();
     const current = await nav.locator('[aria-current="page"]').allInnerTexts();
-    expect.soft(labels.map((l) => l.trim()), `${r} links`).toEqual(expect.arrayContaining(['Home', 'Projects', 'Timeline', 'Contact']));
+    expect.soft(labels.map((l) => l.trim()), `${r} links`).toEqual(expect.arrayContaining(['Work', 'Experience', 'Contact']));
     const want = expectedActive[r];
     expect.soft(current.map((c) => c.trim()), `${r} aria-current`).toEqual(want ? [want] : []);
     await expect.soft(nav.getByRole('switch')).toBeVisible();
@@ -36,7 +37,7 @@ test('AC-4 desktop nav: links, active state aria-current, toggle, Resume CTA', a
   // tablet 768/1024 show desktop nav
   for (const w of [768, 1024]) {
     await page.setViewportSize({ width: w, height: 900 });
-    await expect.soft(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Timeline' })).toBeVisible();
+    await expect.soft(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Experience' })).toBeVisible();
   }
   // keyboard tab order through header: skip link first
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -53,8 +54,8 @@ test('AC-4 desktop nav: links, active state aria-current, toggle, Resume CTA', a
   await ctx.close();
 });
 
-// Lỗi đã biết (validation.md m-1): isActivePath dùng startsWith nên 404 vẫn active "Projects". Chưa sửa.
-test.fixme('AC-4 [minor] 404 page (/projects/nope) should not mark a nav item as the current page', async ({ browser }) => {
+// v1 m-1, sửa ở v2 L1 (V-3.3).
+test('AC-4 [minor] 404 page (/projects/nope) should not mark a nav item as the current page', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/projects/nope');
   const current = await page.getByRole('navigation', { name: 'Primary' }).locator('[aria-current="page"]').allInnerTexts();
@@ -70,7 +71,7 @@ test.describe('mobile drawer 360', () => {
     await go(page, '/projects');
     const btn = page.getByRole('button', { name: 'Open menu' });
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Timeline' })).toBeHidden();
+    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Experience' })).toBeHidden();
     await open(page);
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     const d = page.getByRole('dialog');
@@ -78,7 +79,7 @@ test.describe('mobile drawer 360', () => {
     expect(await page.evaluate(() => (document.activeElement as HTMLElement).getAttribute('aria-label'))).toBe('Close menu');
     expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
     // active link in drawer
-    await expect(d.locator('[aria-current="page"]')).toHaveText(/Projects/);
+    await expect(d.locator('[aria-current="page"]')).toHaveText(/Work/);
     await expect(d.getByRole('link', { name: /Download Resume/ })).toBeVisible();
     await expect(d.getByRole('switch')).toBeVisible();
     // scroll lock: try wheel scroll, y stays
@@ -111,7 +112,7 @@ test.describe('mobile drawer 360', () => {
   test('route change via drawer link closes drawer; every nav link works', async ({ browser }) => {
     const { ctx, page } = await newPage(browser, { w: 360, h: 800 });
     await go(page, '/');
-    for (const [label, url] of [['Projects', '/projects'], ['Timeline', '/timeline'], ['Contact', '/contact'], ['Home', '/']] as const) {
+    for (const [label, url] of [['Work', '/projects'], ['Experience', '/timeline'], ['Contact', '/contact']] as const) {
       await open(page);
       await page.getByRole('dialog').getByRole('link', { name: label, exact: true }).click();
       await page.waitForURL('**' + url);

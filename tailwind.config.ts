@@ -7,6 +7,18 @@ const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 export default {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
+    // v2 (FR-3): góc vuông toàn site; `rounded-full` giữ cho chấm tròn và ảnh chân dung.
+    borderRadius: {
+      none: '0',
+      DEFAULT: '0',
+      sm: '0',
+      md: '0',
+      lg: '0',
+      xl: '0',
+      '2xl': '0',
+      '3xl': '0',
+      full: '9999px',
+    },
     extend: {
       colors: {
         bg: token('bg'),
@@ -14,14 +26,16 @@ export default {
         'surface-2': token('surface-2'),
         fg: token('fg'),
         muted: token('muted'),
+        subtle: token('subtle'),
         line: token('line'),
         accent: token('accent'),
+        'accent-soft': token('accent-soft'),
         'on-accent': token('on-accent'),
         success: token('success'),
       },
       fontFamily: {
-        heading: ['var(--font-sora)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        body: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-space-grotesk)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       // Thang chữ Phase 5 (desktop → mobile co giãn bằng clamp).
@@ -36,9 +50,10 @@ export default {
         'body-s': ['0.875rem', { lineHeight: '1.714' }],
         caption: ['0.75rem', { lineHeight: '1.5' }],
       },
+      // v2 (FR-3): không dùng bóng — phân lớp bằng viền và nền.
       boxShadow: {
-        card: '0 1px 2px rgb(var(--shadow) / 0.05), 0 6px 20px -10px rgb(var(--shadow) / 0.10)',
-        'card-hover': '0 2px 4px rgb(var(--shadow) / 0.06), 0 14px 32px -12px rgb(var(--shadow) / 0.16)',
+        card: 'none',
+        'card-hover': 'none',
       },
       // Motion tokens (Phase 5 motion-spec).
       transitionDuration: {

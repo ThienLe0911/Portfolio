@@ -37,7 +37,7 @@ export default function ProjectsExplorer({
               aria-pressed={selected}
               onClick={() => setActive(f)}
               className={cx(
-                'inline-flex min-h-[44px] items-center rounded-full border px-5 text-body-s font-semibold transition-[background-color,border-color,color] duration-fast ease-primary',
+                'inline-flex min-h-[44px] items-center rounded-none border px-5 text-body-s font-semibold transition-[background-color,border-color,color] duration-fast ease-primary',
                 selected
                   ? 'border-accent bg-accent text-on-accent'
                   : 'border-line bg-surface text-fg hover:border-accent/50 hover:bg-surface-2',

@@ -41,7 +41,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       aria-checked={isDark}
       aria-label="Dark mode"
       onClick={toggle}
-      className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-fg transition-colors duration-fast ease-primary hover:bg-surface-2 ${className}`}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-none border border-line bg-surface text-fg transition-colors duration-fast ease-primary hover:bg-surface-2 ${className}`}
     >
       <SunIcon className="theme-icon-sun" />
       <MoonIcon className="theme-icon-moon" />

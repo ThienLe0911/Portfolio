@@ -89,7 +89,7 @@ export default function SectionNav({ items }: { items: SectionNavItem[] }) {
                   setActiveId(item.id);
                 }}
                 className={cx(
-                  'inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 text-body-s transition-colors duration-fast ease-primary',
+                  'inline-flex min-h-[44px] items-center whitespace-nowrap rounded-none px-4 text-body-s transition-colors duration-fast ease-primary',
                   'lg:-ml-px lg:w-full lg:rounded-none lg:border-l-2',
                   active
                     ? 'bg-accent/10 font-semibold text-accent lg:border-accent lg:bg-transparent'

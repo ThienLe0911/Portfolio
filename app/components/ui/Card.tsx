@@ -1,6 +1,6 @@
 import { cx } from './cx';
 
-// Card phẳng, viền mảnh, bóng rất nhẹ. `interactive` thêm hover nâng 1 mức.
+// v2 (L1 FR-3): card phẳng, góc vuông, viền mảnh, không bóng. `interactive`: hover đổi viền sang accent.
 export default function Card({
   children,
   className,
@@ -14,10 +14,10 @@ export default function Card({
 }) {
   return (
     <Tag
+      data-ui="card"
       className={cx(
-        'rounded-2xl border border-line bg-surface shadow-card',
-        interactive &&
-          'transition-[transform,box-shadow,border-color] duration-std ease-primary hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card-hover',
+        'rounded-none border border-line bg-surface',
+        interactive && 'transition-[border-color,background-color] duration-std ease-primary hover:border-accent hover:bg-accent-soft/40',
         className,
       )}
     >

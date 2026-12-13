@@ -21,9 +21,9 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: PageProps): Metadata {
   const project = getProject(params.slug);
-  if (!project) return { title: 'Project not found | Le Hoang Thien' };
+  if (!project) return { title: 'Project not found' };
   return {
-    title: `${project.title} | Le Hoang Thien`,
+    title: project.title,
     description: project.story.summary,
   };
 }

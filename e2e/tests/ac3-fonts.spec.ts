@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { newPage, go, OK_ROUTES, record } from './helpers';
 
-test('AC-3 computed fonts per role on all routes, no Inter', async ({ browser }) => {
+test('AC-3 computed fonts per role on all routes (v2: Space Grotesk / Inter / JetBrains Mono), no v1 fonts', async ({ browser }) => {
   const { ctx, page } = await newPage(browser);
   const report: any = {};
   for (const r of OK_ROUTES) {
@@ -20,21 +20,21 @@ test('AC-3 computed fonts per role on all routes, no Inter', async ({ browser })
       };
     });
     report[r] = res;
-    expect.soft(res.h1, `${r} h1`).toMatch(/sora/i);
-    if (res.h2) expect.soft(res.h2, `${r} h2`).toMatch(/sora/i);
-    expect.soft(res.body, `${r} body`).toMatch(/manrope/i);
-    if (res.p) expect.soft(res.p, `${r} p`).toMatch(/manrope/i);
+    expect.soft(res.h1, `${r} h1`).toMatch(/space[_ ]grotesk/i);
+    if (res.h2) expect.soft(res.h2, `${r} h2`).toMatch(/space[_ ]grotesk/i);
+    expect.soft(res.body, `${r} body`).toMatch(/inter/i);
+    if (res.p) expect.soft(res.p, `${r} p`).toMatch(/inter/i);
     for (const m of res.mono) expect.soft(m, `${r} mono`).toMatch(/jetbrains/i);
-    for (const [f] of res.distinct) expect.soft(f, `${r} family`).not.toMatch(/\bInter\b/i);
+    for (const [f] of res.distinct) expect.soft(f, `${r} family`).not.toMatch(/sora|manrope/i);
   }
   // CSS source grep
   const css: string[] = await page.evaluate(async () => {
     const urls = Array.from(document.querySelectorAll('link[rel=stylesheet]')).map((l) => (l as HTMLLinkElement).href);
     return Promise.all(urls.map((u) => fetch(u).then((r) => r.text())));
   });
-  const hasInter = css.some((t) => /font-family:[^;}]*\bInter\b/i.test(t));
-  report.cssHasInter = hasInter;
-  expect.soft(hasInter, 'stylesheets mention Inter').toBe(false);
+  const hasV1 = css.some((t) => /font-family:[^;}]*\b(Sora|Manrope)\b/i.test(t));
+  report.cssHasV1Fonts = hasV1;
+  expect.soft(hasV1, 'stylesheets mention v1 fonts').toBe(false);
   record('ac3-fonts', report);
   await ctx.close();
 });

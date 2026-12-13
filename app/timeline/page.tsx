@@ -12,7 +12,7 @@ import { education } from '../lib/cv';
 import { getTimeline } from '../lib/timeline';
 
 export const metadata: Metadata = {
-  title: 'Timeline | Le Hoang Thien',
+  title: 'Experience',
   description: 'How Le Hoang Thien grew from front-end foundations to owning products end to end.',
 };
 

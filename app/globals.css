@@ -2,52 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── design tokens (Phase 5 design-system.md) ───────────────
+/* ─── design tokens — v2 "Engineering Blueprint" (spec L1 FR-1) ──
    Giá trị là kênh RGB để Tailwind ghép được độ trong suốt.
    Theme: mặc định theo hệ điều hành; data-theme trên <html> ghi đè
-   khi người dùng chọn bằng toggle. */
+   khi người dùng chọn bằng toggle. Mọi cặp chữ/nền đã kiểm AA. */
 :root {
   color-scheme: light;
-  --bg: 247 247 244;        /* #F7F7F4 */
-  --surface: 255 255 255;   /* #FFFFFF */
-  --surface-2: 240 240 235; /* #F0F0EB — nền phụ, suy ra từ bg/border */
-  --fg: 20 20 19;           /* #141413 text-primary */
-  --muted: 75 75 69;        /* #4B4B45 text-secondary */
-  --line: 220 220 212;      /* #DCDCD4 border */
-  --accent: 14 74 134;      /* #0E4A86 accent-primary */
-  --on-accent: 255 255 255; /* chữ trên nền accent */
-  --success: 26 127 75;     /* #1A7F4B — chấm availability */
-  --shadow: 20 20 19;
+  --bg: 244 241 234;          /* #F4F1EA paper */
+  --surface: 251 250 246;     /* #FBFAF6 */
+  --surface-2: 233 228 216;   /* #E9E4D8 */
+  --fg: 28 27 25;             /* #1C1B19 ink */
+  --muted: 69 67 62;          /* #45433E */
+  --subtle: 95 92 85;         /* #5F5C55 annotations */
+  --line: 28 27 25;           /* = fg: strong drafting lines */
+  --accent: 178 58 11;        /* #B23A0B */
+  --accent-soft: 255 241 230; /* #FFF1E6 */
+  --on-accent: 255 255 255;
+  --success: 26 127 75;       /* #1A7F4B availability dot */
+  --grid-alpha: 0.05;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: 14 17 22;          /* #0E1116 */
-    --surface: 20 25 34;     /* #141922 */
-    --surface-2: 27 34 46;   /* #1B222E */
-    --fg: 243 245 247;       /* #F3F5F7 */
-    --muted: 169 178 191;    /* #A9B2BF */
-    --line: 42 51 66;        /* #2A3342 */
-    --accent: 102 169 255;   /* #66A9FF */
-    --on-accent: 14 17 22;   /* #0E1116 */
-    --success: 61 214 140;   /* #3DD68C */
-    --shadow: 0 0 0;
+    --bg: 14 26 43;           /* #0E1A2B blueprint */
+    --surface: 19 35 58;      /* #13233A */
+    --surface-2: 26 46 74;    /* #1A2E4A */
+    --fg: 233 238 245;        /* #E9EEF5 */
+    --muted: 180 192 209;     /* #B4C0D1 */
+    --subtle: 147 161 182;    /* #93A1B6 */
+    --line: 145 153 164;      /* fg 60% over bg */
+    --accent: 255 154 92;     /* #FF9A5C */
+    --accent-soft: 42 36 32;  /* #2A2420 */
+    --on-accent: 14 26 43;
+    --success: 61 214 140;
+    --grid-alpha: 0.06;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: 14 17 22;
-  --surface: 20 25 34;
-  --surface-2: 27 34 46;
-  --fg: 243 245 247;
-  --muted: 169 178 191;
-  --line: 42 51 66;
-  --accent: 102 169 255;
-  --on-accent: 14 17 22;
+  --bg: 14 26 43;
+  --surface: 19 35 58;
+  --surface-2: 26 46 74;
+  --fg: 233 238 245;
+  --muted: 180 192 209;
+  --subtle: 147 161 182;
+  --line: 145 153 164;
+  --accent: 255 154 92;
+  --accent-soft: 42 36 32;
+  --on-accent: 14 26 43;
   --success: 61 214 140;
-  --shadow: 0 0 0;
+  --grid-alpha: 0.06;
 }
 
 /* ─── base ───────────────────────────────────────────────── */
@@ -61,16 +67,22 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background: rgb(var(--bg));
+  background-color: rgb(var(--bg));
+  /* Giấy kẻ ô 32px (FR-3) — CSS thuần, không ảnh. */
+  background-image:
+    linear-gradient(rgb(var(--fg) / var(--grid-alpha)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg) / var(--grid-alpha)) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: rgb(var(--fg));
-  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 * { box-sizing: border-box; }
@@ -83,7 +95,7 @@ h1, h2, h3, h4 {
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 /* ─── theme toggle icon: hiện icon theo theme hiện tại ───── */
@@ -113,9 +125,32 @@ h1, h2, h3, h4 {
   transform: none;
 }
 
+/* ─── draw-in (v2 L1 FR-9) — xem components/DrawIn.tsx ─────── */
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.draw-edge,
+.draw-line {
+  background: rgb(var(--line));
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+}
+.draw-edge { position: absolute; pointer-events: none; }
+.draw-edge-top    { top: 0; left: 0; right: 0; height: 1.5px; transform-origin: left;   animation-name: draw-x; }
+.draw-edge-right  { top: 0; right: 0; bottom: 0; width: 1.5px; transform-origin: top;    animation-name: draw-y; animation-delay: 120ms; }
+.draw-edge-bottom { bottom: 0; left: 0; right: 0; height: 1.5px; transform-origin: right; animation-name: draw-x; animation-delay: 240ms; }
+.draw-edge-left   { top: 0; left: 0; bottom: 0; width: 1.5px; transform-origin: bottom; animation-name: draw-y; animation-delay: 360ms; }
+.draw-line-x { height: 1.5px; width: 100%; transform-origin: left; animation-name: draw-x; }
+.draw-line-y { width: 1.5px; height: 100%; transform-origin: top;  animation-name: draw-y; }
+/* Chưa cuộn tới (ScrollReveal còn ẩn) → tạm dừng, chạy khi vào viewport. */
+[data-reveal='hidden'] .draw-edge,
+[data-reveal='hidden'] .draw-line { animation-play-state: paused; }
+
 /* ─── reduced motion: tắt mọi animation/transition ───────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .draw-edge, .draw-line { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

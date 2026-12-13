@@ -15,13 +15,16 @@
 ## Allowed Patterns
 - Fade in nhẹ khi section vào viewport.
 - Slide up ngắn 8-16px cho card reveal.
-- Hover elevation nhẹ cho project cards và buttons.
+- Hover: đổi màu viền/nền sang accent cho card và button (v2 bỏ hover elevation vì không dùng bóng).
+- Draw-in: đường nối và khung sơ đồ vẽ dần một lần khi vào viewport (≤ 600 ms tổng), rồi đứng yên.
 - Page transition nhẹ giữa route.
 
 ## Avoid
 - Parallax nặng.
 - 3D flip/rotate không cần thiết.
 - Stagger quá dài gây chậm cảm giác điều hướng.
+- Animation lặp vô hạn.
+- Hiệu ứng typewriter cho tiêu đề.
 
 ## Section-specific Rules
 - Hero: một lần reveal khi vào trang.

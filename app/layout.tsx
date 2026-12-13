@@ -1,23 +1,41 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Manrope, Sora } from 'next/font/google';
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import Footer from './components/Footer';
 import NavBar from './components/NavBar';
+import { getAllProjectSlugs } from './lib/projects';
 
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' });
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
+// URL công khai của site để tạo link tuyệt đối cho Open Graph (spec L1 FR-8).
+// Chưa có domain: đặt NEXT_PUBLIC_SITE_URL khi triển khai; mặc định là máy cục bộ.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const description =
+  'Full-stack developer (4+ years) building payment, identity and event systems that stay correct under concurrency — Node.js, React/Next.js and Flutter. Based in Ho Chi Minh City, open to remote full-time (GMT+7).';
+
 export const metadata: Metadata = {
-  title: 'Le Hoang Thien | Fullstack Developer',
-  description:
-    'Fullstack Developer with 4 years of experience designing reliable systems at scale — React, Next.js, Node.js and Flutter.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Le Hoang Thien — Full-stack Developer (Remote, GMT+7)',
+    template: '%s | Le Hoang Thien',
+  },
+  description,
+  openGraph: {
+    type: 'website',
+    siteName: 'Le Hoang Thien',
+    title: 'Le Hoang Thien — Full-stack Developer (Remote, GMT+7)',
+    description,
+    locale: 'en_US',
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F7F4' },
-    { media: '(prefers-color-scheme: dark)', color: '#0E1116' },
+    { media: '(prefers-color-scheme: light)', color: '#F4F1EA' },
+    { media: '(prefers-color-scheme: dark)', color: '#0E1A2B' },
   ],
 };
 
@@ -27,7 +45,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='l
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sora.variable} ${manrope.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
@@ -38,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <NavBar />
+        <NavBar projectSlugs={getAllProjectSlugs()} />
         {children}
         <Footer />
       </body>

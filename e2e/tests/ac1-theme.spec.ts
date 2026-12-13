@@ -29,7 +29,7 @@ test('AC-1 role=switch + aria-checked sync, toggle changes theme, reload keeps c
   expect(await effectiveTheme(page)).toBe('dark');
   await expect(switchLoc(page)).toHaveAttribute('aria-checked', 'true');
   // navigating client-side and to other route keeps it
-  await page.getByRole('link', { name: 'Projects', exact: true }).first().click();
+  await page.getByRole('link', { name: 'Work', exact: true }).first().click(); // v2 L1: nhãn nav 'Projects' → 'Work'
   await page.waitForURL('**/projects');
   expect(await effectiveTheme(page)).toBe('dark');
   await go(page, '/contact');
@@ -74,10 +74,10 @@ test('AC-1 no wrong-theme frame before/at first paint (stored dark on OS light; 
     })();
   `;
   const cases = [
-    { stored: 'dark', os: 'light', expectBg: 'rgb(14, 17, 22)' },
-    { stored: 'light', os: 'dark', expectBg: 'rgb(247, 247, 244)' },
-    { stored: null, os: 'dark', expectBg: 'rgb(14, 17, 22)' },
-    { stored: null, os: 'light', expectBg: 'rgb(247, 247, 244)' },
+    { stored: 'dark', os: 'light', expectBg: 'rgb(14, 26, 43)' },
+    { stored: 'light', os: 'dark', expectBg: 'rgb(244, 241, 234)' },
+    { stored: null, os: 'dark', expectBg: 'rgb(14, 26, 43)' },
+    { stored: null, os: 'light', expectBg: 'rgb(244, 241, 234)' },
   ] as const;
   for (const c of cases) {
     const init = (c.stored ? `try{localStorage.setItem('theme','${c.stored}')}catch(e){}` : '') + rec;

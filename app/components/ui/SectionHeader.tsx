@@ -3,6 +3,7 @@ import { cx } from './cx';
 // Tiêu đề section: eyebrow (mono) → heading → mô tả, có slot hành động bên phải.
 export default function SectionHeader({
   eyebrow,
+  fig,
   title,
   description,
   id,
@@ -11,6 +12,8 @@ export default function SectionHeader({
   className,
 }: {
   eyebrow?: string;
+  /** Nhãn kiểu bản vẽ (v2 L1 FR-3), vd. "01" → "FIG. 01 — <eyebrow>". */
+  fig?: string;
   title: string;
   description?: string;
   id?: string;
@@ -22,7 +25,10 @@ export default function SectionHeader({
     <div className={cx('flex flex-wrap items-end justify-between gap-x-8 gap-y-4', className)}>
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">{eyebrow}</p>
+          <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
+            {fig ? `FIG. ${fig} — ` : null}
+            {eyebrow}
+          </p>
         ) : null}
         <Heading id={id} className={cx(Heading === 'h1' ? 'text-h1' : 'text-h2', eyebrow && 'mt-3')}>
           {title}
