@@ -1,6 +1,6 @@
 # Validation — L1 `visual-shell`
 
-- **Trạng thái:** ĐÃ DUYỆT (2026-12-13). Đang triển khai trên nhánh `feat/v2-visual-shell`.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-13). Đang triển khai (nhánh cloud `feat/v2-visual-shell-lxdt3t`).
 - **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
 - **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 768×1024, 1024×768, 1440×900; theme light và dark.
 
@@ -75,4 +75,12 @@
 | V-7.4 | Tài liệu Phase 5 và File 2 | Đã áp dụng đúng diff user duyệt trong `design-docs-proposal.md`; không còn mô tả token/font v1 |
 
 ## Báo cáo
-(chưa chạy)
+
+### Lần 1 — 2026-12-13, cloud, nhánh `feat/v2-visual-shell-lxdt3t` tại commit `feat(v2): L1 visual shell…` (T1–T7 + T8)
+- `npx tsc --noEmit`: **sạch** (V-7.2).
+- `npm run build`: **thành công**; First Load JS chung **87,1 kB** = baseline T0, tăng 0 kB (V-7.3 đạt). Route `/opengraph-image`, `/twitter-image` được prerender tĩnh.
+- `npm run test:e2e`: **213 pass, 1 fail, 0 skip** (214 test; `test.fixme` m-1 đã bật lại và xanh).
+  - Ca fail: `pages.spec.ts` › AC-12, bước cuối bấm link LinkedIn và chờ tab mới mở `linkedin.com`. Tab nhận `chrome-error://chromewebdata/` vì proxy mạng của môi trường cloud chặn `www.linkedin.com` (403). Các kiểm tra trước đó trong cùng test (tải PDF, href, `target=_blank`, `rel=noreferrer`) đều đạt. Kết luận: **lỗi môi trường, không phải lỗi code**; cần chạy lại ca này trên máy local hoặc nơi được truy cập LinkedIn để đóng.
+  - Ghi chú môi trường: bản `@playwright/test` của dự án đòi Chromium build 1248, cloud chỉ có 1243. Lần chạy này dùng config phụ tạm thời (không commit) đặt `launchOptions.executablePath = /opt/pw-browsers/chromium`; nội dung test không đổi.
+- Kết quả theo AC: AC-1 → AC-6 các ca tự động đều xanh (gồm V-1.5 và V-4.3 axe 0 violation). V-5.5 (kiểm tay qua URL công khai): **chưa chạy**. V-7.1: xanh trừ ca môi trường nêu trên. V-7.4: diff tài liệu thiết kế đã áp dụng ở commit `docs(v2)…`.
+- Còn lại của T9: chụp ảnh 5 route × 4 độ rộng × 2 theme và xem bằng mắt (gồm ảnh OG cho V-5.4); chạy lại AC-12 ở môi trường có mạng ra LinkedIn.
