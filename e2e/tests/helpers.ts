@@ -2,10 +2,10 @@ import { Browser, BrowserContext, Page, expect } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 
-export const ROUTES = ['/', '/projects', '/projects/myu', '/projects/myu-id', '/projects/hung-hau-house', '/projects/nope', '/timeline', '/contact'];
+export const ROUTES = ['/', '/projects', '/projects/myu', '/projects/event-platform', '/projects/myu-id', '/projects/hung-hau-house', '/projects/nope', '/timeline', '/contact'];
 export const OK_ROUTES = ROUTES.filter((r) => r !== '/projects/nope');
-// v2 L2: bỏ `events` (More work) và `face-verification` (D4); T4 thêm `event-platform`.
-export const SLUGS = ['myu', 'myu-id', 'hung-hau-house'];
+// v2 L2: bỏ `events` (More work) và `face-verification` (D4); thêm `event-platform`.
+export const SLUGS = ['myu', 'event-platform', 'myu-id', 'hung-hau-house'];
 export const VIEWPORTS = [
   { name: '360', width: 360, height: 800 },
   { name: '768', width: 768, height: 1024 },

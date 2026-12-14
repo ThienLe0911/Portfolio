@@ -27,6 +27,11 @@
   - Danh sách chip lọc nằm trong dữ liệu (`projectFilters`), nên chip mới (All, Payments, Identity, Real-time & performance, Internal tools) đã hiện ngay từ T2. V-5.1 vì thế chuyển từ T7 sang T2. T7 còn lại: card mới và mục More work.
   - Trạng thái tạm thời của nhánh: `/projects` và Home hiện 3 case study (myU, MyU ID, Hung Hau House). Events Platform tạm không hiện cho tới khi T7 dựng mục More work. Campus event platform có trong JSON nhưng chưa có nội dung nên chưa có trang; T4 thêm.
   - Khối Concept (Face Verification) đã gỡ khỏi `/projects` và trang chi tiết; bỏ trường `isConcept`, thay bằng `kind: 'case-study' | 'more-work'`.
+- **T4 + T5** xong 2026-12-14, chung một commit `L2 T4+T5`:
+  - Trang chi tiết theo FR-2: nhãn "CASE STUDY · FIG. 0n"; Role, Period, Stack; Key results thay "By the numbers"; 5 phần có mục lục; mỗi Decision có Choice, Why, Trade-off.
+  - Copy đã duyệt nằm trong `caseStudies.ts` (gỡ `sections`, `skills` của v1); tiêu đề mới trong Phase 3 JSON.
+  - D3: HRM và dòng HRM trong `cv.ts` ghi SQL Server. Edge.js giữ (L2-D1).
+  - Trạng thái tạm thời: card ở `/projects` vẫn dùng số Phase 3 (event platform chưa có số trên card) cho tới T7. Vị trí sơ đồ để T6.
 
 ## Thứ tự và phụ thuộc
 

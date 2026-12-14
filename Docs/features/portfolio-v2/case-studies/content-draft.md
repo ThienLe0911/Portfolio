@@ -5,6 +5,7 @@
   - **X4:** chống trùng bằng unique constraint kết hợp row lock khi update. Copy đã sửa theo.
   - **X5:** export Excel theo lô thuộc hệ thống support ticket, không phải HRM. Gỡ key result "Flat" khỏi HRM, HRM còn 2 key results; AC-3 nới thành "2–4 key results". S14 không dùng.
   - **X1, X2, X6, X7, X8:** duyệt theo đề xuất.
+  - **Sửa khi đưa vào code (T4):** "profile the backend phase by phase" đổi thành "stage by stage" vì test AC-13 chặn từ "Phase". Nghĩa không đổi.
 - **Quy ước:**
   - Copy công khai bằng tiếng Anh (BR-3); ghi chú cho user bằng tiếng Việt, đặt trong khối `> Ghi chú`.
   - Mọi con số có mã nguồn `[S#]`, tra ở bảng **Đối chiếu nguồn** cuối file (L2-BR-1).

@@ -11,7 +11,7 @@ import Chip from '../../components/ui/Chip';
 import Container from '../../components/ui/Container';
 import Section from '../../components/ui/Section';
 import SectionHeader from '../../components/ui/SectionHeader';
-import { getAllProjectSlugs, getProject, getRelatedProjects } from '../../lib/projects';
+import { getAllProjectSlugs, getCaseStudies, getProject, getRelatedProjects } from '../../lib/projects';
 
 type PageProps = { params: { slug: string } };
 
@@ -37,8 +37,19 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const { story } = project;
   const related = getRelatedProjects(params.slug, 2);
 
-  const sections = (story.sections ?? []).map(([title, text]) => ({ id: slugify(title), title, text }));
-  const navItems = sections.map(({ id, title }) => ({ id, label: title }));
+  const figureNo = String(getCaseStudies().findIndex((p) => p.id === project.id) + 1).padStart(2, '0');
+
+  // Cấu trúc FR-2 (v2 L2): 5 phần có mục lục; "Key results" và "Related" nằm ngoài mục lục.
+  const textSections = [
+    { title: 'Context', text: story.context },
+    { title: 'Problem', text: story.problem },
+    { title: 'Decisions', text: undefined },
+    { title: 'Results', text: story.results },
+    { title: 'My role', text: story.myRole },
+  ].map((sec) => ({ ...sec, id: slugify(sec.title) }));
+  const navItems = textSections.map(({ id, title }) => ({ id, label: title }));
+  const keyResults = story.keyResults ?? [];
+  const decisions = story.decisions ?? [];
 
   const externalLinks = [
     { href: story.links?.live, label: 'Open live project' },
@@ -62,50 +73,34 @@ export default function ProjectDetailPage({ params }: PageProps) {
 
             <div className="mt-6 max-w-3xl">
               <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
-                Case study
+                Case study · FIG. {figureNo}
               </p>
               <h1 className="mt-3 text-display">{project.title}</h1>
               <p className="mt-4 font-heading text-h4 text-fg">{story.tagline}</p>
               <p className="mt-4 text-body-l text-muted">{story.summary}</p>
 
-              {story.role || story.tech?.length || story.skills?.length ? (
-                <dl className="mt-8 grid gap-5">
-                  {story.role ? (
-                    <div>
-                      <dt className={metaLabel}>Role</dt>
-                      <dd className="mt-2 text-body text-fg">{story.role}</dd>
-                    </div>
-                  ) : null}
-                  {story.tech?.length ? (
-                    <div>
-                      <dt className={metaLabel}>Stack</dt>
-                      <dd className="mt-2">
-                        <ul className="flex flex-wrap gap-2">
-                          {story.tech.map((item) => (
-                            <li key={item}>
-                              <Chip mono>{item}</Chip>
-                            </li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
-                  ) : null}
-                  {story.skills?.length ? (
-                    <div>
-                      <dt className={metaLabel}>Skills</dt>
-                      <dd className="mt-2">
-                        <ul className="flex flex-wrap gap-2">
-                          {story.skills.map((item) => (
-                            <li key={item}>
-                              <Chip>{item}</Chip>
-                            </li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-              ) : null}
+              <dl className="mt-8 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <dt className={metaLabel}>Role</dt>
+                  <dd className="mt-2 text-body text-fg">{story.role}</dd>
+                </div>
+                <div>
+                  <dt className={metaLabel}>Period</dt>
+                  <dd className="mt-2 text-body text-fg">{story.period}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className={metaLabel}>Stack</dt>
+                  <dd className="mt-2">
+                    <ul className="flex flex-wrap gap-2">
+                      {(story.tech ?? []).map((item) => (
+                        <li key={item}>
+                          <Chip mono>{item}</Chip>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
 
               {externalLinks.length > 0 ? (
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -121,20 +116,20 @@ export default function ProjectDetailPage({ params }: PageProps) {
           </Container>
         </header>
 
-        {project.metrics.length > 0 ? (
+        {keyResults.length > 0 ? (
           <section
-            aria-labelledby="metrics-heading"
+            aria-labelledby="key-results-heading"
             className="border-y border-line bg-surface py-10 md:py-14"
           >
             <Container>
-              <h2 id="metrics-heading" className="text-h4">
-                By the numbers
+              <h2 id="key-results-heading" className="text-h4">
+                Key results
               </h2>
-              <dl className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-4">
-                {project.metrics.map((metric) => (
-                  <Card key={metric.key} className="flex flex-col p-4 md:p-5">
-                    <dt className="order-2 mt-1 text-body-s text-muted">{metric.label}</dt>
-                    <dd className="order-1 font-mono text-h4 text-fg md:text-h3">{metric.display}</dd>
+              <dl className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-4">
+                {keyResults.map((kr) => (
+                  <Card key={kr.value} className="flex flex-col p-4 md:p-5">
+                    <dt className="order-2 mt-2 text-body-s text-muted">{kr.label}</dt>
+                    <dd className="order-1 font-mono text-h4 text-fg md:text-h3">{kr.value}</dd>
                   </Card>
                 ))}
               </dl>
@@ -147,7 +142,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
             <SectionNav items={navItems} />
 
             <div>
-              {sections.map(({ id, title, text }) => (
+              {textSections.map(({ id, title, text }) => (
                 <section
                   key={id}
                   id={id}
@@ -157,7 +152,30 @@ export default function ProjectDetailPage({ params }: PageProps) {
                   <h2 id={`${id}-heading`} className="text-h3">
                     {title}
                   </h2>
-                  <p className="mt-5 text-body-l text-muted">{text}</p>
+                  {id === 'decisions' ? (
+                    <ol className="mt-6 grid gap-6">
+                      {decisions.map((d, i) => (
+                        <li key={d.title} className="border border-line bg-surface p-5 md:p-6">
+                          <p className={metaLabel}>Decision {i + 1}</p>
+                          <h3 className="mt-2 text-h4">{d.title}</h3>
+                          <dl className="mt-4 grid gap-4">
+                            {[
+                              ['Choice', d.choice],
+                              ['Why', d.why],
+                              ['Trade-off', d.tradeOff],
+                            ].map(([label, value]) => (
+                              <div key={label} className="grid gap-1 md:grid-cols-[6.5rem_minmax(0,1fr)] md:gap-4">
+                                <dt className={metaLabel + ' md:pt-1'}>{label}</dt>
+                                <dd className="text-body text-muted">{value}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="mt-5 text-body-l text-muted">{text}</p>
+                  )}
                 </section>
               ))}
             </div>

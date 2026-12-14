@@ -54,3 +54,82 @@ test('V-3.5 / V-5.4 Face Verification is gone from every route (with and without
   expect(await nojs.page.evaluate(() => document.body.innerText)).not.toMatch(/Face Verification/i);
   await nojs.ctx.close();
 });
+
+// ---- T4 / T5: trang chi tiết theo FR-2, số liệu (V-3.2), D3 và stack ----
+
+const CS: Record<string, { title: string; keyResults: string[] }> = {
+  myu: { title: 'myU — Payments & checkout', keyResults: ['3 → 1', '260+', '5', '317K+'] },
+  'event-platform': { title: 'Campus event platform', keyResults: ['0 errors', '1.3 s → 0.23 s', '~6,500 → 8', '3×'] },
+  'myu-id': { title: 'MyU ID — Identity', keyResults: ['223K+', '10K+', '309K+'] },
+  'hung-hau-house': { title: 'Ngôi Nhà Hùng Hậu — Internal HRM', keyResults: ['100', '0'] },
+};
+const SECTIONS = ['Context', 'Problem', 'Decisions', 'Results', 'My role'];
+
+test('V-1.1 four case studies return 200 with the approved titles', async ({ browser, request }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  for (const [slug, cs] of Object.entries(CS)) {
+    expect.soft((await request.get('/projects/' + slug)).status(), slug).toBe(200);
+    await go(page, '/projects/' + slug);
+    expect.soft((await page.locator('h1').allInnerTexts()).map((t) => t.trim()), slug).toEqual([cs.title]);
+  }
+  await ctx.close();
+});
+
+test('V-2.1 / V-2.5 / V-3.2 page structure, decisions and key results', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  for (const [slug, cs] of Object.entries(CS)) {
+    await go(page, '/projects/' + slug);
+    const info = await page.evaluate(() => {
+      const h2 = Array.from(document.querySelectorAll('main h2')).map((h) => (h.textContent || '').trim());
+      const header = document.querySelector('main article header') as HTMLElement;
+      const dts = Array.from(header.querySelectorAll('dt')).map((d) => (d.textContent || '').trim());
+      const eyebrow = (header.querySelector('p') ? Array.from(header.querySelectorAll('p')).map((p) => p.textContent || '').find((t) => /case study/i.test(t)) : '') || '';
+      const kr = document.querySelector('[aria-labelledby="key-results-heading"]');
+      const krValues = kr ? Array.from(kr.querySelectorAll('dd')).map((d) => (d.textContent || '').trim()) : [];
+      const krLabels = kr ? Array.from(kr.querySelectorAll('dt')).map((d) => (d.textContent || '').trim()) : [];
+      const dec = document.getElementById('decisions');
+      const decisions = dec ? Array.from(dec.querySelectorAll('h3')).map((h) => {
+        const box = h.parentElement as HTMLElement;
+        return { title: (h.textContent || '').trim(), labels: Array.from(box.querySelectorAll('dt')).map((d) => (d.textContent || '').trim()), filled: Array.from(box.querySelectorAll('dd')).every((d) => (d.textContent || '').trim().length > 20) };
+      }) : [];
+      return { h2, dts, eyebrow, krValues, krLabels, decisions };
+    });
+    const want = ['Key results', ...SECTIONS, 'Related projects'];
+    expect.soft(info.h2.filter((h) => want.includes(h)), `${slug} section order`).toEqual(want);
+    expect.soft(info.dts, `${slug} header meta`).toEqual(['Role', 'Period', 'Stack']);
+    expect.soft(info.eyebrow, `${slug} eyebrow`).toMatch(/CASE STUDY · FIG\. 0\d/i);
+    expect.soft(info.krValues, `${slug} key results`).toEqual(cs.keyResults);
+    expect.soft(info.krLabels.every((l) => l.length > 3), `${slug} key result labels`).toBe(true);
+    expect.soft(info.decisions.length, `${slug} decisions count`).toBeGreaterThanOrEqual(2);
+    expect.soft(info.decisions.length, `${slug} decisions count`).toBeLessThanOrEqual(4);
+    for (const d of info.decisions) {
+      expect.soft(d.labels, `${slug} ${d.title}`).toEqual(['Choice', 'Why', 'Trade-off']);
+      expect.soft(d.filled, `${slug} ${d.title} filled`).toBe(true);
+    }
+  }
+  await ctx.close();
+});
+
+const stackOf = (slug: string) => async ({ page }: { page: import('@playwright/test').Page }) => {
+  await go(page, '/projects/' + slug);
+  return page.evaluate(() => {
+    const dt = Array.from(document.querySelectorAll('dt')).find((d) => /^stack$/i.test((d.textContent || '').trim()));
+    return dt ? Array.from(dt.parentElement!.querySelectorAll('dd li')).map((l) => (l.textContent || '').trim()) : [];
+  });
+};
+
+test('V-3.3 / V-3.4 stacks: HRM on SQL Server (D3), myU keeps Edge.js (L2-D1), no MSSQL anywhere', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  const hh = await stackOf('hung-hau-house')({ page });
+  expect.soft(hh).toContain('SQL Server');
+  expect.soft(hh).not.toContain('MySQL');
+  expect.soft(/MySQL/.test(await page.evaluate(() => document.body.innerText)), 'HRM page mentions MySQL').toBe(false);
+  const myu = await stackOf('myu')({ page });
+  for (const t of ['Edge.js', 'Flutter']) expect.soft(myu).toContain(t);
+  const ev = await stackOf('event-platform')({ page });
+  for (const t of ['Node.js', 'Express', 'React', 'MySQL', 'Redis']) expect.soft(ev, 'event-platform stack').toContain(t);
+  const mssql: string[] = [];
+  for (const r of [...OK_ROUTES, '/projects/event-platform']) { await go(page, r); if (/MSSQL/i.test(await page.evaluate(() => document.body.innerText))) mssql.push(r); }
+  expect.soft(mssql).toEqual([]);
+  await ctx.close();
+});

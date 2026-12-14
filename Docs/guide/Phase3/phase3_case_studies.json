@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "myu",
-      "title": "myU",
+      "title": "myU — Payments & checkout",
       "status": "draft-ready",
       "metrics": {
         "totalOrders": 47288,
@@ -25,7 +25,7 @@
     },
     {
       "id": "myu-id",
-      "title": "MyU ID",
+      "title": "MyU ID — Identity",
       "status": "draft-ready",
       "metrics": {
         "totalUsers": 223864,
@@ -55,7 +55,7 @@
     },
     {
       "id": "hung-hau-house",
-      "title": "Hung Hau House",
+      "title": "Ngôi Nhà Hùng Hậu — Internal HRM",
       "status": "draft-ready",
       "metrics": {},
       "source": [

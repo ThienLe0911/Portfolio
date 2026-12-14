@@ -76,3 +76,13 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
   - `motion-a11y.spec.ts`: danh sách tiêu đề `/projects` khi không JS.
   - `pages.spec.ts`: test AC-9 chip và khối Concept thay bằng test nội dung card (kiểm chip đã chuyển sang V-5.1); map link card còn 3 slug; bỏ ngoại lệ `face-verification` ở metrics; danh sách route kiểm link ngoài.
 - `npx tsc --noEmit`: sạch. `npm run test:e2e` (cloud): **186 pass, 1 fail**. Ca fail là AC-12, do cloud chặn linkedin.com như đã ghi ở L1. Code liên quan (link Contact) không đổi trong T2–T3.
+
+### T4 + T5 — 2026-12-14, cloud
+- Test mới: V-1.1 (4 slug trả 200, đúng tiêu đề), V-2.1/V-2.5/V-3.2 (thứ tự phần, Role/Period/Stack, nhãn FIG., key results khớp bảng nguồn, 2–4 decision có đủ Choice/Why/Trade-off), V-3.3/V-3.4 (HRM SQL Server và không MySQL; myU có Edge.js và Flutter; stack event platform theo X3; không route nào có MSSQL). Trước khi code: **3 đỏ**. Sau khi code: xanh.
+- Test v1 cập nhật theo L2-BR-4:
+  - `helpers.ts`: thêm `event-platform` vào ROUTES và SLUGS.
+  - `pages.spec.ts` AC-10: mục lục 6 → 5 mục, id `my-role`, scroll-spy theo id mới, "By the numbers" → "Key results" (bắt buộc cho cả 4); AC-9: tiêu đề card và map link 4 slug.
+  - `motion-a11y.spec.ts`: tiêu đề `/projects` khi không JS.
+  - `content.spec.ts` D6 → D6/D3: HRM SQL Server, không MySQL.
+- `npx tsc --noEmit`: sạch. `npm run test:e2e` (cloud): **205 pass, 1 fail** (AC-12, cloud chặn linkedin.com; không liên quan).
+- Xem bằng mắt `/projects/event-platform` ở 1440 light và 360 dark: bố cục đúng FR-2, không tràn ngang, mục lục ngang cuộn được ở 360.
