@@ -1,6 +1,6 @@
 # Lát L3 — `first-impression`: Home cho hiring manager remote
 
-- **Trạng thái:** NHÁP (2026-12-14), chờ user duyệt spec và các quyết định L3-D1…D5. Chưa sửa code.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14), cả 5 quyết định L3-D1…D5 theo đề xuất (xem cuối mục "Quyết định"). Copy nháp duyệt cùng spec.
 - **Spec mẹ:** [../spec.md](../spec.md). Lát này dẫn chiếu BR-1…BR-8 và D1–D7, không chép lại.
 - **Phụ thuộc:** L1 `visual-shell` (token, primitive, DrawIn/DrawLine, ScrollReveal). L2 `case-studies` (danh sách case study, `cardResults`). D2 (tín hiệu remote). D7 (ảnh chân dung).
 - **Nhánh:** `feat/v2-first-impression`, tạo từ `main` sau khi L1 và L2 đã merge (`dde3fac`).
@@ -206,6 +206,13 @@ Không có dịch vụ ngoài mới.
 | **L3-D3** | Khối Journey (3 mốc kinh nghiệm) trên Home | **Bỏ.** Nav đã có Experience, và Home ngắn thì đọc nhanh hơn. Phương án giữ: một dòng gọn "HungHau Holdings · DXC Technology → Experience". |
 | **L3-D4** | Ý "Async by default" trong How I work | CV không ghi nguyên văn; đây là suy ra từ spec/ADR. **Giữ** nếu user xác nhận đúng cách làm việc thật; không thì bỏ, còn 3 ý. |
 | **L3-D5** | Nhãn CTA chính: "View case studies" (mới) hay "View Projects" (v1) | **"View case studies"**: khớp nội dung L2 và cách gọi của người tuyển. Test AC-5 v1 cập nhật theo L3-BR-3. |
+
+**Kết quả duyệt (2026-12-14):** user duyệt toàn bộ theo đề xuất.
+- **L3-D1:** proof = 0 errors / 20,100 writes · p95 1.3 s → 0.23 s · 260+ tests · 3 → 1 settlement paths; dòng quy mô 223K+ / 317K+.
+- **L3-D2:** h1 "I build payment, identity and event systems that stay correct under load."
+- **L3-D3:** bỏ khối Journey khỏi Home; xoá `TimelinePreview.tsx`.
+- **L3-D4:** giữ ý "Async by default" (How I work có 4 ý).
+- **L3-D5:** CTA chính "View case studies".
 
 ## Phạm vi ảnh hưởng dự kiến
 
