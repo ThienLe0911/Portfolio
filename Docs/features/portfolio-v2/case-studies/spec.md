@@ -1,6 +1,6 @@
 # Lát L2 — `case-studies`: bộ case study theo CV mới
 
-- **Trạng thái:** ĐÃ DUYỆT (2026-12-14), kèm kết quả L2-D1…D5 ở cuối mục "Quyết định". tasks.md và validation.md chờ duyệt.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14), kèm kết quả L2-D1…D5 ở cuối mục "Quyết định". tasks.md và validation.md đã duyệt cùng ngày.
 - **Spec mẹ:** [../spec.md](../spec.md). Lát này dẫn chiếu BR-1…BR-8 và D1–D7, không chép lại.
 - **Phụ thuộc:** L1 `visual-shell` (token, primitive, draw-in, 404). D3 (SQL Server), D4 (bộ case study).
 - **Nguồn dữ kiện:** Phụ lục A của spec mẹ (CV mới) và `Docs/guide/Phase3/phase3_case_studies.json`, nguồn của các số liệu sản phẩm đã có.

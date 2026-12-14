@@ -1,12 +1,14 @@
 # Validation — L2 `case-studies`
 
-- **Trạng thái:** NHÁP, chờ user duyệt (2026-12-14).
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14). Triển khai trên nhánh `feat/v2-case-studies` (tạo từ L1).
 - **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Test mới viết ở `e2e/tests/v2-l2-case-studies.spec.ts`. Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
 - **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 768×1024, 1024×768, 1440×900; theme light và dark.
 - **Ký hiệu:** `CS` = 4 slug `myu`, `event-platform`, `myu-id`, `hung-hau-house`.
 
-## Baseline (T0)
-(chưa chạy)
+## Baseline (T0) — 2026-12-14, nhánh `feat/v2-case-studies` tạo từ `ecde31a`
+Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ có commit tài liệu (`git diff eb47315 HEAD -- app e2e next.config.js package.json tailwind.config.ts` rỗng). Vì vậy baseline lấy lại số đo của L1 (validation L1 › Báo cáo Lần 1 và Lần 3):
+- `npm run build`: thành công. First Load JS chung **87,1 kB**; `/projects/[slug]` **95,6 kB**; `/projects` **96,4 kB**.
+- `npm run test:e2e`: **214/214 pass** (213 trên cloud + AC-12 chạy lại trên MacBook vì cloud chặn linkedin.com). Không có test đỏ sẵn từ trước.
 
 ## AC-1 — Bộ case study và chuyển hướng
 

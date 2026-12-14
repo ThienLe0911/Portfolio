@@ -1,8 +1,8 @@
 # Tasks — L2 `case-studies`
 
-- **Trạng thái:** NHÁP, chờ user duyệt (2026-12-14).
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14). Triển khai trên nhánh `feat/v2-case-studies` (tạo từ L1).
 - **Spec:** [spec.md](spec.md) (đã duyệt 2026-12-14, gồm L2-D1…D5).
-- **Nhánh:** làm tiếp trên nhánh cloud `feat/v2-visual-shell-lxdt3t`, mỗi task là commit riêng có tiền tố `L2`. Nếu user cho phép tạo nhánh mới thì dùng `feat/v2-case-studies`, tạo từ L1 (hoặc từ `main` nếu L1 đã merge). Rollback = revert các commit L2.
+- **Nhánh:** `feat/v2-case-studies`, tạo từ L1 (`feat/v2-visual-shell-lxdt3t`) theo đề xuất (b) đã duyệt 2026-12-14. Merge riêng sau khi L1 đã merge; rollback = revert merge.
 - **Vòng tự kiểm chứng (SPDD):** mỗi task viết hoặc cập nhật test cho các ca của nó trong `validation.md` → chạy thấy **đỏ** → code → chạy **xanh** → `npx tsc --noEmit` → chạy lại toàn bộ `npm run test:e2e`. Task chỉ "xong" khi các ca của nó xanh.
 - **Cổng duyệt nội dung:** T1 cho ra bản nháp copy tiếng Anh của 4 case study, kèm bảng đối chiếu nguồn số liệu. **User duyệt T1 trước khi T4 đưa copy vào code.**
 - **Thực thi:** tuần tự, tôi tự làm. Các task dùng chung `caseStudies.ts`, `projects.ts` và trang chi tiết, nên không đủ điều kiện giao subagent song song. Ngoại lệ là T6 (4 sơ đồ độc lập): có thể giao subagent nếu user muốn.
