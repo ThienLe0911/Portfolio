@@ -10,19 +10,18 @@ export interface ProjectCardData {
   tagline: string;
   impact?: string;
   tech: string[];
-  metrics: { key: string; label: string; compact: string }[];
+  /** 2–3 key results hiện trên card (v2 L2 FR-4). */
+  results: { value: string; label: string }[];
   live?: string;
 }
 
 const MAX_TECH = 6;
-const MAX_METRICS = 3;
 
 // Cả card bấm được tới case study nhờ "stretched link" (pseudo-element phủ card)
 // nên không cần lồng <a> trong <a>; link live nằm trên lớp phủ (relative z-10).
 export default function ProjectCard({ project }: { project: ProjectCardData }) {
   const tech = project.tech.slice(0, MAX_TECH);
   const extra = project.tech.length - tech.length;
-  const metrics = project.metrics.slice(0, MAX_METRICS);
 
   return (
     <Card
@@ -50,12 +49,12 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
         </ul>
       ) : null}
 
-      {metrics.length > 0 ? (
+      {project.results.length > 0 ? (
         <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
-          {metrics.map((m) => (
-            <div key={m.key} className="flex min-w-0 flex-col-reverse justify-end gap-1">
+          {project.results.map((m) => (
+            <div key={m.value} className="flex min-w-0 flex-col-reverse justify-end gap-1">
               <dt className="text-caption text-muted">{m.label}</dt>
-              <dd className="font-mono text-body-l font-semibold text-fg">{m.compact}</dd>
+              <dd className="font-mono text-body font-semibold text-fg">{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -66,7 +65,7 @@ export default function ProjectCard({ project }: { project: ProjectCardData }) {
           href={`/projects/${project.id}`}
           className="inline-flex min-h-[44px] items-center gap-2 text-body-s font-semibold text-accent after:absolute after:inset-0 after:content-['']"
         >
-          Open case study
+          Read case study
           <ArrowRightIcon size={16} />
         </Link>
         {project.live ? (

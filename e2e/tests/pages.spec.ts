@@ -23,62 +23,24 @@ test('AC-9 /projects columns per viewport', async ({ browser }) => {
   expect.soft(res['1440'].distinctLeft).toBeGreaterThanOrEqual(2);
 });
 
-test('AC-9 filter chips, status line, cards content, Face Verification Concept', async ({ browser }) => {
+// v2 L2: chip lọc và trạng thái pressed nay kiểm ở v2-l2-case-studies.spec.ts (V-5.1);
+// khối Concept (Face Verification) đã gỡ theo D4. Ở đây chỉ giữ kiểm nội dung card.
+test('AC-9 cards content under "All" (case study links, readable metric labels)', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/projects');
-  const group = page.getByRole('group', { name: 'Filter projects' });
-  const chips = await group.getByRole('button').allInnerTexts();
-  console.log('chips:', JSON.stringify(chips));
-  expect.soft(chips.map((c) => c.trim())).toEqual(['Featured', 'Identity', 'Platform', 'Internal Tools']);
-  await expect(group.getByRole('button', { name: 'Featured' })).toHaveAttribute('aria-pressed', 'true');
-  const report: any = {};
-  for (const c of chips) {
-    await group.getByRole('button', { name: c.trim(), exact: true }).click();
-    await expect(group.getByRole('button', { name: c.trim(), exact: true })).toHaveAttribute('aria-pressed', 'true');
-    for (const o of chips.filter((x) => x !== c)) await expect.soft(group.getByRole('button', { name: o.trim(), exact: true })).toHaveAttribute('aria-pressed', 'false');
-    const info = await page.evaluate(() => {
-      const ul = document.querySelector('[role=status]')!.nextElementSibling as HTMLElement | null;
-      const cards = ul ? Array.from(ul.children).map((li) => (li.querySelector('h2,h3')?.textContent || '').trim()) : [];
-      const status = (document.querySelector('[role=status]')?.textContent || '').trim();
-      const empty = Array.from(document.querySelectorAll('p')).some((p) => /No case studies in this category/.test(p.textContent || ''));
-      const fv = Array.from(document.querySelectorAll('h2,h3')).find((h) => /Face Verification/.test(h.textContent || ''));
-      const explorerUl = document.querySelector('[role=status]')!.nextElementSibling as HTMLElement | null;
-      const inGrid = !!(fv && explorerUl && explorerUl.contains(fv));
-      return { cards, status, empty, fvVisible: !!fv && fv.getBoundingClientRect().height > 0, fvInGrid: inGrid };
-    });
-    report[c] = info;
-    expect.soft(info.status, `status ${c}`).toContain(c.trim());
-    const n = info.cards.length;
-    expect.soft(info.status, `status count ${c}`).toMatch(new RegExp(n === 1 ? '^1 case study' : `^${n} case studies`));
-    expect.soft(info.fvVisible, `Face Verification stays visible under chip ${c}`).toBe(true);
-    expect.soft(info.fvInGrid, 'FV not in filtered grid').toBe(false);
-  }
-  console.log('chip report:', JSON.stringify(report, null, 1));
-  record('ac9-chips', report);
-  // Featured has 4 cards; Face Verification Concept block
-  await group.getByRole('button', { name: 'Featured' }).click();
-  expect.soft(report['Featured'].cards).toEqual(['myU', 'MyU ID', 'Events Platform', 'Hung Hau House']);
-  // Cards content
   const cards = await page.evaluate(() => Array.from((document.querySelector('[role=status]')!.nextElementSibling as HTMLElement).children).map((li) => ({
     title: (li.querySelector('h2,h3')?.textContent || '').trim(),
     text: (li as HTMLElement).innerText.replace(/\n+/g, ' | '),
     caseLink: Array.from(li.querySelectorAll('a')).filter((a) => /\/projects\/[a-z-]+$/.test(a.getAttribute('href') || '')).map((a) => a.getAttribute('href')),
-    tags: li.querySelectorAll('li, span').length,
   })));
   console.log('cards:', JSON.stringify(cards, null, 1));
+  // T7 đổi nội dung card theo FR-4.
+  expect.soft(cards.map((c) => c.title)).toEqual(['myU — Payments & checkout', 'Campus event platform', 'MyU ID — Identity', 'Ngôi Nhà Hùng Hậu — Internal HRM']);
   for (const c of cards) {
     expect.soft(c.caseLink.length, `${c.title} case study link`).toBeGreaterThan(0);
-    const metricsPart = c.text.split('| Open case study')[0].split(/\+\d \|/).pop()!;
+    const metricsPart = c.text.split('| Read case study')[0].split(/\+\d \|/).pop()!;
     expect.soft(/[a-z][A-Z][a-z]+\s*\|/.test(metricsPart.replace(/TypeScript|JavaScript|GitHub|TanStack|MyU/g, '')), `${c.title} camelCase metric labels: ${metricsPart}`).toBe(false);
   }
-  // Concept block
-  const concept = await page.evaluate(() => {
-    const fv = Array.from(document.querySelectorAll('h2,h3')).find((h) => /Face Verification/.test(h.textContent || ''))!;
-    const box = fv.closest('section, article, div')!.parentElement!;
-    return { text: (box as HTMLElement).innerText.replace(/\n+/g, ' | ').slice(0, 400), links: Array.from(box.querySelectorAll('a')).map((a) => a.getAttribute('href')) };
-  });
-  console.log('concept:', JSON.stringify(concept));
-  expect.soft(concept.text).toMatch(/Concept/);
   await ctx.close();
 });
 
@@ -86,17 +48,17 @@ test('AC-9 each project card link navigates to the right slug; Open live has new
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/projects');
   const map = await page.evaluate(() => Array.from((document.querySelector('[role=status]')!.nextElementSibling as HTMLElement).children).map((li) => ({ t: (li.querySelector('h2,h3')?.textContent || '').trim(), href: Array.from(li.querySelectorAll('a')).map((a) => a.getAttribute('href')).filter((h) => /^\/projects\//.test(h || ''))[0] })));
-  expect(map.map((m) => m.href)).toEqual(['/projects/myu', '/projects/myu-id', '/projects/events', '/projects/hung-hau-house']);
+  expect(map.map((m) => m.href)).toEqual(['/projects/myu', '/projects/event-platform', '/projects/myu-id', '/projects/hung-hau-house']);
   for (const m of map) {
     await go(page, '/projects');
-    await page.locator('[role=status] + ul > li').filter({ has: page.getByRole('heading', { name: m.t, exact: true }) }).getByRole('link', { name: /Open case study/ }).click();
+    await page.locator('[role=status] + ul > li').filter({ has: page.getByRole('heading', { name: m.t, exact: true }) }).getByRole('link', { name: /Read case study/ }).click();
     await page.waitForURL('**' + m.href);
     await expect(page.locator('h1')).toContainText(m.t);
   }
   await ctx.close();
 });
 
-test('AC-10 five slugs 200, bad slug 404 with link to /projects, h1 count', async ({ browser, request }) => {
+test('AC-10 case-study slugs 200, bad slug 404 with link to /projects, h1 count', async ({ browser, request }) => {
   for (const s of SLUGS) expect.soft((await request.get('/projects/' + s)).status(), s).toBe(200);
   expect((await request.get('/projects/nope')).status()).toBe(404);
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
@@ -112,14 +74,14 @@ test('AC-10 five slugs 200, bad slug 404 with link to /projects, h1 count', asyn
 });
 
 for (const w of [360, 1440]) {
-  test(`AC-10 detail pages @${w}: anchor nav 6 items, anchors land un-obscured, scroll-spy, metrics, related, back-link, external links`, async ({ browser }) => {
+  test(`AC-10 detail pages @${w}: anchor nav 5 items (v2 L2), anchors land un-obscured, scroll-spy, metrics, related, back-link, external links`, async ({ browser }) => {
     const { ctx, page } = await newPage(browser, { w, h: w === 360 ? 800 : 900 });
     const out: any = {};
     for (const s of SLUGS) {
       await go(page, '/projects/' + s);
       const nav = page.getByRole('navigation', { name: 'On this page' });
       const labels = (await nav.getByRole('link').allInnerTexts()).map((x) => x.trim());
-      expect.soft(labels, `${s} anchor labels`).toEqual(['Overview', 'Problem', 'Architecture', 'Challenges', 'Trade-offs', 'Results']);
+      expect.soft(labels, `${s} anchor labels`).toEqual(['Context', 'Problem', 'Decisions', 'Results', 'My role']);
       expect.soft(await page.locator('h1').count(), `${s} h1 count`).toBe(1);
       // back-link
       const back = page.locator('a[href="/projects"]', { hasText: /All projects/ }).first();
@@ -131,9 +93,9 @@ for (const w of [360, 1440]) {
       expect.soft(related && related.length > 0, `${s} related`).toBeTruthy();
       expect.soft(related?.some((h) => h === '/projects/' + s), `${s} related should exclude self`).toBeFalsy();
       // metrics readable
-      const metrics = await page.evaluate(() => { const h = Array.from(document.querySelectorAll('h2,h3,p')).find((x) => /By the numbers|Metrics/i.test(x.textContent || '')); if (!h) return null; const box = h.closest('section') || h.parentElement!; return (box as HTMLElement).innerText.replace(/\n+/g, ' | '); });
+      const metrics = await page.evaluate(() => { const h = Array.from(document.querySelectorAll('h2,h3,p')).find((x) => /Key results/i.test(x.textContent || '')); if (!h) return null; const box = h.closest('section') || h.parentElement!; return (box as HTMLElement).innerText.replace(/\n+/g, ' | '); });
       console.log(`${s} metrics: ${metrics}`);
-      if (s !== 'face-verification' && s !== 'hung-hau-house') expect.soft(metrics, `${s} metrics exist`).toBeTruthy();
+      expect.soft(metrics, `${s} key results exist`).toBeTruthy();
       if (metrics) expect.soft(/[a-z][A-Z]/.test(metrics.replace(/(MyU|myU|OTPs|GitHub|JavaScript|TypeScript)/g, '')), `${s} camelCase in metrics: ${metrics}`).toBe(false);
       // Click each anchor
       const ids: any[] = [];
@@ -155,9 +117,9 @@ for (const w of [360, 1440]) {
           const covered = !!top && !!top.closest('header, nav[aria-label="On this page"]');
           const active = Array.from(nv.querySelectorAll('[aria-current]')).map((a) => a.textContent?.trim());
           return { id, hash: location.hash, headingTop: Math.round(box.top), coverBottom: Math.round(coverBottom), covered, active, sy: Math.round(scrollY), maxScroll: Math.round(document.documentElement.scrollHeight - innerHeight) };
-        }, label.toLowerCase());
+        }, label.toLowerCase().replace(/ /g, '-'));
         ids.push(r);
-        expect.soft(r.hash, `${s} hash for ${label}`).toBe('#' + label.toLowerCase());
+        expect.soft(r.hash, `${s} hash for ${label}`).toBe('#' + label.toLowerCase().replace(/ /g, '-'));
         expect.soft(r.covered, `${s} ${label} heading covered by sticky: ${JSON.stringify(r)}`).toBe(false);
         expect.soft(r.headingTop, `${s} ${label} heading top ${r.headingTop} < sticky bottom ${r.coverBottom}`).toBeGreaterThanOrEqual(r.coverBottom - 1);
         expect.soft(r.active, `${s} ${label} spy`).toEqual([label]);
@@ -166,14 +128,14 @@ for (const w of [360, 1440]) {
       // scroll-spy by scrolling (not clicking)
       await go(page, '/projects/' + s);
       const spy: any[] = [];
-      for (const id of ['problem', 'architecture', 'challenges', 'trade-offs', 'results']) {
+      for (const id of ['problem', 'decisions', 'results', 'my-role']) {
         await page.evaluate((i) => { const el = document.getElementById(i)!; window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 140, behavior: 'instant' as ScrollBehavior }); }, id);
         await page.waitForTimeout(500);
         const act = await page.evaluate(() => Array.from(document.querySelectorAll('nav[aria-label="On this page"] [aria-current]')).map((a) => a.textContent?.trim()));
         spy.push([id, act]);
       }
       console.log(`${s}@${w} scroll-spy:`, JSON.stringify(spy));
-      for (const [id, act] of spy) expect.soft(act, `${s}@${w} spy on scroll to ${id}`).toEqual([id === 'trade-offs' ? 'Trade-offs' : id[0].toUpperCase() + id.slice(1)]);
+      for (const [id, act] of spy) expect.soft(act, `${s}@${w} spy on scroll to ${id}`).toEqual([id === 'my-role' ? 'My role' : id[0].toUpperCase() + id.slice(1)]);
       // external links
       const ext = await page.evaluate(() => Array.from(document.querySelectorAll('a')).filter((a) => /^https?:/.test(a.getAttribute('href') || '') && new URL(a.href).origin !== location.origin).map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel, text: a.textContent?.trim() })));
       for (const e of ext) { expect.soft(e.target, `${s} ${e.href} target`).toBe('_blank'); expect.soft(e.rel, `${s} ${e.href} rel`).toMatch(/noreferrer/); }
@@ -277,7 +239,7 @@ test('AC-12 resume asset 200 application/pdf; Resume buttons Nav/Hero/Contact(/d
 test('External links on every route have target=_blank + rel noreferrer (site-wide)', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   const bad: any[] = []; const seen = new Set<string>();
-  for (const r of ['/', '/projects', '/projects/myu', '/projects/myu-id', '/projects/events', '/projects/hung-hau-house', '/projects/face-verification', '/timeline', '/contact']) {
+  for (const r of ['/', '/projects', '/projects/myu', '/projects/event-platform', '/projects/myu-id', '/projects/hung-hau-house', '/timeline', '/contact']) {
     await go(page, r);
     const ext = await page.evaluate(() => Array.from(document.querySelectorAll('a[href]')).filter((a) => { const h = a.getAttribute('href')!; return /^(https?:|[a-z][a-z0-9+.-]*:)/i.test(h) && !h.startsWith('mailto:') && (!/^https?:/.test(h) || new URL(h).origin !== location.origin); }).map((a) => ({ href: a.getAttribute('href'), target: (a as HTMLAnchorElement).target, rel: (a as HTMLAnchorElement).rel })));
     for (const e of ext) { seen.add(e.href!); if (e.target !== '_blank' || !/noreferrer/.test(e.rel) || !/noopener|noreferrer/.test(e.rel)) bad.push({ r, ...e }); }

@@ -1,6 +1,6 @@
 # Lát L2 — `case-studies`: bộ case study theo CV mới
 
-- **Trạng thái:** ĐÃ DUYỆT (2026-12-14), kèm kết quả L2-D1…D5 ở cuối mục "Quyết định". tasks.md và validation.md chờ duyệt.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14), kèm kết quả L2-D1…D5 ở cuối mục "Quyết định". tasks.md và validation.md đã duyệt cùng ngày.
 - **Spec mẹ:** [../spec.md](../spec.md). Lát này dẫn chiếu BR-1…BR-8 và D1–D7, không chép lại.
 - **Phụ thuộc:** L1 `visual-shell` (token, primitive, draw-in, 404). D3 (SQL Server), D4 (bộ case study).
 - **Nguồn dữ kiện:** Phụ lục A của spec mẹ (CV mới) và `Docs/guide/Phase3/phase3_case_studies.json`, nguồn của các số liệu sản phẩm đã có.
@@ -50,7 +50,7 @@ Bộ case study đổi theo D4 thành 4 case study, viết theo một cấu trú
 
 **FR-2 Cấu trúc chung của một case study.** Mỗi trang có các phần sau, theo đúng thứ tự:
 1. **Đầu trang:** nhãn "CASE STUDY · FIG. 0n", tiêu đề, một câu tóm tắt, vai trò của chủ site (theo CV), thời gian, stack.
-2. **Key results:** 3–4 con số kết quả kèm nhãn ngắn. Số lấy từ CV hoặc Phase 3 (BR-1).
+2. **Key results:** 2–4 con số kết quả kèm nhãn ngắn. Số lấy từ CV hoặc Phase 3 (BR-1).
 3. **Context:** sản phẩm là gì, ai dùng, quy mô.
 4. **Problem:** rủi ro hoặc giới hạn kỹ thuật cụ thể.
 5. **Decisions:** 2–4 quyết định. Mỗi quyết định có ba ý: chọn gì, vì sao, đánh đổi.
@@ -112,7 +112,7 @@ Không có dịch vụ ngoài mới. Chuyển hướng dùng `redirects()` của
 
 - **AC-1 Bộ case study.** `/projects/{myu,event-platform,myu-id,hung-hau-house}` trả 200 với nội dung mới. `/projects/face-verification` chuyển hướng 308 về `/projects`; `/projects/events` chuyển hướng 308 về `/projects#more-work`. Slug sai vẫn ra 404 của L1.
 - **AC-2 Cấu trúc.** Mỗi case study có đủ 7 phần FR-2 theo đúng thứ tự, đúng một `h1`, và mục lục 5 mục chạy được (anchor không bị header che, scroll-spy, không JS vẫn nhảy được).
-- **AC-3 Số liệu.** Mỗi case study có 3–4 key results; mọi con số có trong bảng đối chiếu nguồn của validation.md. Không trang nào ghi MySQL cho Ngôi Nhà Hùng Hậu; Ngôi Nhà Hùng Hậu ghi SQL Server.
+- **AC-3 Số liệu.** Mỗi case study có 2–4 key results (nới từ 3–4 sau X5 ngày 2026-12-14: HRM chỉ có 2 số đo); mọi con số có trong bảng đối chiếu nguồn của validation.md. Không trang nào ghi MySQL cho Ngôi Nhà Hùng Hậu; Ngôi Nhà Hùng Hậu ghi SQL Server.
 - **AC-4 Sơ đồ** (nếu giữ FR-3). Mỗi case study có 1 sơ đồ `role="img"` với `aria-label` khác rỗng. Draw-in chạy một lần; tắt khi reduced-motion; tắt JS vẫn hiện đủ. Không tràn ngang ở 360.
 - **AC-5 Trang Work.** Có 5 chip FR-4 với hành vi như v1. Card đúng nội dung FR-4. Mục `#more-work` có Events Platform. Không còn Face Verification ở bất kỳ route nào.
 - **AC-6 Chất lượng giao.** `npm run test:e2e` xanh (test v1 cập nhật theo L2-BR-4); axe 0 violation trên mọi case study × 2 theme × (360, 1440); `tsc --noEmit` và `npm run build` sạch; ngân sách JS theo NFR.

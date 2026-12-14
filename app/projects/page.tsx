@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Button from '../components/ui/Button';
-import Chip from '../components/ui/Chip';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
@@ -9,8 +8,8 @@ import ProjectsExplorer from '../components/projects/ProjectsExplorer';
 import type { ProjectCardData } from '../components/projects/ProjectCard';
 import {
   filterProjects,
-  getConceptProjects,
-  getFeaturedProjects,
+  getCaseStudies,
+  getMoreWork,
   projectFilters,
   type Project,
 } from '../lib/projects';
@@ -28,17 +27,17 @@ function toCard(p: Project): ProjectCardData {
     tagline: p.story.tagline,
     impact: p.story.impact,
     tech: p.story.tech ?? [],
-    metrics: p.metrics.map(({ key, label, compact }) => ({ key, label, compact })),
+    results: p.story.cardResults ?? [],
     live: p.story.links?.live,
   };
 }
 
 export default function ProjectsPage() {
-  const cards = getFeaturedProjects().map(toCard);
+  const cards = getCaseStudies().map(toCard);
+  const moreWork = getMoreWork();
   const groups = Object.fromEntries(
     projectFilters.map((f) => [f, filterProjects(f).map((p) => p.id)]),
   );
-  const concepts = getConceptProjects();
 
   return (
     <main>
@@ -67,31 +66,31 @@ export default function ProjectsPage() {
         </Container>
       </Section>
 
-      {concepts.length > 0 ? (
-        <Section aria-labelledby="concept-heading" className="pt-0 md:pt-0 lg:pt-0">
+
+      {moreWork.length > 0 ? (
+        <Section id="more-work" aria-labelledby="more-work-heading" className="scroll-mt-16 pt-0 md:pt-0 lg:pt-0">
           <Container>
-            <ScrollReveal>
-              <h2 id="concept-heading" className="sr-only">
-                Concept
+            <div className="border-t border-line pt-10 md:pt-12">
+              <h2 id="more-work-heading" className="text-h3">
+                More work
               </h2>
-              <ul className="grid gap-6">
-                {concepts.map((p) => (
-                  <li
-                    key={p.id}
-                    className="rounded-2xl border border-dashed border-line bg-surface-2 p-6 md:p-7"
-                  >
-                    <Chip tone="accent" mono>
-                      Concept
-                    </Chip>
-                    <h3 className="mt-4 text-h4">{p.title}</h3>
-                    <p className="mt-1 text-body-s text-muted">{p.story.tagline}</p>
-                    <p className="mt-4 max-w-2xl text-body text-muted">
-                      This is an idea still taking shape, not a finished case study.
-                    </p>
+              <p className="mt-2 text-body text-muted">Earlier and smaller projects without a full case study.</p>
+              <ul className="mt-6 grid gap-4">
+                {moreWork.map((p) => (
+                  <li key={p.id} className="grid gap-2 border border-line bg-surface p-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-6 md:p-6">
+                    <h3 className="text-h4">{p.title}</h3>
+                    <div>
+                      <p className="text-body text-muted">
+                        {p.story.summary} <span className="font-mono text-fg">{p.story.impact}</span>
+                      </p>
+                      {p.story.tech?.length ? (
+                        <p className="mt-2 font-mono text-caption text-muted">{p.story.tech.join(' · ')}</p>
+                      ) : null}
+                    </div>
                   </li>
                 ))}
               </ul>
-            </ScrollReveal>
+            </div>
           </Container>
         </Section>
       ) : null}

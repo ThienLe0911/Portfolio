@@ -1,6 +1,6 @@
 // Dữ kiện nghề nghiệp lấy từ CV "Fullstack developer" (nguồn sự thật — spec BR-1).
 // Spec Phụ lục A. CỐ Ý không có số điện thoại (BR-3).
-// D6 (chốt lại 2026-10-16): Ngôi Nhà Hùng Hậu dùng MySQL, khớp CV PDF.
+// D3 (v2, 2026-12-13): Ngôi Nhà Hùng Hậu dùng SQL Server theo CV mới (thay quyết định MySQL 2026-10-16).
 
 export const profile = {
   name: 'Le Hoang Thien',
@@ -107,7 +107,7 @@ export const experience: ExperienceEntry[] = [
         name: 'Ngôi Nhà Hùng Hậu — Internal HRM & Content Management Platform',
         summary:
           'Internal platform for employee management, internal communications and configurable mobile content delivery.',
-        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Node.js', 'MySQL', 'Redis', 'Socket.IO', 'AWS S3'],
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Node.js', 'SQL Server', 'Redis', 'Socket.IO', 'AWS S3'],
         caseStudy: 'hung-hau-house',
         bullets: [
           {

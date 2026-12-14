@@ -3,8 +3,8 @@ import { newPage, go, OK_ROUTES, ROUTES, record, scrollThrough } from './helpers
 
 const expectedActive: Record<string, string | null> = {
   // v2 L1: brand về `/` nên Home không còn link riêng; Work = /projects, Experience = /timeline.
-  '/': null, '/projects': 'Work', '/projects/myu': 'Work', '/projects/myu-id': 'Work', '/projects/events': 'Work',
-  '/projects/hung-hau-house': 'Work', '/projects/face-verification': 'Work', '/timeline': 'Experience', '/contact': 'Contact',
+  '/': null, '/projects': 'Work', '/projects/myu': 'Work', '/projects/myu-id': 'Work',
+  '/projects/hung-hau-house': 'Work', '/timeline': 'Experience', '/contact': 'Contact',
 };
 
 test('AC-4 desktop nav: links, active state aria-current, toggle, Resume CTA', async ({ browser }) => {

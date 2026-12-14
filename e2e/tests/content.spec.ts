@@ -182,13 +182,15 @@ test('AC-13 scan visible text, attributes, title/meta of every route for interna
   await ctx.close();
 });
 
-test('D6 stack data on UI: HungHau House, myU, MSSQL absent', async ({ browser }) => {
+// v2 L2: HRM dùng SQL Server (D3) thay MySQL; myU giữ Edge.js (L2-D1).
+test('D6/D3 stack data on UI: Ngôi Nhà Hùng Hậu on SQL Server, myU, MSSQL absent', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/projects/hung-hau-house');
   const hh = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
   const stackHH = await page.evaluate(() => { const l = Array.from(document.querySelectorAll('dt, p, h2, h3, span')).find((e) => /^stack$/i.test((e.textContent || '').trim())); return l ? (l.parentElement?.textContent || '') : ''; });
   console.log('HH stack block:', stackHH);
-  for (const s of ['Next.js 16', 'React 19', 'MySQL', 'Socket.IO']) expect.soft(stackHH, `HH stack ${s}`).toContain(s);
+  for (const s of ['Next.js 16', 'React 19', 'SQL Server', 'Socket.IO']) expect.soft(stackHH, `HH stack ${s}`).toContain(s);
+  expect.soft(stackHH, 'HH stack has no MySQL (D3)').not.toContain('MySQL');
   expect.soft(/AWS S3/.test(stackHH), 'HH stack has "AWS S3": ' + stackHH).toBe(true);
   expect.soft(/MSSQL/i.test(hh), 'HH MSSQL').toBe(false);
   await go(page, '/projects/myu');

@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "myu",
-      "title": "myU",
+      "title": "myU — Payments & checkout",
       "status": "draft-ready",
       "metrics": {
         "totalOrders": 47288,
@@ -15,8 +15,17 @@
       ]
     },
     {
+      "id": "event-platform",
+      "title": "Campus event platform",
+      "status": "draft-ready",
+      "metrics": {},
+      "source": [
+        "Le Hoang Thien CV (2026-12): HungHau Holdings, event & minigame platform"
+      ]
+    },
+    {
       "id": "myu-id",
-      "title": "MyU ID",
+      "title": "MyU ID — Identity",
       "status": "draft-ready",
       "metrics": {
         "totalUsers": 223864,
@@ -31,7 +40,7 @@
     {
       "id": "events",
       "title": "Events Platform",
-      "status": "draft-ready",
+      "status": "more-work",
       "metrics": {
         "eventsOrganized": 48,
         "surveyResponses": 270524,
@@ -46,20 +55,13 @@
     },
     {
       "id": "hung-hau-house",
-      "title": "Hung Hau House",
+      "title": "Ngôi Nhà Hùng Hậu — Internal HRM",
       "status": "draft-ready",
       "metrics": {},
       "source": [
         "Docs/Hung Hau House/tonghopduanNgoinhaHunghau.md",
         "Docs/Hung Hau House/tonghopduanNgoinhaHunghauFE.md"
       ]
-    },
-    {
-      "id": "face-verification",
-      "title": "Face Verification",
-      "status": "optional-placeholder",
-      "metrics": {},
-      "source": []
     }
   ]
 }

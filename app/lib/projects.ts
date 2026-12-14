@@ -1,11 +1,16 @@
 // Lớp truy cập dữ liệu dự án dùng chung cho Home, /projects, /projects/[slug].
 // Gộp phase3_case_studies.json (metrics, status) với caseStudies.ts (nội dung kể chuyện).
-// KHÔNG bao giờ hiển thị `status` thô hay `source` ra UI — chỉ dùng `isConcept`.
+// KHÔNG bao giờ hiển thị `status` thô hay `source` ra UI — chỉ dùng `kind`.
+// v2 L2 (D4): bỏ concept (Face Verification); Events Platform cũ thành "More work" (không có trang chi tiết).
 
 import { caseStudyContent } from './portfolio';
 import { projectStories, type ProjectCategory, type ProjectStory } from './caseStudies';
 
+export type { Decision, KeyResult } from './caseStudies';
 export type { ProjectCategory, ProjectStory };
+
+/** `case-study`: có trang /projects/[slug]. `more-work`: chỉ hiện gọn ở /projects#more-work. */
+export type ProjectKind = 'case-study' | 'more-work';
 
 export interface ProjectMetric {
   key: string;
@@ -20,8 +25,7 @@ export interface ProjectMetric {
 export interface Project {
   id: string;
   title: string;
-  /** Placeholder chưa đủ điều kiện làm case study hoàn chỉnh (BR-7). */
-  isConcept: boolean;
+  kind: ProjectKind;
   metrics: ProjectMetric[];
   story: ProjectStory;
 }
@@ -77,52 +81,56 @@ const allProjects: Project[] = caseStudyContent.projects.flatMap((p) => {
     {
       id: p.id,
       title: p.title,
-      isConcept: p.status === 'optional-placeholder',
+      kind: (p.status === 'more-work' ? 'more-work' : 'case-study') as ProjectKind,
       metrics: buildMetrics(p.metrics as Record<string, number>),
       story,
     },
   ];
 });
 
-/** Tất cả dự án theo thứ tự trong dữ liệu (kể cả concept). */
+/** Tất cả dự án theo thứ tự trong dữ liệu (case study + more work). */
 export function getAllProjects(): Project[] {
   return allProjects;
 }
 
-/** Case study đầy đủ (không gồm concept): myU, MyU ID, Events, Hung Hau House. */
-export function getFeaturedProjects(): Project[] {
-  return allProjects.filter((p) => !p.isConcept);
+/** Case study có trang chi tiết, theo thứ tự FR-1 (thứ tự trong Phase 3 JSON). */
+export function getCaseStudies(): Project[] {
+  return allProjects.filter((p) => p.kind === 'case-study');
 }
 
-/** Dự án concept/placeholder (vd. Face Verification) — hiển thị tách biệt. */
-export function getConceptProjects(): Project[] {
-  return allProjects.filter((p) => p.isConcept);
+/** Giữ tên cũ cho Home (L3 sẽ làm lại Home). */
+export const getFeaturedProjects = getCaseStudies;
+
+/** Dự án phụ cho mục "More work" (vd. Events Platform cũ). */
+export function getMoreWork(): Project[] {
+  return allProjects.filter((p) => p.kind === 'more-work');
 }
 
+/** Chỉ trả case study (dự án "more work" không có trang chi tiết). */
 export function getProject(slug: string): Project | undefined {
-  return allProjects.find((p) => p.id === slug);
+  return getCaseStudies().find((p) => p.id === slug);
 }
 
 /** Dự án liên quan: ưu tiên cùng phân loại, sau đó các case study còn lại. */
 export function getRelatedProjects(slug: string, limit = 2): Project[] {
   const current = getProject(slug);
-  const others = getFeaturedProjects().filter((p) => p.id !== slug);
+  const others = getCaseStudies().filter((p) => p.id !== slug);
   if (!current) return others.slice(0, limit);
   const shared = (p: Project) => p.story.categories.some((c) => current.story.categories.includes(c));
   return [...others.filter(shared), ...others.filter((p) => !shared(p))].slice(0, limit);
 }
 
-/** Chip lọc ở /projects: "Featured" = tất cả case study đầy đủ. */
-export const projectFilters = ['Featured', 'Identity', 'Platform', 'Internal Tools'] as const;
+/** Chip lọc ở /projects (v2 L2 FR-4): "All" = mọi case study. */
+export const projectFilters = ['All', 'Payments', 'Identity', 'Real-time & performance', 'Internal tools'] as const;
 export type ProjectFilter = (typeof projectFilters)[number];
 
 export function filterProjects(filter: ProjectFilter): Project[] {
-  const featured = getFeaturedProjects();
-  if (filter === 'Featured') return featured;
-  return featured.filter((p) => p.story.categories.includes(filter));
+  const all = getCaseStudies();
+  if (filter === 'All') return all;
+  return all.filter((p) => p.story.categories.includes(filter));
 }
 
 /** Dùng cho generateStaticParams của /projects/[slug]. */
 export function getAllProjectSlugs(): string[] {
-  return allProjects.map((p) => p.id);
+  return getCaseStudies().map((p) => p.id);
 }

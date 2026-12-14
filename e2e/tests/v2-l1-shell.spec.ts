@@ -88,8 +88,8 @@ test('V-3.1 desktop header: monogram, name → /, Work/Experience/Contact, remot
 test('V-3.2 / V-3.3 aria-current maps routes; home and 404 have none', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   const want: Record<string, string[]> = {
-    '/': [], '/projects': ['Work'], '/projects/myu': ['Work'], '/projects/myu-id': ['Work'], '/projects/events': ['Work'],
-    '/projects/hung-hau-house': ['Work'], '/projects/face-verification': ['Work'], '/timeline': ['Experience'], '/contact': ['Contact'],
+    '/': [], '/projects': ['Work'], '/projects/myu': ['Work'], '/projects/myu-id': ['Work'],
+    '/projects/hung-hau-house': ['Work'], '/timeline': ['Experience'], '/contact': ['Contact'],
     '/khong-ton-tai': [], '/projects/nope': [],
   };
   for (const [r, exp] of Object.entries(want)) {
