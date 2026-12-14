@@ -1,5 +1,19 @@
-// Phân loại cho filter chip ở /projects (Phase 4 navigation.md).
-export type ProjectCategory = 'Identity' | 'Platform' | 'Internal Tools';
+// Phân loại cho filter chip ở /projects (v2 L2 FR-4). Một case study có thể thuộc nhiều nhóm.
+export type ProjectCategory = 'Payments' | 'Identity' | 'Real-time & performance' | 'Internal tools';
+
+/** Một con số kết quả ở đầu case study (v2 L2 FR-2). Nguồn ghi bằng comment `// CV 2026-12` hoặc Phase 3. */
+export interface KeyResult {
+  value: string;
+  label: string;
+}
+
+/** Một quyết định kỹ thuật: chọn gì, vì sao, đánh đổi (v2 L2 FR-2). */
+export interface Decision {
+  title: string;
+  choice: string;
+  why: string;
+  tradeOff: string;
+}
 
 export interface ProjectStory {
   tagline: string;
@@ -12,7 +26,19 @@ export interface ProjectStory {
   links?: { live?: string; deeplink?: string; deeplinkAndroid?: string };
   skills?: string[];
   tech?: string[];
-  sections: [string, string][];
+  /** Nội dung v1 (6 mục). T4 của L2 thay bằng cấu trúc FR-2 bên dưới rồi gỡ trường này. */
+  sections?: [string, string][];
+  // --- Cấu trúc case study v2 (L2 FR-2), điền ở T4 sau khi nội dung được duyệt ---
+  period?: string;
+  keyResults?: KeyResult[];
+  context?: string;
+  problem?: string;
+  decisions?: Decision[];
+  results?: string;
+  /** "My role": chỉ những việc CV ghi là của chủ site (L2-BR-3). */
+  myRole?: string;
+  /** Sơ đồ FIG. n (L2 FR-3), map tới component trong `app/components/project/figures`. */
+  figure?: 'settlement' | 'leaderboard-cache' | 'otp-fallback' | 'hrm-pipeline';
 }
 
 export const projectStories: Record<string, ProjectStory> = {
@@ -21,7 +47,7 @@ export const projectStories: Record<string, ProjectStory> = {
     summary: 'Built a production-grade commerce platform with strong observability, payment reliability, and scalable module boundaries.',
     role: 'Full-stack Developer',
     impact: '317K+ transactions processed across orders, payments and operations.',
-    categories: ['Platform'],
+    categories: ['Payments'],
     links: {
       live: 'https://myu.vn/',
       deeplink: 'https://myu.onelink.me/Rp8t/itf3vbo1',
@@ -58,7 +84,8 @@ export const projectStories: Record<string, ProjectStory> = {
     tagline: 'Dynamic event operations platform',
     summary: 'Designed a flexible form and survey platform for large events with strong FE resilience and high-concurrency handling.',
     impact: '270K+ survey responses across 48 events.',
-    categories: ['Platform'],
+    // v2 L2 (D4): chuyển xuống mục "More work", không còn trang chi tiết.
+    categories: [],
     skills: ['Forms', 'Survey', 'Events Ops'],
     tech: ['Node.js', 'Express', 'Gatsby', 'React', 'Sequelize', 'S3', 'MSAL'],
     sections: [
@@ -75,7 +102,7 @@ export const projectStories: Record<string, ProjectStory> = {
     summary: 'Shaped a modern web platform with clear app-router architecture, hybrid SSR/CSR patterns, and dependable auth/data flows.',
     role: 'Full-stack Developer',
     impact: 'A maintainable Next.js foundation with consistent auth and clearer data flow.',
-    categories: ['Internal Tools'],
+    categories: ['Internal tools', 'Real-time & performance'],
     links: {
       live: 'https://hrm.hexagon.xyz/auth/login',
       deeplink: 'https://hrm.hexagon.xyz/open-app',
@@ -93,17 +120,4 @@ export const projectStories: Record<string, ProjectStory> = {
       ['Results', 'The result is a more stable foundation for future modules, better operational visibility, and a cleaner architecture for growth.']
     ]
   },
-  'face-verification': {
-    tagline: 'Optional security module',
-    summary: 'A concept for stronger proof-of-presence and trust in sensitive verification flows.',
-    categories: [],
-    sections: [
-      ['Overview', 'Face Verification is positioned as an optional trust layer for user verification scenarios where identity confidence matters.'],
-      ['Problem', 'Some flows need better proof-of-presence than a simple credential check. The main challenge is adding security without hurting usability.'],
-      ['Architecture', 'The concept relies on a dedicated verification step, secure data flow, and clear separation from the core auth experience.'],
-      ['Challenges', 'This module needs extra trust, privacy, and operational safeguards before it should be promoted to a public-facing case study.'],
-      ['Trade-offs', 'The approach favors stronger verification and trust at the cost of added complexity and security review.'],
-      ['Results', 'This stays a concept until the product and security requirements are fully defined.']
-    ]
-  }
 };

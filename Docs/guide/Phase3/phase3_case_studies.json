@@ -15,6 +15,15 @@
       ]
     },
     {
+      "id": "event-platform",
+      "title": "Campus event platform",
+      "status": "draft-ready",
+      "metrics": {},
+      "source": [
+        "Le Hoang Thien CV (2026-12): HungHau Holdings, event & minigame platform"
+      ]
+    },
+    {
       "id": "myu-id",
       "title": "MyU ID",
       "status": "draft-ready",
@@ -31,7 +40,7 @@
     {
       "id": "events",
       "title": "Events Platform",
-      "status": "draft-ready",
+      "status": "more-work",
       "metrics": {
         "eventsOrganized": 48,
         "surveyResponses": 270524,
@@ -53,13 +62,6 @@
         "Docs/Hung Hau House/tonghopduanNgoinhaHunghau.md",
         "Docs/Hung Hau House/tonghopduanNgoinhaHunghauFE.md"
       ]
-    },
-    {
-      "id": "face-verification",
-      "title": "Face Verification",
-      "status": "optional-placeholder",
-      "metrics": {},
-      "source": []
     }
   ]
 }

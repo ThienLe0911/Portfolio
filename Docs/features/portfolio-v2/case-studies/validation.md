@@ -67,4 +67,12 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
 | V-6.4 | **Kiểm tay:** ảnh chụp `/projects` + 4 `CS` × 4 độ rộng × 2 theme | Không tràn ngang, không chồng chữ, sơ đồ đọc được ở 360 |
 
 ## Báo cáo
-(chưa chạy)
+
+### T2 + T3 — 2026-12-14, cloud
+- Test mới ở `e2e/tests/v2-l2-case-studies.spec.ts`: V-1.2, V-1.3, V-1.4, V-5.1, V-3.5/V-5.4 (Face Verification). Lần chạy trước khi code: **4 đỏ, 1 xanh**. V-1.4 xanh sẵn vì là ca chặn hồi quy. Sau khi code: **5/5 xanh**.
+- Test v1 cập nhật theo L2-BR-4:
+  - `helpers.ts`: ROUTES và SLUGS bỏ `events`, `face-verification`.
+  - `ac4-nav.spec.ts`, `v2-l1-shell.spec.ts`: bỏ hai route đó khỏi bảng `aria-current`.
+  - `motion-a11y.spec.ts`: danh sách tiêu đề `/projects` khi không JS.
+  - `pages.spec.ts`: test AC-9 chip và khối Concept thay bằng test nội dung card (kiểm chip đã chuyển sang V-5.1); map link card còn 3 slug; bỏ ngoại lệ `face-verification` ở metrics; danh sách route kiểm link ngoài.
+- `npx tsc --noEmit`: sạch. `npm run test:e2e` (cloud): **186 pass, 1 fail**. Ca fail là AC-12, do cloud chặn linkedin.com như đã ghi ở L1. Code liên quan (link Contact) không đổi trong T2–T3.

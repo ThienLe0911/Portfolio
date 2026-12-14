@@ -37,7 +37,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const { story } = project;
   const related = getRelatedProjects(params.slug, 2);
 
-  const sections = story.sections.map(([title, text]) => ({ id: slugify(title), title, text }));
+  const sections = (story.sections ?? []).map(([title, text]) => ({ id: slugify(title), title, text }));
   const navItems = sections.map(({ id, title }) => ({ id, label: title }));
 
   const externalLinks = [
@@ -59,19 +59,10 @@ export default function ProjectDetailPage({ params }: PageProps) {
               All projects
             </Link>
 
-            {project.isConcept ? (
-              <div role="note" className="mt-4 max-w-3xl rounded-2xl border border-accent/30 bg-accent/10 px-5 py-4">
-                <p className="text-body font-semibold text-fg">Concept — not a finished case study</p>
-                <p className="mt-1 text-body-s text-muted">
-                  This page describes a direction under consideration. It is not delivered work and has no results to
-                  report.
-                </p>
-              </div>
-            ) : null}
 
             <div className="mt-6 max-w-3xl">
               <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
-                {project.isConcept ? 'Concept' : 'Case study'}
+                Case study
               </p>
               <h1 className="mt-3 text-display">{project.title}</h1>
               <p className="mt-4 font-heading text-h4 text-fg">{story.tagline}</p>
