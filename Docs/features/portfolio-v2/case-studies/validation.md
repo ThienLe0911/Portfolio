@@ -92,3 +92,12 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
 - Sửa sau khi xem bằng mắt: đường nối lệch tâm khi có nhãn; hàng 3 hộp gãy thành 2 + 1; nhãn "one refresh at a time" tràn khung ở 360 (V-4.4 bắt được). Đã sửa, V-4.4 xanh.
 - `v2-l2` + `ac2-axe`: xanh, axe 0 violation trên 4 case study × 2 theme × (360, 1440).
 - `ac15-layout`: 48 đỏ, cùng một lỗi console `favicon.ico 404`. Chạy lại trên code L1 `81d21e0` cho kết quả như nhau, nên đây là lỗi môi trường có từ trước (xem tasks.md › Phát hiện ngoài phạm vi). Phần kiểm tràn ngang trong các test này không có lỗi.
+
+### T7 + T8 — 2026-12-14, cloud (hồi quy cuối lát)
+- Test mới: V-5.2 (4 card đúng thứ tự, tiêu đề, tagline + impact, kết quả trên card khớp key results, có stack, link "Read case study" đúng slug), V-5.3 (`#more-work` có Events Platform, "48", "270K+", không link chi tiết, không bị chip lọc), V-1.3 phần trình duyệt (`/projects/events` → `/projects#more-work`, heading không bị header che). Trước khi code: **3 đỏ**. Sau khi code: xanh.
+- Test v1 cập nhật: `pages.spec.ts` AC-9 dùng nhãn link "Read case study".
+- **`npm run test:e2e` (cloud): 212 pass, 1 fail.** Ca fail là AC-12: cloud chặn linkedin.com, code liên quan không đổi từ L1, và ca này đã đạt trên MacBook ở L1. `ac15-layout` (favicon) xanh ở lần chạy này.
+- **`npx tsc --noEmit`:** sạch. **`npm run build`:** thành công. First Load JS chung **87,1 kB**, `/projects/[slug]` **95,6 kB**, `/projects` **96,4 kB**: bằng baseline T0, tăng 0 kB (V-6.3 đạt, ngân sách ≤ 5 kB).
+- **V-6.2 axe:** 0 violation trên `/projects` và 4 case study × 2 theme × (360, 1440), nằm trong `ac2-axe`.
+- **V-6.4 kiểm tay:** 40 ảnh (`/projects` + 4 case study × 4 độ rộng × 2 theme) ở `e2e/shots/v2-l2/` (không commit). Đã xem 1440 light, 360 dark và 768/1024 ở cả hai theme: không tràn ngang, không chồng chữ, sơ đồ đọc được ở 360.
+- **Trạng thái các AC:** AC-1 → AC-6 đạt trên cloud. Còn mở: AC-12 cần chạy lại trên máy có mạng ra LinkedIn để có xác nhận "xanh toàn bộ" cho lần giao này; favicon chờ user quyết định (tasks.md).

@@ -32,8 +32,8 @@ export interface ProjectStory {
   role?: string;
   period?: string;
   keyResults?: KeyResult[];
-  /** Giá trị (trong keyResults) hiện trên card ở /projects, theo thứ tự. */
-  cardResults?: string[];
+  /** 2–3 kết quả cho card ở /projects: giá trị lấy từ keyResults, nhãn rút ngắn. */
+  cardResults?: KeyResult[];
   context?: string;
   problem?: string;
   decisions?: Decision[];
@@ -65,7 +65,11 @@ export const projectStories: Record<string, ProjectStory> = {
       { value: '5', label: 'Payment methods on the same settlement path' }, // S4 CV 2026-12
       { value: '317K+', label: 'Transactions processed on the platform' }, // S1 Phase 3
     ],
-    cardResults: ['317K+', '3 → 1', '260+'],
+    cardResults: [
+      { value: '317K+', label: 'Transactions' },
+      { value: '3 → 1', label: 'Settlement paths' },
+      { value: '260+', label: 'Rollout tests' },
+    ],
     context:
       'myU is a multi-product commerce platform with a customer website, an admin console, a Flutter app on iOS and Android, and a shared identity service. Customers pay through four payment gateways or an in-app coin wallet. Checkout also enforces business rules: coupon whitelists, per-user limits, shop-specific coupons and self-pickup orders.',
     problem:
@@ -115,7 +119,11 @@ export const projectStories: Record<string, ProjectStory> = {
       { value: '~6,500 → 8', label: 'Leaderboard polls in 65 s served by 8 DB queries (p95 3 ms)' }, // S7 CV 2026-12
       { value: '3×', label: 'Write throughput after fixing the real bottleneck' }, // S8 CV 2026-12
     ],
-    cardResults: ['0 errors', '1.3 s → 0.23 s', '~6,500 → 8'],
+    cardResults: [
+      { value: '0 errors', label: 'At 3,000 users' },
+      { value: '1.3 s → 0.23 s', label: 'Check-in p95' },
+      { value: '~6,500 → 8', label: 'Polls → DB queries' },
+    ],
     context:
       'Campus events at HungHau run games for students and staff: QR check-in, voting, quizzes, photo contests and a lucky draw. People sign in with Microsoft 365. One backend serves every campaign; each event gets its own React frontend.',
     problem:
@@ -170,7 +178,11 @@ export const projectStories: Record<string, ProjectStory> = {
       { value: '10K+', label: 'Registered devices under verification' }, // S11 Phase 3
       { value: '309K+', label: 'OTPs sent' }, // S12 Phase 3
     ],
-    cardResults: ['223K+', '10K+', '309K+'],
+    cardResults: [
+      { value: '223K+', label: 'Users' },
+      { value: '10K+', label: 'Devices' },
+      { value: '309K+', label: 'OTPs sent' },
+    ],
     context:
       'Every myU product (web, admin and the Flutter app) signs users in through MyU ID. It runs OAuth 2.0 flows, social login and token refresh, and it keeps a structured log of every step of the auth flows.',
     problem:
@@ -240,7 +252,10 @@ export const projectStories: Record<string, ProjectStory> = {
       { value: '100', label: 'Concurrent registrations in a load test' }, // S13 CV 2026-12
       { value: '0', label: 'Duplicate or lost records in that test' }, // S13 CV 2026-12
     ],
-    cardResults: ['100', '0'],
+    cardResults: [
+      { value: '100', label: 'Concurrent registrations' },
+      { value: '0', label: 'Duplicates or lost records' },
+    ],
     context:
       'The platform covers users and organization, news posts with comments and reactions, multi-level performance reviews, dynamic registration forms and a server-driven CMS for the mobile app. It runs on Next.js with SQL Server, and every employee signs in with Azure AD.',
     problem:

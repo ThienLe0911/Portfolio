@@ -9,6 +9,7 @@ import type { ProjectCardData } from '../components/projects/ProjectCard';
 import {
   filterProjects,
   getCaseStudies,
+  getMoreWork,
   projectFilters,
   type Project,
 } from '../lib/projects';
@@ -26,13 +27,14 @@ function toCard(p: Project): ProjectCardData {
     tagline: p.story.tagline,
     impact: p.story.impact,
     tech: p.story.tech ?? [],
-    metrics: p.metrics.map(({ key, label, compact }) => ({ key, label, compact })),
+    results: p.story.cardResults ?? [],
     live: p.story.links?.live,
   };
 }
 
 export default function ProjectsPage() {
   const cards = getCaseStudies().map(toCard);
+  const moreWork = getMoreWork();
   const groups = Object.fromEntries(
     projectFilters.map((f) => [f, filterProjects(f).map((p) => p.id)]),
   );
@@ -64,6 +66,34 @@ export default function ProjectsPage() {
         </Container>
       </Section>
 
+
+      {moreWork.length > 0 ? (
+        <Section id="more-work" aria-labelledby="more-work-heading" className="scroll-mt-16 pt-0 md:pt-0 lg:pt-0">
+          <Container>
+            <div className="border-t border-line pt-10 md:pt-12">
+              <h2 id="more-work-heading" className="text-h3">
+                More work
+              </h2>
+              <p className="mt-2 text-body text-muted">Earlier and smaller projects without a full case study.</p>
+              <ul className="mt-6 grid gap-4">
+                {moreWork.map((p) => (
+                  <li key={p.id} className="grid gap-2 border border-line bg-surface p-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-6 md:p-6">
+                    <h3 className="text-h4">{p.title}</h3>
+                    <div>
+                      <p className="text-body text-muted">
+                        {p.story.summary} <span className="font-mono text-fg">{p.story.impact}</span>
+                      </p>
+                      {p.story.tech?.length ? (
+                        <p className="mt-2 font-mono text-caption text-muted">{p.story.tech.join(' · ')}</p>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
 
       <Section tone="muted" aria-labelledby="projects-contact-heading">
         <Container>

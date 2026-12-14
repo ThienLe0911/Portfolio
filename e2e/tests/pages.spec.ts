@@ -38,7 +38,7 @@ test('AC-9 cards content under "All" (case study links, readable metric labels)'
   expect.soft(cards.map((c) => c.title)).toEqual(['myU — Payments & checkout', 'Campus event platform', 'MyU ID — Identity', 'Ngôi Nhà Hùng Hậu — Internal HRM']);
   for (const c of cards) {
     expect.soft(c.caseLink.length, `${c.title} case study link`).toBeGreaterThan(0);
-    const metricsPart = c.text.split('| Open case study')[0].split(/\+\d \|/).pop()!;
+    const metricsPart = c.text.split('| Read case study')[0].split(/\+\d \|/).pop()!;
     expect.soft(/[a-z][A-Z][a-z]+\s*\|/.test(metricsPart.replace(/TypeScript|JavaScript|GitHub|TanStack|MyU/g, '')), `${c.title} camelCase metric labels: ${metricsPart}`).toBe(false);
   }
   await ctx.close();
@@ -51,7 +51,7 @@ test('AC-9 each project card link navigates to the right slug; Open live has new
   expect(map.map((m) => m.href)).toEqual(['/projects/myu', '/projects/event-platform', '/projects/myu-id', '/projects/hung-hau-house']);
   for (const m of map) {
     await go(page, '/projects');
-    await page.locator('[role=status] + ul > li').filter({ has: page.getByRole('heading', { name: m.t, exact: true }) }).getByRole('link', { name: /Open case study/ }).click();
+    await page.locator('[role=status] + ul > li').filter({ has: page.getByRole('heading', { name: m.t, exact: true }) }).getByRole('link', { name: /Read case study/ }).click();
     await page.waitForURL('**' + m.href);
     await expect(page.locator('h1')).toContainText(m.t);
   }

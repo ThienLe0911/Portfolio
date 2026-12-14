@@ -201,3 +201,68 @@ test('V-4.4 figures do not overflow at 360', async ({ browser }) => {
   }
   await ctx.close();
 });
+
+// ---- T7: trang Work (AC-5) ----
+
+const CARD_RESULTS: Record<string, string[]> = {
+  myu: ['317K+', '3 → 1', '260+'],
+  'event-platform': ['0 errors', '1.3 s → 0.23 s', '~6,500 → 8'],
+  'myu-id': ['223K+', '10K+', '309K+'],
+  'hung-hau-house': ['100', '0'],
+};
+
+test('V-5.2 cards under "All": order, tagline, impact, 2–3 results, stack, Read case study link', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  await go(page, '/projects');
+  const cards = await page.evaluate(() => Array.from((document.querySelector('[role=status]')!.nextElementSibling as HTMLElement).children).map((li) => ({
+    title: (li.querySelector('h3')?.textContent || '').trim(),
+    paras: Array.from(li.querySelectorAll('p')).map((p) => (p.textContent || '').trim()).filter(Boolean),
+    results: Array.from(li.querySelectorAll('dl dd')).map((d) => (d.textContent || '').trim()),
+    stack: li.querySelectorAll('ul[aria-label$="technologies"] li').length,
+    read: Array.from(li.querySelectorAll('a')).filter((a) => /Read case study/.test(a.textContent || '')).map((a) => a.getAttribute('href')),
+  })));
+  expect(cards.map((c) => c.read[0])).toEqual(Object.keys(CS).map((s) => '/projects/' + s));
+  cards.forEach((c, i) => {
+    const slug = Object.keys(CS)[i];
+    expect.soft(c.title, slug).toBe(CS[slug].title);
+    expect.soft(c.paras.length, `${slug} tagline + impact`).toBeGreaterThanOrEqual(2);
+    expect.soft(c.results, `${slug} card results`).toEqual(CARD_RESULTS[slug]);
+    expect.soft(c.stack, `${slug} stack chips`).toBeGreaterThan(0);
+  });
+  await ctx.close();
+});
+
+test('V-5.3 More work section: Events Platform with 48 and 270K+, no detail link, not filtered', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  await go(page, '/projects');
+  const read = async () => page.evaluate(() => {
+    const sec = document.getElementById('more-work');
+    return sec ? { heading: (sec.querySelector('h2')?.textContent || '').trim(), text: (sec as HTMLElement).innerText, links: Array.from(sec.querySelectorAll('a')).map((a) => a.getAttribute('href')) } : null;
+  });
+  const mw = await read();
+  expect(mw, 'section #more-work').not.toBeNull();
+  expect.soft(mw!.heading).toBe('More work');
+  expect.soft(mw!.text).toContain('Events Platform');
+  expect.soft(mw!.text).toContain('48');
+  expect.soft(mw!.text).toContain('270K+');
+  expect.soft(mw!.links).not.toContain('/projects/events');
+  await page.getByRole('group', { name: 'Filter projects' }).getByRole('button', { name: 'Identity', exact: true }).click();
+  expect.soft((await read())?.text, 'More work unaffected by chips').toContain('Events Platform');
+  await ctx.close();
+});
+
+test('V-1.3 (browser) /projects/events lands on #more-work, heading not under the header', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  await page.goto('/projects/events');
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => {
+    const h = document.querySelector('#more-work h2')!.getBoundingClientRect();
+    const hdr = document.querySelector('header')!.getBoundingClientRect().bottom;
+    return { path: location.pathname, hash: location.hash, top: h.top, hdr, inView: h.top < innerHeight };
+  });
+  expect(r.path).toBe('/projects');
+  expect(r.hash).toBe('#more-work');
+  expect.soft(r.top, JSON.stringify(r)).toBeGreaterThanOrEqual(r.hdr - 1);
+  expect.soft(r.inView).toBe(true);
+  await ctx.close();
+});
