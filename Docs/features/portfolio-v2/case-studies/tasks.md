@@ -22,7 +22,7 @@
 ## Tiến độ
 
 - **T0** xong 2026-12-14 (baseline dùng lại số đo L1, code không đổi).
-- **T1** nháp xong 2026-12-14, **chờ user duyệt** (`content-draft.md`, X1–X8).
+- **T1** xong: nội dung được duyệt 2026-12-14 (X3, X4, X5 có sửa; xem đầu `content-draft.md`).
 - **T2 + T3** xong 2026-12-14, chung một commit `L2 T2+T3`. Lệch so với bảng trên:
   - Danh sách chip lọc nằm trong dữ liệu (`projectFilters`), nên chip mới (All, Payments, Identity, Real-time & performance, Internal tools) đã hiện ngay từ T2. V-5.1 vì thế chuyển từ T7 sang T2. T7 còn lại: card mới và mục More work.
   - Trạng thái tạm thời của nhánh: `/projects` và Home hiện 3 case study (myU, MyU ID, Hung Hau House). Events Platform tạm không hiện cho tới khi T7 dựng mục More work. Campus event platform có trong JSON nhưng chưa có nội dung nên chưa có trang; T4 thêm.

@@ -34,7 +34,7 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
 | Mã | Input / điều kiện | Kết quả mong đợi |
 |---|---|---|
 | V-3.1 | **Kiểm tay (T1):** bảng đối chiếu nguồn trong `content-draft.md` | Mọi con số trên 4 trang có một dòng nguồn trỏ tới CV (Phụ lục A) hoặc Phase 3 JSON; không có số không nguồn |
-| V-3.2 | Key results của mọi `CS` | 3–4 mục, mỗi mục có giá trị và nhãn; giá trị khớp chính xác bảng nguồn (test so chuỗi với danh sách trong test) |
+| V-3.2 | Key results của mọi `CS` | 2–4 mục, mỗi mục có giá trị và nhãn; giá trị khớp chính xác bảng nguồn (test so chuỗi với danh sách trong test) |
 | V-3.3 | Toàn site, mọi route | Không trang nào ghi "MySQL" trong khối stack hay mô tả của Ngôi Nhà Hùng Hậu; `/projects/hung-hau-house` có "SQL Server" trong Stack; không route nào có chuỗi "MSSQL". Dòng stack Ngôi Nhà Hùng Hậu trong `app/lib/cv.ts` (hiện chưa hiển thị trên `/timeline`) ghi SQL Server: kiểm khi review diff |
 | V-3.4 | Stack myU | Có "Edge.js" (L2-D1) và "Flutter" |
 | V-3.5 (sai) | Mọi route | Không có Face Verification; không có số điện thoại (`+84`, `0847`, `847`); không có chữ nội bộ (Phase, draft, handoff…) theo test AC-13 v1 |

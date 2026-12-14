@@ -1,6 +1,10 @@
 # Nháp nội dung — L2 `case-studies` (T1)
 
-- **Trạng thái:** NHÁP, chờ user duyệt (2026-12-14). Sau khi duyệt, T4 đưa nguyên văn phần copy tiếng Anh vào `app/lib/caseStudies.ts`.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14) với các trả lời sau. T4 đưa nguyên văn phần copy tiếng Anh vào `app/lib/caseStudies.ts`.
+  - **X3:** stack event platform = Node.js · Express · React · MySQL · Redis · Microsoft 365 (OAuth 2.0).
+  - **X4:** chống trùng bằng unique constraint kết hợp row lock khi update. Copy đã sửa theo.
+  - **X5:** export Excel theo lô thuộc hệ thống support ticket, không phải HRM. Gỡ key result "Flat" khỏi HRM, HRM còn 2 key results; AC-3 nới thành "2–4 key results". S14 không dùng.
+  - **X1, X2, X6, X7, X8:** duyệt theo đề xuất.
 - **Quy ước:**
   - Copy công khai bằng tiếng Anh (BR-3); ghi chú cho user bằng tiếng Việt, đặt trong khối `> Ghi chú`.
   - Mọi con số có mã nguồn `[S#]`, tra ở bảng **Đối chiếu nguồn** cuối file (L2-BR-1).
@@ -29,7 +33,7 @@
 **Card impact:** Rebuilt order payments around one idempotent settlement path, verified by 260+ automated tests.
 **Card numbers:** 317K+ transactions processed `[S1]` · 3 → 1 settlement paths `[S2]` · 260+ sandbox & concurrency tests `[S3]`
 **Categories:** Payments
-**Period:** Oct 2024 – Present **[XÁC NHẬN X1]**
+**Period:** Oct 2024 – Present (X1 ✓)
 **Role (đầu trang):** Full-stack Developer
 **Stack:** Flutter · Node.js · Koa · Edge.js · Sequelize · MySQL · Redis · S3 (giữ v1; Edge.js theo L2-D1)
 **Links:** Live · App deeplink (giữ v1)
@@ -46,7 +50,7 @@
 
 **Context.** myU is a multi-product commerce platform with a customer website, an admin console, a Flutter app on iOS and Android, and a shared identity service. Customers pay through four payment gateways or an in-app coin wallet. Checkout also enforces business rules: coupon whitelists, per-user limits, shop-specific coupons and self-pickup orders.
 
-**Problem.** Three separate code paths could settle the same order **[XÁC NHẬN X2]**. Under concurrent callbacks and retries, they could disagree about an order's state. A gateway could also confirm a payment that the platform never recorded. Concurrent requests could create duplicate orders or vendor transactions. In payments, every one of these is a support ticket or a financial discrepancy.
+**Problem.** Three separate code paths could settle the same order (X2 ✓). Under concurrent callbacks and retries, they could disagree about an order's state. A gateway could also confirm a payment that the platform never recorded. Concurrent requests could create duplicate orders or vendor transactions. In payments, every one of these is a support ticket or a financial discrepancy.
 
 **Decisions**
 1. **One idempotent settlement handler.**
@@ -77,9 +81,9 @@
 **Card impact:** 3,000 concurrent users, 0 errors across 20,100 writes, with no duplicate check-ins or votes.
 **Card numbers:** 0 errors / 20,100 writes `[S5]` · p95 1.3 s → 0.23 s `[S6]` · ~6,500 polls → 8 queries `[S7]`
 **Categories:** Real-time & performance
-**Period:** Oct 2024 – Present **[XÁC NHẬN X1]**
+**Period:** Oct 2024 – Present (X1 ✓)
 **Role (đầu trang):** Full-stack Developer
-**Stack:** Node.js · React · Microsoft 365 (OAuth 2.0) · Redis **[XÁC NHẬN X3]**
+**Stack:** Node.js · Express · React · MySQL · Redis · Microsoft 365 (OAuth 2.0) (X3)
 **Links:** không có
 
 **Summary:** One shared backend and several React frontends run campus event games (QR check-in, voting, quizzes and photo contests) for thousands of people at once. I made it correct and fast under that load.
@@ -110,7 +114,7 @@
    - *Why:* requests timed out after 13–15 s following quiet periods. I traced the cause to stale pooled connections and reproduced it through a TCP proxy before fixing it `[S9]`.
    - *Trade-off:* a fresh connection costs a little after idle time.
 4. **Make duplicates impossible, then prove it.**
-   - *Choice:* uniqueness enforced in the database **[XÁC NHẬN X4]**, plus a ledger reconciled after every load-test run.
+   - *Choice:* unique constraints in the database combined with row locks on updates (X4), plus a ledger reconciled after every load-test run.
    - *Why:* "no duplicate votes" has to hold under concurrency, not only in normal use.
    - *Trade-off:* duplicate attempts become errors that the frontend must handle gracefully.
 
@@ -129,7 +133,7 @@
 **Card impact:** 223K+ users and 10K+ devices on one identity layer, with OTP that falls back from Zalo to SMS.
 **Card numbers:** 223K+ users `[S10]` · 10K+ registered devices `[S11]` · 309K+ OTPs sent `[S12]`
 **Categories:** Identity
-**Period:** Oct 2024 – Present **[XÁC NHẬN X1]**
+**Period:** Oct 2024 – Present (X1 ✓)
 **Role (đầu trang):** Full-stack Developer
 **Stack:** Node.js · Koa · Sequelize · MySQL · Redis · Elasticsearch · Zalo ZNS · Grafana
 **Links:** không có
@@ -156,7 +160,7 @@
    - *Trade-off:* one extra step on a new device.
 2. **Zalo first, SMS as fallback.**
    - *Choice:* send OTP through Zalo ZNS and fall back to SMS automatically when delivery fails.
-   - *Why:* most users are on Zalo **[XÁC NHẬN X7]**, and a failed message should never end a sign-in.
+   - *Why:* most users are on Zalo (X7 ✓), and a failed message should never end a sign-in.
    - *Trade-off:* two providers to integrate and monitor, each with its own delivery states.
 3. **Watch the flow, not only the server.**
    - *Choice:* monitor login flows in Grafana, using the step-level logs the service already writes.
@@ -180,7 +184,7 @@
 **Card impact:** An HRM platform with Azure AD sign-in, audited APIs and real-time posts; 100 concurrent registrations without a duplicate.
 **Card numbers:** 100 concurrent registrations `[S13]` · 0 duplicates or lost records `[S13]`
 **Categories:** Internal tools · Real-time & performance
-**Period:** Oct 2024 – Present **[XÁC NHẬN X1]**
+**Period:** Oct 2024 – Present (X1 ✓)
 **Role (đầu trang):** Full-stack Developer
 **Stack:** Next.js 16 · React 19 · TypeScript · SQL Server · Sequelize · TanStack Query · Socket.IO · AWS S3 · Azure AD (D3; bỏ MySQL)
 **Links:** Live · Deeplink · Android deeplink (giữ v1, L2-D5)
@@ -192,9 +196,8 @@
 |---|---|
 | 100 | Concurrent registrations in a load test `[S13]` |
 | 0 | Duplicate or lost records in that test `[S13]` |
-| Flat | Memory use when exporting large Excel files `[S14]` **[XÁC NHẬN X5]** |
 
-> Ghi chú: HRM ít số đo, nên chỉ có 3 key results và một mục là "Flat". Nếu X5 sai thì còn 2 mục: khi đó tôi đề nghị nới AC-3 thành "2–4 key results".
+> Ghi chú: X5 = export Excel thuộc support ticket, nên HRM chỉ còn 2 key results (AC-3 đã nới thành 2–4).
 
 **Context.** The platform covers users and organization, news posts with comments and reactions, multi-level performance reviews, dynamic registration forms and a server-driven CMS for the mobile app. It runs on Next.js with SQL Server, and every employee signs in with Azure AD.
 
@@ -206,7 +209,7 @@
    - *Why:* tracing, auth and auditing are guaranteed rather than remembered endpoint by endpoint.
    - *Trade-off:* a small cost on every request, and the order of the chain becomes part of the contract.
 2. **Registrations that cannot duplicate.**
-   - *Choice:* a transactional write with a uniqueness guarantee **[XÁC NHẬN X6]**, load-tested with 100 concurrent registrations `[S13]`.
+   - *Choice:* a transactional write with a uniqueness guarantee (X6 ✓), load-tested with 100 concurrent registrations `[S13]`.
    - *Why:* when registration opens, many staff submit at the same second.
    - *Trade-off:* a rejected duplicate has to show a clear message instead of a generic error.
 3. **Server-rendered data-heavy pages with TanStack Query.**
@@ -254,7 +257,7 @@
 | S11 | 10K+ devices | Phase 3 JSON, `myu-id.registeredDevices` = 10,454 |
 | S12 | 309K+ OTPs | Phase 3 JSON, `myu-id.otpSent` = 309,239 |
 | S13 | 100 đăng ký đồng thời, không trùng, không mất | CV, mục Internal HRM platform |
-| S14 | Bộ nhớ phẳng khi export Excel lớn | CV, mục Performance (dự án: chờ X5) |
+| S14 | (không dùng: export Excel thuộc hệ thống support ticket, X5) | — |
 | S15 | 48 events, 270K+ responses | Phase 3 JSON, `events.eventsOrganized` = 48, `surveyResponses` = 270,524 |
 
 Các dữ kiện không phải số (tên cổng thanh toán, Zalo ZNS, Azure AD, Microsoft 365, Grafana, middleware chain, server-driven CMS) đều lấy từ CV. Riêng chuỗi middleware lấy thêm từ `Docs/Hung Hau House/tonghopduanNgoinhaHunghau.md` §1.3; OAuth 2.0, social login và log từng bước của MyU ID lấy từ `Docs/myu & id-myu/tonghopDuanMyuIdMyu.md` §2–3.
