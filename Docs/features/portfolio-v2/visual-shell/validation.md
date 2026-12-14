@@ -83,4 +83,13 @@
   - Ca fail: `pages.spec.ts` › AC-12, bước cuối bấm link LinkedIn và chờ tab mới mở `linkedin.com`. Tab nhận `chrome-error://chromewebdata/` vì proxy mạng của môi trường cloud chặn `www.linkedin.com` (403). Các kiểm tra trước đó trong cùng test (tải PDF, href, `target=_blank`, `rel=noreferrer`) đều đạt. Kết luận: **lỗi môi trường, không phải lỗi code**; cần chạy lại ca này trên máy local hoặc nơi được truy cập LinkedIn để đóng.
   - Ghi chú môi trường: bản `@playwright/test` của dự án đòi Chromium build 1248, cloud chỉ có 1243. Lần chạy này dùng config phụ tạm thời (không commit) đặt `launchOptions.executablePath = /opt/pw-browsers/chromium`; nội dung test không đổi.
 - Kết quả theo AC: AC-1 → AC-6 các ca tự động đều xanh (gồm V-1.5 và V-4.3 axe 0 violation). V-5.5 (kiểm tay qua URL công khai): **chưa chạy**. V-7.1: xanh trừ ca môi trường nêu trên. V-7.4: diff tài liệu thiết kế đã áp dụng ở commit `docs(v2)…`.
-- Còn lại của T9: chụp ảnh 5 route × 4 độ rộng × 2 theme và xem bằng mắt (gồm ảnh OG cho V-5.4); chạy lại AC-12 ở môi trường có mạng ra LinkedIn.
+- Còn lại của T9: chạy lại AC-12 ở môi trường có mạng ra LinkedIn.
+
+### Lần 2 — 2026-12-14, kiểm bằng mắt (T9)
+- Ảnh chụp: 6 trang (`/`, `/projects`, `/projects/myu`, `/timeline`, `/contact`, 404) × 4 độ rộng (360, 768, 1024, 1440) × 2 theme, toàn trang, kèm màn hình đầu ở 360, drawer mở và ảnh OG. Lưu ở `e2e/shots/v2-l1/` (không commit, theo `.gitignore`). Chụp với `reducedMotion: reduce`: chụp toàn trang bằng cuộn lập trình không kích hoạt reveal; khi cuộn thật bằng chuột, các mục reveal hiện đủ, opacity 1 và không có lỗi console.
+- Kết quả: lưới giấy kẻ ô, góc vuông, viền mảnh, font, nav (gạch chân mục active), nhãn Remote · GMT+7, drawer, footer và khung "FIG. 404" hiển thị đúng ở cả hai theme và bốn độ rộng. Không thấy tràn ngang hay chồng chữ. **V-5.4 đạt:** ảnh OG có tên, "Full-stack Developer", "Remote · GMT+7" và không có số điện thoại.
+- Ghi nhận cho các lát sau (không chặn L1):
+  1. Ảnh OG render bằng font dự phòng của `next/og`, không phải Space Grotesk/Inter. Có thể nhúng font vào `opengraph-image.tsx`.
+  2. Thẻ Hung Hau House và stack trên site vẫn ghi **MySQL**, trong khi D3 chốt SQL Server. Test v1 `content.spec.ts` › "D6 … MSSQL absent" cũng đang khẳng định điều ngược với D3. Xử lý ở lát nội dung.
+  3. `/timeline` có cụm tiếng Việt "Ngôi Nhà Hùng Hậu" trong copy tiếng Anh. Cần xác nhận đây là tên riêng có chủ đích.
+  4. Ảnh hero và ảnh ở Contact vẫn là ảnh minh hoạ, chờ ảnh thật (D7).

@@ -1,7 +1,7 @@
 # Tasks — L1 `visual-shell`
 
 - **Trạng thái:** ĐÃ DUYỆT (2026-12-13). Đang triển khai. Nhánh desktop `feat/v2-visual-shell`; từ 2026-12-13 tiếp tục trên cloud ở nhánh `feat/v2-visual-shell-lxdt3t`.
-- **Tiến độ (2026-12-13):** T0–T8 xong (code T1–T7 ở commit `feat(v2): L1 visual shell…`; T8 ở commit `docs(v2): apply L1 design-doc updates…`). T9 đang làm: e2e, tsc, build, First Load JS đã chạy (xem validation.md › Báo cáo); còn chụp ảnh 5 route × 4 độ rộng × 2 theme và kiểm tay ảnh OG.
+- **Tiến độ (2026-12-13):** T0–T8 xong (code T1–T7 ở commit `feat(v2): L1 visual shell…`; T8 ở commit `docs(v2): apply L1 design-doc updates…`). T9 đang làm: e2e, tsc, build, First Load JS đã chạy (xem validation.md › Báo cáo); ảnh chụp và kiểm bằng mắt xong 2026-12-14 (đạt); còn chạy lại AC-12 ở môi trường có mạng ra LinkedIn và V-5.5 (cần URL công khai).
 - **Spec:** [spec.md](spec.md) (đã duyệt 2026-12-13).
 - **Nhánh:** `feat/v2-visual-shell` tạo từ `main`; merge riêng khi lát đạt (rollback = revert merge).
 - **Vòng tự kiểm chứng (SPDD):** mỗi task viết hoặc cập nhật test cho các ca của nó trong `validation.md` → chạy thấy **đỏ** → code → chạy **xanh** → `npx tsc --noEmit` → chạy lại toàn bộ `npm run test:e2e`. Task chỉ "xong" khi các ca của nó xanh. Test v1 đổi vì spec đổi được liệt kê ở cột "Test v1 cập nhật".
