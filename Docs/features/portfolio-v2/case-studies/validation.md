@@ -101,3 +101,11 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
 - **V-6.2 axe:** 0 violation trên `/projects` và 4 case study × 2 theme × (360, 1440), nằm trong `ac2-axe`.
 - **V-6.4 kiểm tay:** 40 ảnh (`/projects` + 4 case study × 4 độ rộng × 2 theme) ở `e2e/shots/v2-l2/` (không commit). Đã xem 1440 light, 360 dark và 768/1024 ở cả hai theme: không tràn ngang, không chồng chữ, sơ đồ đọc được ở 360.
 - **Trạng thái các AC:** AC-1 → AC-6 đạt trên cloud. Còn mở: AC-12 cần chạy lại trên máy có mạng ra LinkedIn để có xác nhận "xanh toàn bộ" cho lần giao này; favicon chờ user quyết định (tasks.md).
+
+### CHG-icon — 2026-12-14, cloud (user duyệt)
+- Thay đổi: thêm `app/icon.svg`, monogram LHT kiểu Engineering Blueprint (giấy kẻ ô, khung mực, ô nhấn cam ở góc). Có bản tối qua `prefers-color-scheme`. Next.js tự chèn `<link rel="icon" type="image/svg+xml" href="/icon.svg?…">` vào mọi route. Không thêm dependency.
+- Test mới `CHG-icon` (trong `v2-l2-case-studies.spec.ts`): 5 route có link icon SVG; `/icon.svg` trả 200 `image/svg+xml`, nội dung có "LHT"; không có request favicon nào trả 4xx. Trước khi code: **đỏ**. Sau khi code: xanh.
+- Xem bằng mắt ở 16/32/256 px, sáng và tối: đọc được chữ LHT ở 16 px.
+- `npx tsc --noEmit`: sạch. **`npm run test:e2e` (cloud): 213 pass, 1 fail** (AC-12, cloud chặn linkedin.com). Build trong webServer thành công.
+- AC-12: chạy lại trên MacBook (xem mục dưới).
+

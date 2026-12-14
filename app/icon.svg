@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>LHT — Le Hoang Thien</title>
+  <style>
+    .paper { fill: #F4F1EA; }
+    .grid { stroke: #1C1B19; stroke-opacity: 0.08; stroke-width: 0.5; }
+    .frame { fill: none; stroke: #1C1B19; stroke-width: 2; }
+    .ink { fill: #1C1B19; }
+    .accent { fill: #B23A0B; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #0E1A2B; }
+      .grid { stroke: #E9EEF5; stroke-opacity: 0.1; }
+      .frame { stroke: #E9EEF5; }
+      .ink { fill: #E9EEF5; }
+      .accent { fill: #FF9A5C; }
+    }
+  </style>
+  <!-- Giấy kẻ ô, khung vuông và monogram LHT của Engineering Blueprint (v2 L1). -->
+  <rect class="paper" x="0" y="0" width="32" height="32" />
+  <path class="grid" d="M8 0V32M16 0V32M24 0V32M0 8H32M0 16H32M0 24H32" />
+  <rect class="frame" x="1" y="1" width="30" height="30" />
+  <!-- "L" -->
+  <path class="ink" d="M5 9h2.6v11.4H12V23H5z" />
+  <!-- "H" -->
+  <path class="ink" d="M13 9h2.6v5.4h2.8V9H21v14h-2.6v-6h-2.8v6H13z" />
+  <!-- "T" -->
+  <path class="ink" d="M21.6 9H28v2.6h-1.9V23h-2.6V11.6h-1.9z" />
+  <!-- dấu góc màu nhấn, như nhãn FIG. -->
+  <rect class="accent" x="25" y="25" width="5" height="5" />
+</svg>

@@ -266,3 +266,24 @@ test('V-1.3 (browser) /projects/events lands on #more-work, heading not under th
   expect.soft(r.inView).toBe(true);
   await ctx.close();
 });
+
+// ---- CHG favicon (user duyệt 2026-12-14): app/icon.svg, monogram LHT ----
+
+test('CHG-icon every route links an SVG icon that loads, and no /favicon.ico 404 is requested', async ({ browser, request }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  const bad: string[] = [];
+  page.on('response', (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
+  for (const r of ['/', '/projects', '/projects/myu', '/timeline', '/contact']) {
+    await go(page, r);
+    const href = await page.evaluate(() => document.querySelector('link[rel~="icon"][type="image/svg+xml"]')?.getAttribute('href') || '');
+    expect.soft(href, `${r} icon link`).toMatch(/^\/icon\.svg/);
+    if (href) {
+      const res = await request.get(href);
+      expect.soft(res.status(), `${r} icon status`).toBe(200);
+      expect.soft(res.headers()['content-type'] || '', `${r} icon type`).toContain('image/svg+xml');
+      expect.soft((await res.text()).includes('LHT'), `${r} icon monogram`).toBe(true);
+    }
+  }
+  expect.soft(bad.filter((b) => /favicon/.test(b))).toEqual([]);
+  await ctx.close();
+});
