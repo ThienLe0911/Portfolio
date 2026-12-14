@@ -1,98 +1,236 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { caseStudyContent } from '../../lib/portfolio';
-import { projectStories } from '../../lib/caseStudies';
+import { notFound } from 'next/navigation';
+import ScrollReveal from '../../components/ScrollReveal';
+import { ArrowUpRightIcon } from '../../components/icons';
+import SectionNav from '../../components/project/SectionNav';
+import { slugify } from '../../components/project/slug';
+import Button from '../../components/ui/Button';
+import Card from '../../components/ui/Card';
+import Chip from '../../components/ui/Chip';
+import Container from '../../components/ui/Container';
+import Section from '../../components/ui/Section';
+import SectionHeader from '../../components/ui/SectionHeader';
+import { getAllProjectSlugs, getProject, getRelatedProjects } from '../../lib/projects';
 
-export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const project = caseStudyContent.projects.find((item) => item.id === params.slug);
-  const story = project
-    ? (projectStories[params.slug as keyof typeof projectStories] as (typeof projectStories)[keyof typeof projectStories] & {
-        skills?: string[];
-        tech?: string[];
-        links?: { live?: string; deeplink?: string; deeplinkAndroid?: string };
-      })
-    : null;
+type PageProps = { params: { slug: string } };
 
-  if (!project) {
-    return (
-      <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#0f172a_0%,_#020617_45%,_#01030a_100%)] px-6 py-12 text-slate-100">
-        <section className="mx-auto max-w-4xl rounded-3xl border border-slate-800 bg-slate-900/75 p-8 text-center shadow-2xl shadow-black/30 backdrop-blur">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Project</p>
-          <h1 className="mt-4 text-3xl font-semibold text-white">Project not found</h1>
-          <p className="mt-3 text-slate-300">The requested case study is not available yet in the current content bundle.</p>
-          <Link href="/projects" className="mt-6 inline-flex rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-400/20">Back to projects</Link>
-        </section>
-      </main>
-    );
-  }
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
+}
+
+export function generateMetadata({ params }: PageProps): Metadata {
+  const project = getProject(params.slug);
+  if (!project) return { title: 'Project not found' };
+  return {
+    title: project.title,
+    description: project.story.summary,
+  };
+}
+
+const metaLabel = 'font-mono text-caption uppercase tracking-[0.14em] text-muted';
+
+export default function ProjectDetailPage({ params }: PageProps) {
+  const project = getProject(params.slug);
+  if (!project) notFound();
+
+  const { story } = project;
+  const related = getRelatedProjects(params.slug, 2);
+
+  const sections = story.sections.map(([title, text]) => ({ id: slugify(title), title, text }));
+  const navItems = sections.map(({ id, title }) => ({ id, label: title }));
+
+  const externalLinks = [
+    { href: story.links?.live, label: 'Open live project' },
+    { href: story.links?.deeplink, label: 'Open app deeplink' },
+    { href: story.links?.deeplinkAndroid, label: 'Android deeplink' },
+  ].filter((link): link is { href: string; label: string } => Boolean(link.href));
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#0f172a_0%,_#020617_45%,_#01030a_100%)] px-6 py-12 text-slate-100">
-      <section className="mx-auto flex max-w-6xl flex-col gap-8">
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8 shadow-2xl shadow-black/30 backdrop-blur">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Case Study</p>
-          <h1 className="mt-3 text-4xl font-semibold text-white md:text-5xl">{project.title}</h1>
-          <p className="mt-2 text-sm uppercase tracking-[0.25em] text-cyan-200">{story?.tagline}</p>
-          <p className="mt-4 max-w-3xl text-slate-300">{story?.summary}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <span className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-sm text-slate-200">Status: {project.status}</span>
-            <div className="flex gap-2 flex-wrap">
-              {(story?.skills || []).map((s) => (
-                <span key={s} className="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-sm text-slate-200">{s}</span>
+    <main>
+      <article>
+        <header className="pb-12 pt-10 md:pb-16 md:pt-14">
+          <Container>
+            <Link
+              href="/projects"
+              className="inline-flex min-h-[44px] items-center gap-2 text-body-s font-medium text-muted transition-colors duration-fast ease-primary hover:text-fg"
+            >
+              <span aria-hidden="true">←</span>
+              All projects
+            </Link>
+
+            {project.isConcept ? (
+              <div role="note" className="mt-4 max-w-3xl rounded-2xl border border-accent/30 bg-accent/10 px-5 py-4">
+                <p className="text-body font-semibold text-fg">Concept — not a finished case study</p>
+                <p className="mt-1 text-body-s text-muted">
+                  This page describes a direction under consideration. It is not delivered work and has no results to
+                  report.
+                </p>
+              </div>
+            ) : null}
+
+            <div className="mt-6 max-w-3xl">
+              <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
+                {project.isConcept ? 'Concept' : 'Case study'}
+              </p>
+              <h1 className="mt-3 text-display">{project.title}</h1>
+              <p className="mt-4 font-heading text-h4 text-fg">{story.tagline}</p>
+              <p className="mt-4 text-body-l text-muted">{story.summary}</p>
+
+              {story.role || story.tech?.length || story.skills?.length ? (
+                <dl className="mt-8 grid gap-5">
+                  {story.role ? (
+                    <div>
+                      <dt className={metaLabel}>Role</dt>
+                      <dd className="mt-2 text-body text-fg">{story.role}</dd>
+                    </div>
+                  ) : null}
+                  {story.tech?.length ? (
+                    <div>
+                      <dt className={metaLabel}>Stack</dt>
+                      <dd className="mt-2">
+                        <ul className="flex flex-wrap gap-2">
+                          {story.tech.map((item) => (
+                            <li key={item}>
+                              <Chip mono>{item}</Chip>
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  ) : null}
+                  {story.skills?.length ? (
+                    <div>
+                      <dt className={metaLabel}>Skills</dt>
+                      <dd className="mt-2">
+                        <ul className="flex flex-wrap gap-2">
+                          {story.skills.map((item) => (
+                            <li key={item}>
+                              <Chip>{item}</Chip>
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
+
+              {externalLinks.length > 0 ? (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {externalLinks.map((link) => (
+                    <Button key={link.label} href={link.href} external variant="secondary">
+                      {link.label}
+                      <ArrowUpRightIcon size={16} />
+                    </Button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </Container>
+        </header>
+
+        {project.metrics.length > 0 ? (
+          <section
+            aria-labelledby="metrics-heading"
+            className="border-y border-line bg-surface py-10 md:py-14"
+          >
+            <Container>
+              <h2 id="metrics-heading" className="text-h4">
+                By the numbers
+              </h2>
+              <dl className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-4">
+                {project.metrics.map((metric) => (
+                  <Card key={metric.key} className="flex flex-col p-4 md:p-5">
+                    <dt className="order-2 mt-1 text-body-s text-muted">{metric.label}</dt>
+                    <dd className="order-1 font-mono text-h4 text-fg md:text-h3">{metric.display}</dd>
+                  </Card>
+                ))}
+              </dl>
+            </Container>
+          </section>
+        ) : null}
+
+        <Container className="py-10 md:py-16 lg:py-20">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[13rem_minmax(0,68ch)] lg:gap-16">
+            <SectionNav items={navItems} />
+
+            <div>
+              {sections.map(({ id, title, text }) => (
+                <section
+                  key={id}
+                  id={id}
+                  aria-labelledby={`${id}-heading`}
+                  className="scroll-mt-12 border-t border-line py-10 first:border-t-0 first:pt-0 md:py-12 md:first:pt-0 lg:scroll-mt-4"
+                >
+                  <h2 id={`${id}-heading`} className="text-h3">
+                    {title}
+                  </h2>
+                  <p className="mt-5 text-body-l text-muted">{text}</p>
+                </section>
               ))}
             </div>
           </div>
-          {story?.links ? (
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={story.links.live} target="_blank" rel="noreferrer" className="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100 hover:bg-cyan-400/20">Open live project</a>
-              <a href={story.links.deeplink} target="_blank" rel="noreferrer" className="rounded-full border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm text-slate-100 hover:border-cyan-400/60 hover:bg-slate-800">Open app deeplink</a>
-              {story.links.deeplinkAndroid ? (
-                <a href={story.links.deeplinkAndroid} target="_blank" rel="noreferrer" className="rounded-full border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm text-slate-100 hover:border-cyan-400/60 hover:bg-slate-800">Android deeplink</a>
-              ) : null}
+        </Container>
+      </article>
+
+      {related.length > 0 ? (
+        <Section tone="muted" aria-labelledby="related-heading">
+          <Container>
+            <SectionHeader
+              id="related-heading"
+              title="Related projects"
+              action={
+                <Button href="/projects" variant="ghost">
+                  All projects
+                </Button>
+              }
+            />
+            <ScrollReveal className="mt-10">
+              <ul className="grid gap-6 md:grid-cols-2">
+                {related.map((item) => (
+                  <li key={item.id} className="flex">
+                    <Card
+                      interactive
+                      as="article"
+                      className="relative flex w-full flex-col p-6 focus-within:border-accent/60 md:p-8"
+                    >
+                      <p className={metaLabel}>{item.story.tagline}</p>
+                      <h3 className="mt-3 text-h4">
+                        <Link
+                          href={`/projects/${item.id}`}
+                          className="after:absolute after:inset-0 after:rounded-2xl"
+                        >
+                          {item.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-3 text-body text-muted">{item.story.impact ?? item.story.summary}</p>
+                      <p className="mt-auto pt-6 text-body-s font-semibold text-accent">View case study</p>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
+          </Container>
+        </Section>
+      ) : null}
+
+      <Section aria-labelledby="contact-cta-heading">
+        <Container size="narrow">
+          <ScrollReveal>
+            <SectionHeader
+              id="contact-cta-heading"
+              title="Want to talk about this work?"
+              description="I am happy to walk through the decisions behind it, or discuss how I could help on your team."
+            />
+            <div className="mt-8">
+              <Button href="/contact" size="lg">
+                Get in touch
+              </Button>
             </div>
-          ) : null}
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <article className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur">
-            <h2 className="text-xl font-semibold text-white">Highlights</h2>
-            <ul className="mt-4 space-y-3 text-slate-200">
-              <li>• Product and platform impact captured from the case-study draft.</li>
-              <li>• Metrics are rendered directly from the Phase 3 dataset.</li>
-              <li>• This page now shows the real narrative structure for the project.</li>
-            </ul>
-          </article>
-
-          <article className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur">
-            <h2 className="text-xl font-semibold text-white">Metrics</h2>
-            <div className="mt-4 space-y-3">
-              {Object.entries(project.metrics).length === 0 ? (
-                <p className="text-slate-300">No metrics were provided in the current draft.</p>
-              ) : (
-                Object.entries(project.metrics).map(([key, value]) => (
-                  <div key={key} className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-200">
-                    <span className="capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
-                    <strong className="text-cyan-100">{String(value)}</strong>
-                  </div>
-                ))
-              )}
-            </div>
-          </article>
-        </div>
-
-        <article className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur">
-          <h2 className="text-xl font-semibold text-white">Project narrative</h2>
-          <div className="mt-4 space-y-4">
-            {story?.sections.map(([title, text]) => (
-              <section key={title} className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-                <h3 className="text-lg font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-slate-300">{text}</p>
-              </section>
-            ))}
-          </div>
-        </article>
-
-        {/* Source references removed for public-facing site */}
-      </section>
+          </ScrollReveal>
+        </Container>
+      </Section>
     </main>
   );
 }

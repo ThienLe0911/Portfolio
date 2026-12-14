@@ -1,28 +1,106 @@
-export function MailIcon() {
+// Icon chỉ dùng khi phục vụ thông tin/điều khiển (menu, theme, liên hệ, hành động).
+// Màu kế thừa từ chữ (currentColor); kích thước qua prop `size`.
+
+type IconProps = { size?: number; className?: string };
+
+function Stroke({ size = 20, className, children }: IconProps & { children: React.ReactNode }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-cyan-300">
-      <path d="M3 8.5L12 13L21 8.5V18C21 18.5523 20.5523 19 20 19H4C3.44772 19 3 18.5523 3 18V8.5Z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M21 6H3C2.44772 6 2 6.44772 2 7V7.5L12 12L22 7.5V7C22 6.44772 21.5523 6 21 6Z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {children}
     </svg>
   );
 }
 
-export function GithubIcon() {
+export function MenuIcon(props: IconProps) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-cyan-300">
-      <path d="M12 2C7.03 2 3 6.03 3 11C3 14.87 5.64 17.97 9.19 18.93C9.8 18.99 10 18.66 10 18.37V16.57C7.45 17.12 6.63 15.5 6.22 14.75C6 14.33 5.33 13.5 4.5 13.3C3.9 13.15 4.5 13.13 4.5 13.13C5.34 13.1 6.09 13.67 6.38 13.95C7.36 14.88 8.85 14.5 9.5 14.23C9.59 13.45 9.88 12.95 10.2 12.65C7.5 12.4 4.5 11.4 4.5 7.3C4.5 6 5 4.98 5.84 4.22C5.68 3.95 5.19 3.02 5.98 1.66C5.98 1.66 6.95 1.38 9.99 3.06C10.92 2.85 11.91 2.75 12.9 2.75C13.89 2.75 14.88 2.85 15.81 3.06C18.85 1.38 19.82 1.66 19.82 1.66C20.61 3.02 20.12 3.95 19.96 4.22C20.8 4.98 21.3 6 21.3 7.3C21.3 11.41 18.3 12.4 15.6 12.65C16.02 13.03 16.39 13.78 16.39 14.9V18.37C16.39 18.67 16.6 19 17.22 18.93C20.77 17.97 23.41 14.87 23.41 11C23.41 6.03 19.38 2 14.41 2H12Z" stroke="currentColor" strokeWidth="0.4" strokeLinecap="round" strokeLinejoin="round"/>
+    <Stroke {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Stroke>
+  );
+}
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </Stroke>
+  );
+}
+
+export function SunIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </Stroke>
+  );
+}
+
+export function MoonIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+    </Stroke>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+    </Stroke>
+  );
+}
+
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Stroke>
+  );
+}
+
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M7 17L17 7M8 7h9v9" />
+    </Stroke>
+  );
+}
+
+export function MailIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </Stroke>
+  );
+}
+
+export function GithubIcon({ size = 20, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
     </svg>
   );
 }
 
-export function LinkedInIcon() {
+export function LinkedInIcon({ size = 20, className }: IconProps) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-cyan-300">
-      <path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-2-2h-0.01A2 2 0 0 0 14 14v6h-4v-12h4v1.5a4 4 0 0 1 4-1.5z" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M6 9H2v12h4z" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="4" cy="4" r="1.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
     </svg>
   );
 }
-
-export default {};

@@ -1,70 +1,110 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import { portfolioContent } from '../lib/portfolio';
-import { MailIcon, GithubIcon, LinkedInIcon } from '../components/icons';
+import Container from '../components/ui/Container';
+import Section from '../components/ui/Section';
+import SectionHeader from '../components/ui/SectionHeader';
+import Button from '../components/ui/Button';
+import ScrollReveal from '../components/ScrollReveal';
+import { ArrowUpRightIcon, DownloadIcon, GithubIcon, LinkedInIcon, MailIcon } from '../components/icons';
+import { profile } from '../lib/cv';
 import avatar from '../../Docs/assets/profile/avatar.png';
 
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Get in touch with Le Hoang Thien, a Fullstack Developer, by email, LinkedIn or GitHub, or download the resume.',
+};
+
+// Rút gọn URL để hiển thị: bỏ scheme, "www." và dấu "/" cuối.
+const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const channels = [
+  { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: <MailIcon />, external: false },
+  { label: 'LinkedIn', value: displayUrl(profile.linkedin), href: profile.linkedin, icon: <LinkedInIcon />, external: true },
+  { label: 'GitHub', value: displayUrl(profile.github), href: profile.github, icon: <GithubIcon />, external: true },
+];
+
 export default function ContactPage() {
-  const links = [
-    { label: 'Email', href: `mailto:${portfolioContent.contact.email}`, icon: <MailIcon /> },
-    { label: 'GitHub', href: portfolioContent.contact.github, icon: <GithubIcon /> },
-    { label: 'LinkedIn', href: portfolioContent.contact.linkedin, icon: <LinkedInIcon /> },
-  ];
-
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#0f172a_0%,_#020617_45%,_#01030a_100%)] px-6 py-12 text-slate-100">
-      <section className="mx-auto flex max-w-6xl flex-col gap-10">
-        <div className="reveal-on-scroll space-y-4">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-300">Contact</p>
-          <h1 className="text-4xl font-semibold text-white md:text-5xl">Let’s build reliable products together</h1>
-          <p className="max-w-3xl text-slate-300">I enjoy turning product ideas into dependable systems, and I’m always open to collaboration on product, platform, and growth-focused work.</p>
-        </div>
+    <main>
+      <Section aria-labelledby="contact-title">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div>
+              <SectionHeader
+                as="h1"
+                id="contact-title"
+                eyebrow="Contact"
+                title="Let's build something reliable"
+                description="Have a product to build or a system to improve? Send a message and I will get back to you."
+              />
 
-        <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <article className="reveal-on-scroll rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30">
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="relative h-20 w-20 overflow-hidden rounded-3xl border border-cyan-400/30 bg-slate-950/90 shadow-lg shadow-cyan-500/10">
-                <Image src={avatar} alt="Le Hoang Thien" fill className="object-cover" sizes="80px" priority />
+              <div className="mt-8 flex items-center gap-4">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line bg-surface-2">
+                  <Image
+                    src={avatar}
+                    alt="Portrait of Le Hoang Thien — Fullstack Developer"
+                    fill
+                    className="object-cover"
+                    sizes="64px"
+                    priority
+                  />
+                </div>
+                <div>
+                  <p className="text-h4">{profile.name}</p>
+                  <p className="text-body-s text-muted">
+                    {profile.title} · {profile.yearsLabel}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.35em] text-cyan-200">Profile</p>
-                <h2 className="text-2xl font-semibold text-white">Le Hoang Thien</h2>
-                <p className="text-sm text-slate-300">Frontend · Product-minded engineer · Portfolio handoff</p>
+            </div>
+
+            <ScrollReveal delay={80}>
+              <ul className="space-y-3" aria-label="Contact channels">
+                {channels.map((c) => (
+                  <li key={c.label}>
+                    <a
+                      href={c.href}
+                      {...(c.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+                      className="group flex min-h-[56px] items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card transition-[box-shadow,border-color] duration-std ease-primary hover:border-accent/40 hover:shadow-card-hover"
+                    >
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-line/40 bg-surface-2 text-accent">
+                        {c.icon}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-caption uppercase tracking-[0.12em] text-muted">{c.label}</span>
+                        <span className="block break-all text-body text-fg">{c.value}</span>
+                      </span>
+                      {c.external ? (
+                        <ArrowUpRightIcon size={18} className="shrink-0 text-muted transition-colors duration-fast ease-primary group-hover:text-accent" />
+                      ) : null}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button href={`mailto:${profile.email}`} size="lg">
+                  <MailIcon size={18} />
+                  Send an email
+                </Button>
+                <Button href={profile.resume} download variant="secondary" size="lg">
+                  <DownloadIcon size={18} />
+                  Download Resume
+                </Button>
               </div>
-            </div>
+              <p className="mt-3 text-caption text-muted">PDF · 2 pages</p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-1">
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-slate-900 hover:shadow-lg hover:shadow-cyan-500/10"
-                >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-800 text-cyan-300 transition duration-300 group-hover:scale-110">{l.icon}</span>
-                  <span className="min-w-0 flex-1 text-left">
-                    <span className="block text-sm font-semibold text-white">{l.label}</span>
-                    <span className="block truncate text-xs text-slate-400">{l.href.replace(/(^https?:\/\/)|(^mailto:)/, '')}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </article>
-
-          <article className="reveal-on-scroll rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl shadow-black/30 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30">
-            <h2 className="text-xl font-semibold text-white">Why this portfolio works</h2>
-            <p className="mt-3 text-slate-300">The page is structured for quick scanning, with a stronger visual hierarchy, easy contact access, and a polished feel for interviews and client reviews.</p>
-
-            <div className="mt-6 space-y-3 text-sm text-slate-200">
-              {['Fast, responsive layout and touch-friendly CTA cards.', 'Accessible contact channels with strong hover and focus states.', 'Resume and profile assets ready for handoff or sharing.'].map((item) => (
-                <div key={item} className="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3">{item}</div>
-              ))}
-            </div>
-
-            <a href={portfolioContent.contact.resume} className="mt-6 inline-flex rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-100 transition hover:-translate-y-0.5 hover:bg-cyan-400/20">Download PDF</a>
-          </article>
-        </div>
-      </section>
+              {profile.availability.open ? (
+                <p className="mt-8 inline-flex items-center gap-2.5 rounded-none border border-line bg-surface px-4 py-2 text-body-s">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-success" />
+                  <span>{profile.availability.label}</span>
+                </p>
+              ) : null}
+            </ScrollReveal>
+          </div>
+        </Container>
+      </Section>
     </main>
   );
 }

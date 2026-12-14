@@ -104,7 +104,7 @@ Approved Metrics
 * 223K+ Users Managed
 * 317K+ Transactions Processed
 * 270K+ Survey Responses
-* 3+ Years Building Products
+* 4+ Years Building Products
 
 Do not display revenue metrics.
 
@@ -272,15 +272,16 @@ Avoid
 
 Inspiration
 
-* Apple
-* Linear
-* Vercel
+* Engineering notebook / technical blueprint (hướng chính từ 2026-12)
+* Apple, Linear, Vercel — tham chiếu về sự tiết chế
 
 Principles
 
-* Minimal
-* Premium
+* Precise
+* Inventive
 * Engineering-focused
+
+Updated 2026-12 for Portfolio v2 (remote full-stack); see `Docs/features/portfolio-v2/`.
 
 ---
 

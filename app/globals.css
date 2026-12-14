@@ -2,74 +2,158 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── design tokens — v2 "Engineering Blueprint" (spec L1 FR-1) ──
+   Giá trị là kênh RGB để Tailwind ghép được độ trong suốt.
+   Theme: mặc định theo hệ điều hành; data-theme trên <html> ghi đè
+   khi người dùng chọn bằng toggle. Mọi cặp chữ/nền đã kiểm AA. */
 :root {
+  color-scheme: light;
+  --bg: 244 241 234;          /* #F4F1EA paper */
+  --surface: 251 250 246;     /* #FBFAF6 */
+  --surface-2: 233 228 216;   /* #E9E4D8 */
+  --fg: 28 27 25;             /* #1C1B19 ink */
+  --muted: 69 67 62;          /* #45433E */
+  --subtle: 95 92 85;         /* #5F5C55 annotations */
+  --line: 28 27 25;           /* = fg: strong drafting lines */
+  --accent: 178 58 11;        /* #B23A0B */
+  --accent-soft: 255 241 230; /* #FFF1E6 */
+  --on-accent: 255 255 255;
+  --success: 26 127 75;       /* #1A7F4B availability dot */
+  --grid-alpha: 0.05;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: 14 26 43;           /* #0E1A2B blueprint */
+    --surface: 19 35 58;      /* #13233A */
+    --surface-2: 26 46 74;    /* #1A2E4A */
+    --fg: 233 238 245;        /* #E9EEF5 */
+    --muted: 180 192 209;     /* #B4C0D1 */
+    --subtle: 147 161 182;    /* #93A1B6 */
+    --line: 145 153 164;      /* fg 60% over bg */
+    --accent: 255 154 92;     /* #FF9A5C */
+    --accent-soft: 42 36 32;  /* #2A2420 */
+    --on-accent: 14 26 43;
+    --success: 61 214 140;
+    --grid-alpha: 0.06;
+  }
+}
+
+:root[data-theme='dark'] {
   color-scheme: dark;
+  --bg: 14 26 43;
+  --surface: 19 35 58;
+  --surface-2: 26 46 74;
+  --fg: 233 238 245;
+  --muted: 180 192 209;
+  --subtle: 147 161 182;
+  --line: 145 153 164;
+  --accent: 255 154 92;
+  --accent-soft: 42 36 32;
+  --on-accent: 14 26 43;
+  --success: 61 214 140;
+  --grid-alpha: 0.06;
 }
 
-html { scroll-behavior: smooth; }
-
-/* ─── keyframes ──────────────────────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ─── base ───────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* chừa chỗ cho sticky nav khi nhảy anchor */
+  -webkit-text-size-adjust: 100%;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-7px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 rgba(56,189,248,0.1); }
-  50%       { box-shadow: 0 0 26px rgba(56,189,248,0.22); }
-}
-
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-/* ─── persistent ──────────────────────────────────────────── */
-.glass-card {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 28s linear infinite;
-}
-.ticker-track:hover { animation-play-state: paused; }
-
-/* ─── scroll-reveal ──────────────────────────────────────── */
-/* hidden states */
-.sr-up    { opacity: 0; transform: translateY(32px); }
-.sr-left  { opacity: 0; transform: translateX(-32px); }
-.sr-right { opacity: 0; transform: translateX(32px); }
-.sr-fade  { opacity: 0; }
-
-/* revealed */
-.sr-visible {
-  opacity: 1 !important;
-  transform: none !important;
-  transition:
-    opacity 0.75s cubic-bezier(.22,.68,0,1.2),
-    transform 0.75s cubic-bezier(.22,.68,0,1.2);
-}
-
-/* ─── base ────────────────────────────────────────────────── */
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background: #07111f;
-  color: #eff6ff;
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  background-color: rgb(var(--bg));
+  /* Giấy kẻ ô 32px (FR-3) — CSS thuần, không ảnh. */
+  background-image:
+    linear-gradient(rgb(var(--fg) / var(--grid-alpha)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg) / var(--grid-alpha)) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: rgb(var(--fg));
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 * { box-sizing: border-box; }
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+/* Focus ring luôn nhìn thấy (a11y baseline). */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+/* ─── theme toggle icon: hiện icon theo theme hiện tại ───── */
+.theme-icon-sun  { display: none; }
+.theme-icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-icon-sun  { display: block; }
+  :root:not([data-theme='light']) .theme-icon-moon { display: none; }
+}
+:root[data-theme='dark'] .theme-icon-sun  { display: block; }
+:root[data-theme='dark'] .theme-icon-moon { display: none; }
+
+/* ─── scroll reveal (xem ScrollReveal.tsx) ───────────────────
+   Mặc định nội dung HIỆN; chỉ khi JS xác nhận phần tử nằm dưới màn hình
+   mới ẩn tạm rồi hiện lại. Không JS => vẫn đọc được. */
+[data-reveal] {
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── draw-in (v2 L1 FR-9) — xem components/DrawIn.tsx ─────── */
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.draw-edge,
+.draw-line {
+  background: rgb(var(--line));
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+}
+.draw-edge { position: absolute; pointer-events: none; }
+.draw-edge-top    { top: 0; left: 0; right: 0; height: 1.5px; transform-origin: left;   animation-name: draw-x; }
+.draw-edge-right  { top: 0; right: 0; bottom: 0; width: 1.5px; transform-origin: top;    animation-name: draw-y; animation-delay: 120ms; }
+.draw-edge-bottom { bottom: 0; left: 0; right: 0; height: 1.5px; transform-origin: right; animation-name: draw-x; animation-delay: 240ms; }
+.draw-edge-left   { top: 0; left: 0; bottom: 0; width: 1.5px; transform-origin: bottom; animation-name: draw-y; animation-delay: 360ms; }
+.draw-line-x { height: 1.5px; width: 100%; transform-origin: left; animation-name: draw-x; }
+.draw-line-y { width: 1.5px; height: 100%; transform-origin: top;  animation-name: draw-y; }
+/* Chưa cuộn tới (ScrollReveal còn ẩn) → tạm dừng, chạy khi vào viewport. */
+[data-reveal='hidden'] .draw-edge,
+[data-reveal='hidden'] .draw-line { animation-play-state: paused; }
+
+/* ─── reduced motion: tắt mọi animation/transition ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .draw-edge, .draw-line { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

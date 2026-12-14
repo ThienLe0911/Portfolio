@@ -1,13 +1,34 @@
-export const projectStories = {
+// Phân loại cho filter chip ở /projects (Phase 4 navigation.md).
+export type ProjectCategory = 'Identity' | 'Platform' | 'Internal Tools';
+
+export interface ProjectStory {
+  tagline: string;
+  summary: string;
+  /** Vai trò của chủ site — chỉ điền khi CV xác nhận. */
+  role?: string;
+  /** Một câu "key impact" cho card (dựa trên metrics/kết quả đã có, không thêm số mới). */
+  impact?: string;
+  categories: ProjectCategory[];
+  links?: { live?: string; deeplink?: string; deeplinkAndroid?: string };
+  skills?: string[];
+  tech?: string[];
+  sections: [string, string][];
+}
+
+export const projectStories: Record<string, ProjectStory> = {
   myu: {
     tagline: 'E-commerce and order platform',
     summary: 'Built a production-grade commerce platform with strong observability, payment reliability, and scalable module boundaries.',
+    role: 'Full-stack Developer',
+    impact: '317K+ transactions processed across orders, payments and operations.',
+    categories: ['Platform'],
     links: {
       live: 'https://myu.vn/',
       deeplink: 'https://myu.onelink.me/Rp8t/itf3vbo1',
     },
     skills: ['Commerce', 'Payments', 'Ops'],
-    tech: ['Node.js', 'Koa', 'Sequelize', 'MySQL', 'Redis', 'S3'],
+    // D6: thêm Flutter và Edge.js theo xác nhận của chủ site (khớp CV).
+    tech: ['Flutter', 'Node.js', 'Koa', 'Edge.js', 'Sequelize', 'MySQL', 'Redis', 'S3'],
     sections: [
       ['Overview', 'myU is a real-world commerce platform with order, payment, shop, and operations workflows. The engineering goal was to keep critical transactions stable, traceable, and easy to extend as new business modules appear.'],
       ['Problem', 'The platform must handle concurrent order, payment, and reporting flows with strong reliability. The team needed clearer logs, faster incident traces, and a cleaner architecture for new payment integrations.'],
@@ -20,6 +41,8 @@ export const projectStories = {
   'myu-id': {
     tagline: 'Identity and authentication backbone',
     summary: 'Built a centralized SSO platform to unify login, token lifecycle, OTP, and device management across the ecosystem.',
+    impact: '223K+ users and 10K+ registered devices on one shared identity layer.',
+    categories: ['Identity'],
     skills: ['Auth', 'Security', 'Identity'],
     tech: ['Node.js', 'Koa', 'Sequelize', 'MySQL', 'Redis', 'JWT', 'Joi'],
     sections: [
@@ -34,6 +57,8 @@ export const projectStories = {
   events: {
     tagline: 'Dynamic event operations platform',
     summary: 'Designed a flexible form and survey platform for large events with strong FE resilience and high-concurrency handling.',
+    impact: '270K+ survey responses across 48 events.',
+    categories: ['Platform'],
     skills: ['Forms', 'Survey', 'Events Ops'],
     tech: ['Node.js', 'Express', 'Gatsby', 'React', 'Sequelize', 'S3', 'MSAL'],
     sections: [
@@ -48,13 +73,17 @@ export const projectStories = {
   'hung-hau-house': {
     tagline: 'Architecture-focused web platform',
     summary: 'Shaped a modern web platform with clear app-router architecture, hybrid SSR/CSR patterns, and dependable auth/data flows.',
+    role: 'Full-stack Developer',
+    impact: 'A maintainable Next.js foundation with consistent auth and clearer data flow.',
+    categories: ['Internal Tools'],
     links: {
       live: 'https://hrm.hexagon.xyz/auth/login',
       deeplink: 'https://hrm.hexagon.xyz/open-app',
       deeplinkAndroid: 'https://hrm.hexagon.xyz/open-app-android',
     },
     skills: ['Architecture', 'Admin UX', 'Data Flow'],
-    tech: ['Next.js', 'React', 'TypeScript', 'Sequelize', 'MSSQL', 'TanStack Query'],
+    // D6 (chốt lại 2026-10-16): MySQL, khớp CV; thêm Next.js 16, React 19, Socket.IO, AWS S3 theo CV.
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Sequelize', 'MySQL', 'TanStack Query', 'Socket.IO', 'AWS S3'],
     sections: [
       ['Overview', 'Hung Hau House is an architecture-led platform that blends admin workflows with a modern Next.js app-router implementation. The goal was to keep the product maintainable while delivering better UX and performance.'],
       ['Problem', 'The project needed to support several business modules at once while avoiding hydration mismatch, keeping auth consistent, and balancing SSR and client-side performance.'],
@@ -66,14 +95,15 @@ export const projectStories = {
   },
   'face-verification': {
     tagline: 'Optional security module',
-    summary: 'A draft concept for stronger proof-of-presence and trust in sensitive verification flows.',
+    summary: 'A concept for stronger proof-of-presence and trust in sensitive verification flows.',
+    categories: [],
     sections: [
       ['Overview', 'Face Verification is positioned as an optional trust layer for user verification scenarios where identity confidence matters.'],
       ['Problem', 'Some flows need better proof-of-presence than a simple credential check. The main challenge is adding security without hurting usability.'],
-      ['Architecture', 'This draft concept relies on a dedicated verification step, secure data flow, and clear separation from the core auth experience.'],
+      ['Architecture', 'The concept relies on a dedicated verification step, secure data flow, and clear separation from the core auth experience.'],
       ['Challenges', 'This module needs extra trust, privacy, and operational safeguards before it should be promoted to a public-facing case study.'],
       ['Trade-offs', 'The approach favors stronger verification and trust at the cost of added complexity and security review.'],
-      ['Results', 'This remains an optional placeholder until the product and security requirements are fully defined.']
+      ['Results', 'This stays a concept until the product and security requirements are fully defined.']
     ]
   }
 };

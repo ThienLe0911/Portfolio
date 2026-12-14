@@ -1,0 +1,68 @@
+# Validation — L2 `case-studies`
+
+- **Trạng thái:** NHÁP, chờ user duyệt (2026-12-14).
+- **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Test mới viết ở `e2e/tests/v2-l2-case-studies.spec.ts`. Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
+- **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 768×1024, 1024×768, 1440×900; theme light và dark.
+- **Ký hiệu:** `CS` = 4 slug `myu`, `event-platform`, `myu-id`, `hung-hau-house`.
+
+## Baseline (T0)
+(chưa chạy)
+
+## AC-1 — Bộ case study và chuyển hướng
+
+| Mã | Input / điều kiện | Kết quả mong đợi |
+|---|---|---|
+| V-1.1 | GET `/projects/<CS>` | HTTP 200; `h1` đúng tiêu đề đã duyệt ở T1 |
+| V-1.2 | GET `/projects/face-verification`, không theo redirect | HTTP 308, `location` = `/projects` |
+| V-1.3 | GET `/projects/events`, không theo redirect; rồi mở bằng trình duyệt | HTTP 308, `location` = `/projects#more-work`; trình duyệt dừng ở mục More work, mục này không bị header che |
+| V-1.4 (sai) | GET `/projects/nope`, `/projects/event`, `/projects/MYU` | HTTP 404, trang 404 của L1 |
+
+## AC-2 — Cấu trúc trang
+
+| Mã | Input / điều kiện | Kết quả mong đợi |
+|---|---|---|
+| V-2.1 | Mọi `CS` | Thứ tự trong DOM: đầu trang (nhãn "CASE STUDY", h1, tóm tắt, Role, Period, Stack) → Key results → Context → Problem → Decisions → Results → My role → Related; đúng 1 `h1` |
+| V-2.2 | Mục lục "On this page" ở 360 và 1440 | Đúng 5 link: Context, Problem, Decisions, Results, My role. Bấm từng link: hash đúng, tiêu đề không bị header hay mục lục dính che, scroll-spy tô đúng mục |
+| V-2.3 | Cuộn (không bấm) tới từng phần | Scroll-spy tô đúng mục đang xem |
+| V-2.4 (biên) | `javaScriptEnabled: false` | Link mục lục nhảy được (hash đổi); toàn bộ nội dung và sơ đồ hiện đầy đủ |
+| V-2.5 | Decisions của mọi `CS` | Có 2–4 quyết định; mỗi quyết định có đủ ba ý: chọn gì, vì sao, đánh đổi (nhãn hiển thị cho từng ý) |
+
+## AC-3 — Số liệu và dữ kiện
+
+| Mã | Input / điều kiện | Kết quả mong đợi |
+|---|---|---|
+| V-3.1 | **Kiểm tay (T1):** bảng đối chiếu nguồn trong `content-draft.md` | Mọi con số trên 4 trang có một dòng nguồn trỏ tới CV (Phụ lục A) hoặc Phase 3 JSON; không có số không nguồn |
+| V-3.2 | Key results của mọi `CS` | 3–4 mục, mỗi mục có giá trị và nhãn; giá trị khớp chính xác bảng nguồn (test so chuỗi với danh sách trong test) |
+| V-3.3 | Toàn site, mọi route | Không trang nào ghi "MySQL" trong khối stack hay mô tả của Ngôi Nhà Hùng Hậu; `/projects/hung-hau-house` có "SQL Server" trong Stack; không route nào có chuỗi "MSSQL". Dòng stack Ngôi Nhà Hùng Hậu trong `app/lib/cv.ts` (hiện chưa hiển thị trên `/timeline`) ghi SQL Server: kiểm khi review diff |
+| V-3.4 | Stack myU | Có "Edge.js" (L2-D1) và "Flutter" |
+| V-3.5 (sai) | Mọi route | Không có Face Verification; không có số điện thoại (`+84`, `0847`, `847`); không có chữ nội bộ (Phase, draft, handoff…) theo test AC-13 v1 |
+
+## AC-4 — Sơ đồ
+
+| Mã | Input / điều kiện | Kết quả mong đợi |
+|---|---|---|
+| V-4.1 | Mọi `CS` | Có đúng 1 `figure` chứa `svg` (hoặc phần tử) `role="img"` với `aria-label` dài ≥ 40 ký tự; có nhãn "FIG." trong `figcaption` |
+| V-4.2 | Mặc định | Draw-in chạy một lần (iteration 1), kết thúc ở trạng thái hiện đầy đủ; không animation vô hạn |
+| V-4.3 | `reducedMotion: reduce`; `javaScriptEnabled: false` | Không animation hay transition > 10 ms; sơ đồ hiện đầy đủ |
+| V-4.4 | 360 và 1440, hai theme | Sơ đồ không gây cuộn ngang trang; nếu có vùng cuộn nội bộ thì vùng đó có `tabindex="0"` và nhãn; chữ trong sơ đồ đạt axe color-contrast |
+
+## AC-5 — Trang Work
+
+| Mã | Input / điều kiện | Kết quả mong đợi |
+|---|---|---|
+| V-5.1 | Nhóm chip "Filter projects" | Đúng 5 chip theo thứ tự: All, Payments, Identity, Real-time & performance, Internal tools; mặc định All `aria-pressed=true`; bấm chip nào thì chỉ chip đó pressed; dòng trạng thái ghi đúng số và tên nhóm |
+| V-5.2 | Chip All | 4 card theo thứ tự FR-1; mỗi card có tiêu đề, tagline, một câu impact, 2–3 con số, stack rút gọn và link "Read case study" tới đúng slug; bấm link vào đúng trang |
+| V-5.3 | Mục `#more-work` | Có heading "More work", có Events Platform kèm "48" và "270K+"; không có link tới `/projects/events`; mục này không bị lọc theo chip |
+| V-5.4 (sai) | `/projects` khi không JS | Thấy đủ 4 card và mục More work; không có Face Verification |
+
+## AC-6 — Chất lượng giao
+
+| Mã | Input / điều kiện | Kết quả mong đợi |
+|---|---|---|
+| V-6.1 | `npm run test:e2e` | Xanh; test v1 đổi theo L2-BR-4 được liệt kê ở mục Báo cáo |
+| V-6.2 | axe-core wcag2a + wcag2aa trên `/projects` và mọi `CS` × 2 theme × (360, 1440) | 0 violation |
+| V-6.3 | `npx tsc --noEmit`, `npm run build` | Sạch; First Load JS của `/projects/[slug]` tăng ≤ 5 kB so với baseline T0 |
+| V-6.4 | **Kiểm tay:** ảnh chụp `/projects` + 4 `CS` × 4 độ rộng × 2 theme | Không tràn ngang, không chồng chữ, sơ đồ đọc được ở 360 |
+
+## Báo cáo
+(chưa chạy)
