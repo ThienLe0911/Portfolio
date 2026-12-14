@@ -1,6 +1,6 @@
 # Tasks — L3 `first-impression`
 
-- **Trạng thái:** NHÁP (2026-12-14), chờ user duyệt cùng validation.md. Chưa sửa code.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14). Triển khai trên nhánh `feat/v2-first-impression`.
 - **Spec:** [spec.md](spec.md), đã duyệt 2026-12-14 cùng L3-D1…D5 theo đề xuất.
 - **Nhánh:** `feat/v2-first-impression`, tạo từ `main` (`dde3fac`, đã có L1 + L2). Merge riêng; rollback bằng revert merge.
 - **Vòng tự kiểm chứng (SPDD):** mỗi task đi theo các bước:
@@ -34,4 +34,10 @@
 
 ## Tiến độ
 
-_(chưa bắt đầu)_
+- **T0** xong 2026-12-14: baseline trên `main` `dde3fac`, xem validation.md › Baseline.
+- **T1 → T4** xong 2026-12-14 trên cloud, test L3 14/14 xanh (validation.md › Báo cáo).
+  - **Lệch so với validation (V-2.3):** FR-6 yêu cầu "một nút chính Get in touch" ở khối Contact cuối trang, trong khi V-2.3 ghi "không link nào khác dùng kiểu nút chính". Test hiện cho phép đúng 2 nút chính: "View case studies" ở Hero và "Get in touch" ở khối Contact, giống v1 (BR-4 hiểu là một CTA chính mỗi khối, CTA cuối trang lặp lại mục tiêu chuyển đổi). V-2.3 đã sửa câu chữ cho khớp FR-6.
+  - **Sửa sau khi xem ảnh:** "1.3 s → 0.23 s" xuống dòng hoặc đè ô bên cạnh ở 360, 1024 và 1440. Đã sửa: số không xuống dòng; Proof 4 cột chỉ từ 1280 px (dưới đó 2 cột); số trong card 1 cột ở khoảng md. Đo lại: chữ không tràn ô ở 360/390/768/1024/1280/1440, còn dư ≥ 25 px.
+- **T5 đang chặn** ở 2 test v1 mà validation chưa lường trước, cần user quyết:
+  - **AC-6 (nhãn vai trò thống nhất):** Hero ghi "Full-stack Developer · 4+ yrs" (copy đã duyệt, theo CV mới), còn footer mọi trang và Contact ghi "Fullstack Developer · 4 yrs" (`profile.title`, `profile.yearsLabel`). Trên cùng một Home có hai cách ghi.
+  - **AC-7 (Skills):** Home bỏ khối Skills theo FR-1, mà chưa trang nào khác hiện kỹ năng (L4 mới đưa sang Experience). Merge L3 trước L4 thì site không có mục kỹ năng.

@@ -1,6 +1,6 @@
 # Validation — L3 `first-impression`
 
-- **Trạng thái:** NHÁP (2026-12-14), chờ user duyệt cùng tasks.md.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14). Triển khai trên nhánh `feat/v2-first-impression`.
 - **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Test mới viết ở `e2e/tests/v2-l3-first-impression.spec.ts`. Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
 - **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 390×844, 768×1024, 1024×768, 1440×900; theme light và dark.
 - **Ký hiệu:** `CS` = 4 slug theo thứ tự L2: `myu`, `event-platform`, `myu-id`, `hung-hau-house`.
@@ -21,9 +21,9 @@ Mọi con số trên Home phải có một dòng ở bảng này (AC-4, BR-1). T
 | 4+ yrs | Nhãn Hero | `app/lib/home.ts` | CV 2026-12 (Summary: "4+ years") |
 | Số trên card Selected work | Selected work | `cardResults` của từng `CS` | Đã đối chiếu ở L2 |
 
-## Baseline (T0)
-
-_(điền khi chạy T0)_
+## Baseline (T0) — 2026-12-14, `main` `dde3fac`
+- `npm run build`: thành công. First Load JS chung **87,1 kB**; `/` **99,9 kB** (937 B riêng trang).
+- `npm run test:e2e`: lấy số giao của L2, **214/214** (213 cloud + AC-12 trên MacBook). Code không đổi kể từ đó.
 
 ## AC-1 — Cấu trúc Home
 
@@ -39,7 +39,7 @@ _(điền khi chạy T0)_
 |---|---|---|
 | V-2.1 | 1440×900, chưa cuộn | Trong khung nhìn có: `h1` đúng copy L3-D2, link "View case studies", title block có "GMT+7" và "Remote" |
 | V-2.2 | 390×844, chưa cuộn | `h1` và link "View case studies" nằm trọn trong khung nhìn |
-| V-2.3 | `/` | "View case studies" trỏ tới `/projects` và dùng kiểu nút chính. Trong `#content` không có link nào khác dùng kiểu nút chính (BR-4: so class của Button primary) |
+| V-2.3 | `/` | "View case studies" trỏ tới `/projects` và là nút chính duy nhất của Hero. Ngoài Hero, chỉ "Get in touch" ở khối Contact cuối trang được dùng kiểu nút chính (FR-6, như v1). So bằng `data-variant` của Button. *(Sửa 2026-12-14 cho khớp FR-6, xem tasks.md › Tiến độ.)* |
 | V-2.4 | `/`, link "Download Resume" | Có thuộc tính `download`, trỏ tới `/resume/Le-Hoang-Thien-Fullstack-Developer.pdf` (AC-12 v1 vẫn kiểm việc tải thật) |
 
 ## AC-3 — Tín hiệu remote (title block)
@@ -112,4 +112,15 @@ _(điền khi chạy T0)_
 
 ## Báo cáo
 
-_(điền theo từng task)_
+### T1 → T4 — 2026-12-14, cloud
+- Test mới `v2-l3-first-impression.spec.ts`, 14 test phủ V-1.1 → V-8.3 (axe và tràn ngang nằm trong `ac2-axe`, `ac15-layout`). Trước khi code: **13 đỏ, 1 xanh**. Ca xanh là V-8.2 reduced-motion, vốn là ca chặn hồi quy. Sau khi code: **14/14 xanh**.
+- Test v1 cập nhật theo L3-BR-3:
+  - `content.spec.ts` AC-5: thứ tự 5 khối; màn hình đầu "View case studies", "Full-stack Developer".
+  - `content.spec.ts` AC-8: 4 số proof + dòng quy mô, không 270K+.
+  - `content.spec.ts` AC-6: phần h1 đổi theo L3-D2. Phần nhãn vai trò **chưa đổi** (chờ user, xem tasks.md).
+  - `motion-a11y.spec.ts`: danh sách chữ Home khi tắt JS.
+- `npx tsc --noEmit`: sạch. `npm run build`: thành công. `/` **94,5 kB** (giảm 5,4 kB so với baseline vì Home không còn `next/image`); chung 87,1 kB. V-9.3 đạt.
+- **`npm run test:e2e` (cloud): 225 pass, 3 fail.**
+  - AC-12: cloud chặn linkedin.com, như mọi lần.
+  - AC-6 nhãn vai trò, AC-7 Skills: chờ user quyết (tasks.md › Tiến độ).
+- **V-9.4 kiểm tay:** 16 ảnh `/` × (360, 768, 1024, 1440) × 2 theme, cả màn hình đầu và toàn trang, ở `e2e/shots/v2-l3/` (không commit). Sau khi sửa lỗi xuống dòng: không tràn, không chồng chữ; title block đọc được ở 360; màn hình đầu 1440 gọn trong 900 px.

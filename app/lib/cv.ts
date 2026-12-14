@@ -14,6 +14,8 @@ export const profile = {
   resume: '/resume/Le-Hoang-Thien-Fullstack-Developer.pdf',
   // BR-8: trạng thái availability do chủ site quyết định; đặt open=false để ẩn badge.
   availability: { open: true, label: 'Available for work' },
+  // D2 (v2): tín hiệu remote đã xác nhận. Không ghi giờ chồng lấp hay khu vực múi giờ (L3-BR-2).
+  remote: { location: 'Ho Chi Minh City, Vietnam', timezone: 'GMT+7', openTo: 'Remote · full-time' },
 } as const;
 
 export interface SkillGroup {
