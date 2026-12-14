@@ -36,7 +36,7 @@
   - 4 sơ đồ dựng bằng HTML/CSS thay vì SVG tọa độ cố định, để xếp dọc gọn ở 360px mà không phải cuộn ngang. V-4.1 vẫn đạt vì cho phép "svg (hoặc phần tử) có `role="img"`".
   - Component `app/components/project/figures/CaseFigure.tsx`, đặt đầu phần Decisions. Khung hộp và đường nối dùng `DrawIn`/`DrawLine` của L1.
 - **T7** xong 2026-12-14: card dùng `cardResults` (giá trị lấy từ key results, nhãn rút ngắn ghi rõ trong dữ liệu), link đổi thành "Read case study", mục `#more-work` cho Events Platform (không bị chip lọc, không có link chi tiết).
-- **T8** xong 2026-12-14 trên cloud, xem validation.md › Báo cáo T7 + T8. Còn mở: chạy lại AC-12 trên máy có mạng ra LinkedIn (code liên quan không đổi từ L1).
+- **T8** xong 2026-12-14 trên cloud, xem validation.md › Báo cáo T7 + T8. AC-12 đã chạy lại trên MacBook tại `ef2ecfa`: xanh (validation.md › AC-12 trên MacBook).
 - **Phát hiện ngoài phạm vi (2026-12-14):** test `ac15-layout` báo lỗi console `GET /favicon.ico 404` trên các route. Code L1 (`81d21e0`) chạy lại cũng đỏ y hệt, nên lỗi có từ trước, không do L2. Nguyên nhân: site chưa có favicon, và Chromium trên cloud đôi khi tự xin `/favicon.ico`. Lỗi chập chờn: lần chạy full ở T7 lại xanh. Đề xuất một CHG nhỏ: thêm `app/icon.svg` (monogram LHT). **User đã duyệt 2026-12-14 → CHG-icon, xong** (xem validation.md › CHG-icon).
 
 ## Thứ tự và phụ thuộc

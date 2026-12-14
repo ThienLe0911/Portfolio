@@ -100,7 +100,7 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
 - **`npx tsc --noEmit`:** sạch. **`npm run build`:** thành công. First Load JS chung **87,1 kB**, `/projects/[slug]` **95,6 kB**, `/projects` **96,4 kB**: bằng baseline T0, tăng 0 kB (V-6.3 đạt, ngân sách ≤ 5 kB).
 - **V-6.2 axe:** 0 violation trên `/projects` và 4 case study × 2 theme × (360, 1440), nằm trong `ac2-axe`.
 - **V-6.4 kiểm tay:** 40 ảnh (`/projects` + 4 case study × 4 độ rộng × 2 theme) ở `e2e/shots/v2-l2/` (không commit). Đã xem 1440 light, 360 dark và 768/1024 ở cả hai theme: không tràn ngang, không chồng chữ, sơ đồ đọc được ở 360.
-- **Trạng thái các AC:** AC-1 → AC-6 đạt trên cloud. Còn mở: AC-12 cần chạy lại trên máy có mạng ra LinkedIn để có xác nhận "xanh toàn bộ" cho lần giao này; favicon chờ user quyết định (tasks.md).
+- **Trạng thái các AC:** AC-1 → AC-6 đạt trên cloud. Còn mở lúc này: AC-12 cần chạy lại trên máy có mạng ra LinkedIn; favicon chờ user quyết định. **Cả hai đã đóng** (xem CHG-icon và AC-12 trên MacBook bên dưới).
 
 ### CHG-icon — 2026-12-14, cloud (user duyệt)
 - Thay đổi: thêm `app/icon.svg`, monogram LHT kiểu Engineering Blueprint (giấy kẻ ô, khung mực, ô nhấn cam ở góc). Có bản tối qua `prefers-color-scheme`. Next.js tự chèn `<link rel="icon" type="image/svg+xml" href="/icon.svg?…">` vào mọi route. Không thêm dependency.
@@ -108,4 +108,9 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
 - Xem bằng mắt ở 16/32/256 px, sáng và tối: đọc được chữ LHT ở 16 px.
 - `npx tsc --noEmit`: sạch. **`npm run test:e2e` (cloud): 213 pass, 1 fail** (AC-12, cloud chặn linkedin.com). Build trong webServer thành công.
 - AC-12: chạy lại trên MacBook (xem mục dưới).
+
+### AC-12 trên MacBook — 2026-12-14
+- Worktree tạm `../portfolio-check` tại commit `ef2ecfa`, user duyệt sau khi xem id và hai bản diff. `npm ci` rồi `npx playwright test --config e2e/playwright.config.ts -g "AC-12"`: **1 passed**. PDF tải được từ Nav, Hero và Contact; link LinkedIn mở tab mới tới đúng hồ sơ.
+- Worktree đã gỡ. Thư mục Portfolio của user không bị đụng tới.
+- **Tổng hợp lần giao L2: 214/214 pass** (213 trên cloud + AC-12 trên MacBook). tsc sạch, build thành công. AC-1 → AC-6 đạt; favicon đã xử lý qua CHG-icon. Lát L2 sẵn sàng để user duyệt merge.
 
