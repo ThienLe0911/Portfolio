@@ -1,6 +1,6 @@
 # Lát L2 — `case-studies`: bộ case study theo CV mới
 
-- **Trạng thái:** NHÁP, chờ user duyệt (2026-12-14). Chưa có tasks.md và validation.md: viết sau khi spec được duyệt.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-14), kèm kết quả L2-D1…D5 ở cuối mục "Quyết định". tasks.md và validation.md chờ duyệt.
 - **Spec mẹ:** [../spec.md](../spec.md). Lát này dẫn chiếu BR-1…BR-8 và D1–D7, không chép lại.
 - **Phụ thuộc:** L1 `visual-shell` (token, primitive, draw-in, 404). D3 (SQL Server), D4 (bộ case study).
 - **Nguồn dữ kiện:** Phụ lục A của spec mẹ (CV mới) và `Docs/guide/Phase3/phase3_case_studies.json`, nguồn của các số liệu sản phẩm đã có.
@@ -80,7 +80,7 @@ Mục lục "On this page" giữ hành vi v1 (anchor, scroll-spy, không JS vẫ
 - Số liệu sản phẩm cũ (orders, users, OTP…) giữ trong Phase 3 JSON. Số đo kỹ thuật từ CV ghi trong `keyResults`, mỗi số có chú thích nguồn trong code (`// CV 2026-12`).
 - Thêm `event-platform` vào Phase 3 JSON (metrics rỗng, vì số liệu nằm ở `keyResults`). Gỡ `face-verification`. `events` chuyển sang trạng thái "more-work".
 - **D3:** stack của Ngôi Nhà Hùng Hậu ghi **SQL Server**, ở cả case study và mục Ngôi Nhà Hùng Hậu trong `app/lib/cv.ts`, để không trang nào còn ghi MySQL cho dự án này. Phần còn lại của `cv.ts` (nhóm kỹ năng, kinh nghiệm) để L4 làm.
-- **Edge.js** ở stack myU: xem L2-D1.
+- **Edge.js** ở stack myU: **giữ** (L2-D1). Đây là ngoại lệ có chủ đích so với BR-1: user xác nhận myU dùng Edge.js dù CV mới không nhắc.
 
 **FR-7 Metadata.** Mỗi case study có title và description riêng. Ảnh OG dùng ảnh chung của L1; ảnh OG riêng cho từng case study nằm ngoài phạm vi.
 
@@ -91,7 +91,7 @@ Dẫn chiếu spec mẹ: BR-1 (không bịa số), BR-2 (không SĐT), BR-3 (ti�
 - **L2-BR-1** Mỗi con số trên trang phải truy được về CV mới hoặc Phase 3 JSON. Không làm tròn theo hướng có lợi: viết "260+", "~6,500" đúng như CV.
 - **L2-BR-2** Không nêu tên khách hàng, đối tác hay dữ liệu nội bộ ngoài những gì CV đã công khai. Tên cổng thanh toán và Zalo ZNS, Azure AD đã có trong CV nên được nêu.
 - **L2-BR-3** "My role" chỉ nhận những việc CV ghi là của chủ site ("led", "built", "added"…). Việc của nhóm viết là việc của nhóm.
-- **L2-BR-4** Test v1 khẳng định dữ liệu cũ (Face Verification, 6 mục mục lục, MySQL cho Hung Hau, Edge.js, chip lọc v1) được cập nhật theo spec này. Đây là thay đổi do spec đổi, không phải sửa test cho xanh. Danh sách cụ thể nằm ở tasks.md và validation.md.
+- **L2-BR-4** Test v1 khẳng định dữ liệu cũ (Face Verification, 6 mục mục lục, MySQL cho Hung Hau, chip lọc v1) được cập nhật theo spec này. Đây là thay đổi do spec đổi, không phải sửa test cho xanh. Danh sách cụ thể nằm ở tasks.md và validation.md.
 
 ## Permissions
 
@@ -134,6 +134,13 @@ Không có dịch vụ ngoài mới. Chuyển hướng dùng `redirects()` của
 | **L2-D4** | Tên hiển thị của HRM: "Hung Hau House" (v1) hay "Ngôi Nhà Hùng Hậu" (CV mới, có dấu). | **"Ngôi Nhà Hùng Hậu"** khớp CV; tagline tiếng Anh "Internal HRM & content platform". Slug giữ `hung-hau-house`. |
 | **L2-D5** | Link live và deeplink của HRM (`hrm.hexagon.xyz`) dẫn tới trang đăng nhập nội bộ. | **Giữ** như v1, đã được user chấp nhận ở v1. Nếu đây là hệ thống chỉ dành cho nhân viên, cân nhắc gỡ. |
 
+**Kết quả duyệt (2026-12-14):**
+- **L2-D1:** **giữ Edge.js** ở stack myU (user chọn, khác đề xuất). Ghi là ngoại lệ so với BR-1.
+- **L2-D2:** làm 4 sơ đồ kiểu bản vẽ (FR-3 trong phạm vi).
+- **L2-D3:** chuyển hướng 308 cho `face-verification` và `events`.
+- **L2-D4:** tên hiển thị "Ngôi Nhà Hùng Hậu", slug giữ `hung-hau-house`.
+- **L2-D5:** giữ link live và deeplink của HRM.
+
 ## Phạm vi ảnh hưởng dự kiến
 
 - **Sửa:** `app/lib/caseStudies.ts`, `app/lib/projects.ts`, `app/lib/cv.ts` (một dòng, D3), `Docs/guide/Phase3/phase3_case_studies.json`, `app/projects/page.tsx`, `app/components/projects/ProjectsExplorer.tsx`, `app/projects/[slug]/page.tsx`, `app/components/project/SectionNav.tsx` (nếu cần), `next.config.*` (redirects).
@@ -141,7 +148,7 @@ Không có dịch vụ ngoài mới. Chuyển hướng dùng `redirects()` của
 - **Test bị ảnh hưởng:**
   - `helpers.ts`: ROUTES và SLUGS.
   - `pages.spec.ts`: AC-9 chip và Face Verification, AC-10 mục lục 6 mục.
-  - `content.spec.ts`: D6 stack (MySQL, Edge.js), MSSQL.
+  - `content.spec.ts`: D6 stack (MySQL → SQL Server; Edge.js giữ nguyên), MSSQL.
   - `motion-a11y.spec.ts`: danh sách tiêu đề `/projects` khi không JS.
   - `ac4-nav.spec.ts`, `v2-l1-shell.spec.ts`: route `face-verification`.
 - **Không đụng:** Home (L3), Timeline/Experience ngoài một dòng D3 (L4), Contact (L5), `package.json`.
