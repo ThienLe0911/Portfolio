@@ -12,7 +12,7 @@ import avatar from '../../Docs/assets/profile/avatar.png';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Le Hoang Thien, a Fullstack Developer, by email, LinkedIn or GitHub, or download the resume.',
+    'Get in touch with Le Hoang Thien, a Full-stack Developer, by email, LinkedIn or GitHub, or download the resume.',
 };
 
 // Rút gọn URL để hiển thị: bỏ scheme, "www." và dấu "/" cuối.
@@ -43,7 +43,7 @@ export default function ContactPage() {
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line bg-surface-2">
                   <Image
                     src={avatar}
-                    alt="Portrait of Le Hoang Thien — Fullstack Developer"
+                    alt="Portrait of Le Hoang Thien — Full-stack Developer"
                     fill
                     className="object-cover"
                     sizes="64px"

@@ -109,6 +109,8 @@ Mọi con số trên Home phải có một dòng ở bảng này (AC-4, BR-1). T
 | `content.spec.ts` | AC-8 exactly 4 metrics | Đổi thành: 4 số proof theo V-4.1, dòng quy mô 223K+ / 317K+, vẫn không có doanh thu, không có 270K+ và số cũ | T3 |
 | `motion-a11y.spec.ts` | Không JS: danh sách chữ Home | Đổi sang danh sách V-8.3 | T4 |
 | `pages.spec.ts` | AC-12 | Không đổi: nút Hero vẫn tên "Download Resume" | — |
+| `content.spec.ts` | AC-6 role label | *(thêm 2026-12-14, CHG-label)* Nhãn "Fullstack Developer · 4 yrs" → "Full-stack Developer · 4+ yrs" trên mọi route; thêm ca sai: không còn nhãn cũ; h1 theo L3-D2 | T5 |
+| `content.spec.ts` | AC-7 Skills, Timeline, Education | *(thêm 2026-12-14)* Bỏ phần Skills trên Home, chuyển sang L4. Tên test thành "AC-7 Timeline entries, Education" | T5 |
 
 ## Báo cáo
 
@@ -124,3 +126,9 @@ Mọi con số trên Home phải có một dòng ở bảng này (AC-4, BR-1). T
   - AC-12: cloud chặn linkedin.com, như mọi lần.
   - AC-6 nhãn vai trò, AC-7 Skills: chờ user quyết (tasks.md › Tiến độ).
 - **V-9.4 kiểm tay:** 16 ảnh `/` × (360, 768, 1024, 1440) × 2 theme, cả màn hình đầu và toàn trang, ở `e2e/shots/v2-l3/` (không commit). Sau khi sửa lỗi xuống dòng: không tràn, không chồng chữ; title block đọc được ở 360; màn hình đầu 1440 gọn trong 900 px.
+
+### T5 — 2026-12-14, cloud
+- **CHG-label** (user duyệt): AC-6 viết lại trước → **đỏ** ở mọi route có footer → sửa `cv.ts` và trang Contact → xanh.
+- **AC-7:** bỏ phần Skills trên Home, phần Timeline và Education xanh. Cổng merge: L3 chỉ merge cùng hoặc sau L4 (tasks.md).
+- `npx tsc --noEmit`: sạch. **`npm run test:e2e` (cloud): 227 pass, 1 fail** (AC-12, cloud chặn linkedin.com). Build trong webServer thành công.
+- AC-12: chạy lại trên MacBook (xem mục dưới).

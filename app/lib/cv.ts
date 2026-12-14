@@ -4,8 +4,9 @@
 
 export const profile = {
   name: 'Le Hoang Thien',
-  title: 'Fullstack Developer',
-  yearsLabel: '4 yrs',
+  // v2 L3 CHG-label (2026-12-14): theo CV mới ("Full-stack", "4+ years"), thống nhất với Hero.
+  title: 'Full-stack Developer',
+  yearsLabel: '4+ yrs',
   summary:
     'Software Developer with 4 years of experience building and optimizing scalable web applications and cross-platform solutions. Strong expertise in JavaScript/TypeScript ecosystems, including React, Next.js, and Angular. Experienced in designing clean UI architectures, integrating RESTful APIs, and improving performance. A proactive team player with strong problem-solving skills and a continuous learning mindset.',
   email: 'lehollo09112000@gmail.com',

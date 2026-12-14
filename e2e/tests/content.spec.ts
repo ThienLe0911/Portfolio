@@ -63,7 +63,8 @@ test('AC-5 no emoji and no infinite/ticker animations on any route (also after s
 
 test('AC-6 role label consistency and positioning; legacy wording absent', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
-  const label = 'Fullstack Developer · 4 yrs';
+  // v2 L3 CHG-label (2026-12-14): nhãn vai trò theo CV mới, thống nhất toàn site.
+  const label = 'Full-stack Developer · 4+ yrs';
   for (const r of OK_ROUTES) {
     await go(page, r);
     const t = await page.evaluate(() => document.body.textContent || '');
@@ -71,7 +72,8 @@ test('AC-6 role label consistency and positioning; legacy wording absent', async
     if (['/', '/contact', '/projects', '/projects/myu', '/timeline'].includes(r)) {
       expect.soft(t, `${r} role label`).toContain(label);
     }
-    const count = (t.match(/Fullstack Developer · 4 yrs/gi) || []).length;
+    const count = (t.match(/Full-stack Developer · 4\+ yrs/gi) || []).length;
+    expect.soft(/Fullstack Developer|· 4 yrs/.test(t), `${r} old role label`).toBe(false);
     console.log(`${r}: "${label}" x${count}; footer: ${await page.locator('footer').first().innerText().then((x) => x.replace(/\n/g, ' | ').slice(0, 90))}`);
   }
   await go(page, '/');
@@ -80,7 +82,7 @@ test('AC-6 role label consistency and positioning; legacy wording absent', async
   console.log('H1:', h1, '| eyebrow:', eyebrow);
   // v2 L3-D2 (L3-BR-3): h1 định vị theo mảng sở hữu; vai trò nằm ở nhãn ngay trên h1.
   expect.soft(h1).toBe('I build payment, identity and event systems that stay correct under load.');
-  expect.soft(eyebrow.toLowerCase()).toContain('fullstack developer · 4 yrs');
+  expect.soft(eyebrow.toLowerCase()).toContain('full-stack developer · 4+ yrs');
   const title = await page.title();
   const desc = await page.locator('meta[name=description]').getAttribute('content');
   console.log('title:', title, '| description:', desc);
@@ -122,19 +124,10 @@ test('AC-7 no phone number in any route (text + raw HTML + tel: links)', async (
   await ctx.close();
 });
 
-test('AC-7 Skills (5 groups), Timeline entries, Education', async ({ browser }) => {
+// v2 L3: khối Skills rời Home (FR-1). Phần kiểm kỹ năng chuyển sang test của L4 (Experience);
+// L3 chỉ merge cùng/sau L4 (quyết định 2026-12-14) nên site không có lúc thiếu kỹ năng.
+test('AC-7 Timeline entries, Education', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
-  await go(page, '/');
-  const sk = await page.evaluate(() => {
-    const h = Array.from(document.querySelectorAll('h2')).find((x) => /What I work with/.test(x.textContent || ''))!;
-    const sec = h.closest('section')!;
-    const groups = Array.from(sec.querySelectorAll('h3, dt')).map((e) => (e.textContent || '').trim());
-    return { groups, text: (sec.textContent || '').replace(/\s+/g, ' ') };
-  });
-  console.log('skill groups:', JSON.stringify(sk.groups));
-  expect.soft(sk.groups.map((g) => g.toLowerCase())).toEqual(['backend', 'languages', 'frameworks & libraries', 'ui & styling', 'tools & platforms']);
-  for (const item of ['Redis', 'Node.js', 'Express', 'Sequelize', 'MySQL', 'SQL Server', 'JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3/SCSS', 'React 18/19 (Context API, Hooks)', 'Next.js', 'TanStack Query (React Query)', 'Tailwind CSS', 'Material UI', 'Shadcn/ui', 'Bootstrap', 'AWS (S3, Cloud Practitioner)', 'Docker', 'Socket.IO', 'GitHub', 'Postman'])
-    expect.soft(sk.text, `skill ${item}`).toContain(item);
   await go(page, '/timeline');
   const t = await page.evaluate(() => document.body.innerText);
   const norm = t.replace(/\s+/g, ' ');
