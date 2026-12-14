@@ -32,6 +32,10 @@
   - Copy đã duyệt nằm trong `caseStudies.ts` (gỡ `sections`, `skills` của v1); tiêu đề mới trong Phase 3 JSON.
   - D3: HRM và dòng HRM trong `cv.ts` ghi SQL Server. Edge.js giữ (L2-D1).
   - Trạng thái tạm thời: card ở `/projects` vẫn dùng số Phase 3 (event platform chưa có số trên card) cho tới T7. Vị trí sơ đồ để T6.
+- **T6** xong 2026-12-14, commit `L2 T6`:
+  - 4 sơ đồ dựng bằng HTML/CSS thay vì SVG tọa độ cố định, để xếp dọc gọn ở 360px mà không phải cuộn ngang. V-4.1 vẫn đạt vì cho phép "svg (hoặc phần tử) có `role="img"`".
+  - Component `app/components/project/figures/CaseFigure.tsx`, đặt đầu phần Decisions. Khung hộp và đường nối dùng `DrawIn`/`DrawLine` của L1.
+- **Phát hiện ngoài phạm vi (2026-12-14):** test `ac15-layout` báo lỗi console `GET /favicon.ico 404` trên các route. Code L1 (`81d21e0`) chạy lại cũng đỏ y hệt, nên lỗi có từ trước, không do L2. Nguyên nhân: site chưa có favicon, và Chromium trên cloud nay tự xin `/favicon.ico`; các lần chạy trước không xin. Đề xuất một CHG nhỏ: thêm `app/icon.svg` (monogram LHT). **Chờ user duyệt.**
 
 ## Thứ tự và phụ thuộc
 

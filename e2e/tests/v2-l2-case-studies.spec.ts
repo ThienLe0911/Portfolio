@@ -133,3 +133,71 @@ test('V-3.3 / V-3.4 stacks: HRM on SQL Server (D3), myU keeps Edge.js (L2-D1), n
   expect.soft(mssql).toEqual([]);
   await ctx.close();
 });
+
+// ---- T6: sơ đồ kiểu bản vẽ (AC-4) ----
+
+test('V-4.1 each case study has one FIG. figure with role="img" and a full aria-label', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  for (const slug of Object.keys(CS)) {
+    await go(page, '/projects/' + slug);
+    const figs = await page.evaluate(() => Array.from(document.querySelectorAll('main figure')).map((f) => ({
+      img: Array.from(f.querySelectorAll('[role="img"]')).map((e) => (e.getAttribute('aria-label') || '').length),
+      caption: (f.querySelector('figcaption')?.textContent || '').trim(),
+    })));
+    expect.soft(figs.length, `${slug} figure count`).toBe(1);
+    expect.soft(figs[0]?.img.length, `${slug} role=img`).toBe(1);
+    expect.soft(figs[0]?.img[0] ?? 0, `${slug} aria-label length`).toBeGreaterThanOrEqual(40);
+    expect.soft(figs[0]?.caption ?? '', `${slug} caption`).toMatch(/^FIG\. 0\d — /);
+  }
+  await ctx.close();
+});
+
+test('V-4.2 figure draw-in runs once and ends fully visible', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
+  await go(page, '/projects/myu-id');
+  const fig = page.locator('main figure').first();
+  await fig.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  const its = await fig.evaluate((f) => f.getAnimations({ subtree: true }).map((a) => a.effect?.getComputedTiming().iterations));
+  expect(its.length, 'figure has draw-in animations').toBeGreaterThan(0);
+  for (const it of its) expect.soft(it).toBe(1);
+  await page.waitForTimeout(2500);
+  const state = await fig.evaluate((f) => ({
+    unfinished: f.getAnimations({ subtree: true }).filter((a) => a.playState !== 'finished').length,
+    infinite: document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).length,
+  }));
+  expect.soft(state.unfinished).toBe(0);
+  expect.soft(state.infinite).toBe(0);
+  await ctx.close();
+});
+
+test('V-4.3 figures with reduced motion and without JS', async ({ browser }) => {
+  const rm = await newPage(browser, { w: 1440, h: 900, reducedMotion: 'reduce' });
+  for (const slug of Object.keys(CS)) {
+    await go(rm.page, '/projects/' + slug);
+    const long = await rm.page.evaluate(() => document.getAnimations().filter((a) => Number(a.effect?.getComputedTiming().duration) > 10).length);
+    expect.soft(long, `${slug} no animation > 10ms`).toBe(0);
+  }
+  await rm.ctx.close();
+  const nojs = await newPage(browser, { w: 360, h: 800, js: false });
+  for (const slug of Object.keys(CS)) {
+    await nojs.page.goto('/projects/' + slug);
+    const fig = nojs.page.locator('main figure').first();
+    await expect.soft(fig, `${slug} figure visible without JS`).toBeVisible();
+    const op = await fig.evaluate((f) => getComputedStyle(f.closest('[data-reveal]') || f).opacity);
+    expect.soft(op, `${slug} figure opacity without JS`).toBe('1');
+  }
+  await nojs.ctx.close();
+});
+
+test('V-4.4 figures do not overflow at 360', async ({ browser }) => {
+  const { ctx, page } = await newPage(browser, { w: 360, h: 800 });
+  for (const slug of Object.keys(CS)) {
+    await go(page, '/projects/' + slug);
+    const r = await page.locator('main figure').first().evaluate((f) => ({ right: f.getBoundingClientRect().right, sw: f.scrollWidth, cw: f.clientWidth, doc: document.documentElement.scrollWidth }));
+    expect.soft(r.right, `${slug} figure right edge`).toBeLessThanOrEqual(360);
+    expect.soft(r.sw, `${slug} figure inner overflow`).toBeLessThanOrEqual(r.cw + 1);
+    expect.soft(r.doc, `${slug} page width`).toBeLessThanOrEqual(360);
+  }
+  await ctx.close();
+});

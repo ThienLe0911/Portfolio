@@ -86,3 +86,9 @@ Từ commit code cuối của L1 (`eb47315`) tới điểm tạo nhánh chỉ c�
   - `content.spec.ts` D6 → D6/D3: HRM SQL Server, không MySQL.
 - `npx tsc --noEmit`: sạch. `npm run test:e2e` (cloud): **205 pass, 1 fail** (AC-12, cloud chặn linkedin.com; không liên quan).
 - Xem bằng mắt `/projects/event-platform` ở 1440 light và 360 dark: bố cục đúng FR-2, không tràn ngang, mục lục ngang cuộn được ở 360.
+
+### T6 — 2026-12-14, cloud
+- Test mới V-4.1 → V-4.4 (mỗi case study có 1 figure `role="img"` với `aria-label` ≥ 40 ký tự và nhãn "FIG. 0n —"; draw-in chạy một lần rồi xong, không animation vô hạn; reduced-motion không có animation > 10 ms; không JS vẫn thấy figure; không tràn ở 360). Trước khi code: **4 đỏ**. Sau khi code: xanh.
+- Sửa sau khi xem bằng mắt: đường nối lệch tâm khi có nhãn; hàng 3 hộp gãy thành 2 + 1; nhãn "one refresh at a time" tràn khung ở 360 (V-4.4 bắt được). Đã sửa, V-4.4 xanh.
+- `v2-l2` + `ac2-axe`: xanh, axe 0 violation trên 4 case study × 2 theme × (360, 1440).
+- `ac15-layout`: 48 đỏ, cùng một lỗi console `favicon.ico 404`. Chạy lại trên code L1 `81d21e0` cho kết quả như nhau, nên đây là lỗi môi trường có từ trước (xem tasks.md › Phát hiện ngoài phạm vi). Phần kiểm tràn ngang trong các test này không có lỗi.

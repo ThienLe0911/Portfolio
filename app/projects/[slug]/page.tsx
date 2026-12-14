@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import ScrollReveal from '../../components/ScrollReveal';
 import { ArrowUpRightIcon } from '../../components/icons';
 import SectionNav from '../../components/project/SectionNav';
+import CaseFigure from '../../components/project/figures/CaseFigure';
 import { slugify } from '../../components/project/slug';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
@@ -153,6 +154,8 @@ export default function ProjectDetailPage({ params }: PageProps) {
                     {title}
                   </h2>
                   {id === 'decisions' ? (
+                    <>
+                    {story.figure ? <CaseFigure id={story.figure} number={figureNo} /> : null}
                     <ol className="mt-6 grid gap-6">
                       {decisions.map((d, i) => (
                         <li key={d.title} className="border border-line bg-surface p-5 md:p-6">
@@ -173,6 +176,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                         </li>
                       ))}
                     </ol>
+                    </>
                   ) : (
                     <p className="mt-5 text-body-l text-muted">{text}</p>
                   )}
