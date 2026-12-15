@@ -68,6 +68,12 @@ test('AC-14 JS disabled: Home content fully visible (no reveal hiding), all sect
     expect.soft(res.bg, `${r} dark via CSS w/o JS`).toBe('rgb(14, 26, 43)');
     if (r === '/') for (const t of ['I build payment, identity and event systems that stay correct under load.', 'GMT+7', 'Remote · full-time', 'Measured in production', '0 errors', '1.3 s → 0.23 s', '260+', '3 → 1', '223K+', '317K+', 'Case studies', 'Campus event platform', 'How I work remotely', 'Async by default', 'Get in touch', 'Download Resume'])
       expect.soft(res.text, `Home (no JS) contains ${t}`).toContain(t);
+    // v2 L4: /timeline đọc đủ khi tắt JS (V-6.3). textContent vì nhãn nhóm skills viết hoa bằng CSS.
+    if (r === '/timeline') {
+      const raw = await page.evaluate(() => (document.body.textContent || '').replace(/\s+/g, ' '));
+      for (const t of ['From front-end foundations to owning payment, identity and event systems', 'HungHau Holdings', 'DXC Technology Vietnam', 'Spec before code', 'AI agents, with review', 'Safe rollouts', 'Measured, not guessed', 'Async by default', 'Languages', 'Backend', 'Frontend', 'Mobile', 'Data', 'Integrations', 'DevOps & QA', 'Master of Computer Science', 'AWS Certified Cloud Practitioner'])
+        expect.soft(raw, `/timeline (no JS) contains ${t}`).toContain(t);
+    }
     if (r === '/projects') for (const t of ['myU — Payments & checkout', 'Campus event platform', 'MyU ID — Identity', 'Ngôi Nhà Hùng Hậu — Internal HRM']) expect.soft(res.text, `/projects (no JS) ${t}`).toContain(t);
     await ctx.close();
   }

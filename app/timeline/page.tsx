@@ -1,114 +1,77 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import ScrollReveal from '../components/ScrollReveal';
-import { ArrowRightIcon } from '../components/icons';
+import EducationList from '../components/experience/EducationList';
+import ExperienceList from '../components/experience/ExperienceList';
+import HowIWorkFull from '../components/experience/HowIWorkFull';
+import SkillGroups from '../components/experience/SkillGroups';
+import SectionNav from '../components/project/SectionNav';
 import Button from '../components/ui/Button';
-import Card from '../components/ui/Card';
 import Container from '../components/ui/Container';
-import { cx } from '../components/ui/cx';
 import Section from '../components/ui/Section';
-import SectionHeader from '../components/ui/SectionHeader';
-import { education } from '../lib/cv';
-import { getTimeline } from '../lib/timeline';
 
+// v2 L4 (FR-1): Experience → How I work → Skills → Education, có mục lục 4 anchor (tái dùng SectionNav của case study).
+// L4-D1: giữ URL /timeline; nav ghi "Experience".
 export const metadata: Metadata = {
   title: 'Experience',
-  description: 'How Le Hoang Thien grew from front-end foundations to owning products end to end.',
+  description:
+    'Full-stack developer at HungHau Holdings (payments, identity, event systems, internal HRM) and front-end developer at DXC Technology. Skills, education and how I work remotely.',
 };
 
-export default function TimelinePage() {
-  const items = getTimeline();
+const sections = [
+  { id: 'experience', label: 'Experience', title: 'Experience', body: <ExperienceList /> },
+  {
+    id: 'how-i-work',
+    label: 'How I work',
+    title: 'How I work',
+    intro: 'How I work on a remote team, and where to see it in my work.',
+    body: <HowIWorkFull />,
+  },
+  { id: 'skills', label: 'Skills', title: 'Skills', body: <SkillGroups /> },
+  { id: 'education', label: 'Education', title: 'Education & certifications', body: <EducationList /> },
+];
 
+export default function ExperiencePage() {
   return (
     <main>
-      <Section>
+      <header className="pb-10 pt-10 md:pb-14 md:pt-14">
         <Container>
-          <SectionHeader
-            as="h1"
-            eyebrow="Timeline"
-            title="From front-end foundations to systems thinking"
-            description="The path so far: what I built at each stage and what it taught me."
-          />
+          <div className="max-w-3xl animate-reveal">
+            <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">Experience</p>
+            <h1 className="mt-3 text-h1">From front-end foundations to owning payment, identity and event systems</h1>
+            <p className="mt-5 max-w-[62ch] text-body-l text-muted">
+              Four-plus years across enterprise front ends and full-stack product work: payment, identity and event
+              systems for a multi-product commerce platform, and an internal HRM platform.
+            </p>
+          </div>
+        </Container>
+      </header>
 
-          <ol className="mt-12 md:mt-16">
-            {items.map((item, index) => (
-              <li
-                key={item.id}
-                className={cx(
-                  'relative border-l border-line pb-12 pl-6 md:pl-10',
-                  index === items.length - 1 && 'pb-0',
-                )}
+      <Container className="pb-10 md:pb-16 lg:pb-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[13rem_minmax(0,72ch)] lg:gap-16">
+          <SectionNav items={sections.map(({ id, label }) => ({ id, label }))} />
+          <div>
+            {sections.map((s) => (
+              <section
+                key={s.id}
+                id={s.id}
+                aria-labelledby={`${s.id}-heading`}
+                className="scroll-mt-12 border-t border-line py-10 first:border-t-0 first:pt-0 md:py-12 md:first:pt-0 lg:scroll-mt-4"
               >
-                <span
-                  aria-hidden="true"
-                  className={cx(
-                    'absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2',
-                    item.isCurrent ? 'border-accent bg-accent' : 'border-line bg-bg',
-                  )}
-                />
-                <ScrollReveal delay={index * 60}>
-                  <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">{item.period}</p>
-                  <h2 className="mt-2 text-h3">{item.title}</h2>
-                  {item.org ? (
-                    <p className="mt-1 text-body-s font-medium text-fg">
-                      {item.org.company} <span className="text-muted">· {item.org.role}</span>
-                    </p>
-                  ) : null}
-                  <p className="mt-3 max-w-[68ch] text-body text-muted">{item.description}</p>
-
-                  {item.highlights.length > 0 ? (
-                    <ul className="mt-5 max-w-[68ch] space-y-2">
-                      {item.highlights.map((h) => (
-                        <li key={h} className="flex gap-3 text-body-s text-fg">
-                          <span aria-hidden="true" className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-
-                  {item.caseStudies.length > 0 ? (
-                    <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-body-s">
-                      <span className="w-full text-muted sm:w-auto">Case studies:</span>
-                      {item.caseStudies.map((c) => (
-                        <Link
-                          key={c.slug}
-                          href={`/projects/${c.slug}`}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-accent hover:underline"
-                        >
-                          {c.title}
-                          <ArrowRightIcon size={16} />
-                        </Link>
-                      ))}
-                    </p>
-                  ) : null}
-                </ScrollReveal>
-              </li>
+                <h2 id={`${s.id}-heading`} className="text-h2">
+                  {s.title}
+                </h2>
+                {s.intro ? <p className="mt-3 text-body-l text-muted">{s.intro}</p> : null}
+                {s.body}
+              </section>
             ))}
-          </ol>
-        </Container>
-      </Section>
+          </div>
+        </div>
+      </Container>
 
-      <Section tone="muted" aria-labelledby="education-title">
-        <Container>
-          <SectionHeader id="education-title" eyebrow="Education" title="Where I studied" />
-          <ul className="mt-8 grid gap-5 md:grid-cols-2">
-            {education.map((e) => (
-              <li key={e.school}>
-                <Card className="p-6">
-                  <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">{e.period}</p>
-                  <h3 className="mt-2 text-h4">{e.degree}</h3>
-                  <p className="mt-1 text-body-s text-muted">{e.school}</p>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container className="text-center">
-          <h2 className="text-h2">Want to talk about what I could build with you?</h2>
+      <Section tone="muted" aria-labelledby="experience-cta-title">
+        <Container size="narrow" className="text-center">
+          <h2 id="experience-cta-title" className="text-h2">
+            Want to see how I&apos;d fit your team?
+          </h2>
           <div className="mt-8 flex justify-center">
             <Button href="/contact" size="lg">
               Get in touch

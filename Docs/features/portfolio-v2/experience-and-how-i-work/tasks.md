@@ -1,6 +1,6 @@
 # Tasks — L4 `experience-and-how-i-work`
 
-- **Trạng thái:** NHÁP (2026-12-15), chờ user duyệt cùng validation.md. Chưa sửa code.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15). Triển khai trên nhánh `feat/v2-experience-and-how-i-work`.
 - **Spec:** [spec.md](spec.md), đã duyệt 2026-12-15 cùng L4-D1…D6 và [content-draft.md](content-draft.md) (Y1–Y3).
 - **Nhánh:** `feat/v2-experience-and-how-i-work`, tạo từ L3 (`7097630`). Merge vào `main` theo thứ tự L3 rồi L4, cùng một đợt (cổng merge của L3).
 - **Vòng tự kiểm chứng (SPDD):** mỗi task đi theo các bước:
@@ -33,4 +33,11 @@
 
 ## Tiến độ
 
-_(chưa bắt đầu)_
+- **T0** xong 2026-12-15: baseline trên nhánh (= L3 `7097630`), xem validation.md › Baseline.
+- **T1 → T4** xong 2026-12-15 trên cloud:
+  - `cv.ts` viết lại theo CV mới; `howIWork.ts` là nguồn chung cho Home và `/timeline`; `timeline.ts` đọc từ `cv.ts` (hàm `getExperience()` thay `getTimeline()`).
+  - **Lệch nhỏ so với tasks:** Home giữ thứ tự 4 ý đã duyệt ở L3 (Spec → AI → Async → Measured) bằng danh sách id riêng, vì trang đầy đủ xếp Measured trước Async theo content-draft. Câu chữ hai nơi lấy từ cùng nguồn nên không lệch.
+  - **Cách cho thấy đỏ:** code dữ liệu (T1) làm trang cũ không còn build được, nên lần chạy đỏ dùng một worktree tạm ở HEAD (code trước khi sửa) cộng file test mới: **14/14 đỏ**. Sau khi code: **14/14 xanh**.
+  - Sửa test sau lần chạy đầu: tiêu đề nhóm skills viết hoa bằng CSS nên `innerText` trả chữ hoa; test đổi sang `textContent`. Không đổi code.
+  - Component mới trong `app/components/experience/` (ExperienceList, HowIWorkFull, SkillGroups, EducationList); trang dùng lại `SectionNav` của case study.
+- **T5** xong trên cloud (xem validation.md › Báo cáo). Còn AC-12 trên MacBook.

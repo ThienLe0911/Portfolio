@@ -184,12 +184,14 @@ test('V-5.1 → V-5.3 selected work: 4 case studies in order, FIG labels, card r
   await ctx.close();
 });
 
-test('V-6.1 V-6.2 how I work: 4 items in order, no links', async ({ browser }) => {
+test('V-6.1 V-6.2 how I work: 4 items in order, one link to the full section (L4)', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/');
   const sec = section(page, 'How I work remotely');
   expect((await sec.locator('h3').allInnerTexts()).map((t) => t.trim())).toEqual(HOW);
-  await expect(sec.locator('a')).toHaveCount(0);
+  // L4-BR-3: L4 thêm đúng một link tới mục How I work đầy đủ.
+  await expect(sec.locator('a')).toHaveCount(1);
+  await expect(sec.locator('a')).toHaveAttribute('href', '/timeline#how-i-work');
   await expect(sec).toContainText('Written spec, ADR and impact analysis');
   await ctx.close();
 });

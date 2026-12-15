@@ -1,38 +1,35 @@
-// Gộp timeline (copy, phase2_content.json) với dữ kiện công ty/vai trò từ cv.ts
-// và tên case study từ projects.ts — trang chỉ việc render.
+// Dữ liệu trang Experience (/timeline), v2 L4: đọc từ cv.ts (CV mới), gắn tên case study và nhãn FIG.
+// Không còn đọc khối `timeline` của phase2_content.json.
 
-import { experience } from './cv';
-import { portfolioContent } from './portfolio';
-import { getProject } from './projects';
+import { experience, type ExperienceEntry } from './cv';
+import { getCaseStudies } from './projects';
 
-export interface TimelineItem {
+export interface ExperienceAreaView {
   id: string;
-  period: string;
   title: string;
-  description: string;
-  org: { company: string; role: string } | null;
-  highlights: string[];
-  caseStudies: { slug: string; title: string }[];
-  /** Mốc đang diễn ra ("Now" hoặc kết thúc bằng "Present"). */
+  body: string;
+  caseStudy: { slug: string; title: string; fig: string } | null;
+}
+
+export interface ExperienceView extends Omit<ExperienceEntry, 'areas'> {
+  areas: ExperienceAreaView[];
   isCurrent: boolean;
 }
 
-/** Mới → cũ (đúng thứ tự trong dữ liệu). */
-export function getTimeline(): TimelineItem[] {
-  return portfolioContent.timeline.map((item) => {
-    const exp = experience.find((e) => e.id === item.experience);
-    return {
-      id: item.id,
-      period: item.period,
-      title: item.title,
-      description: item.description,
-      org: exp ? { company: exp.company, role: exp.role } : null,
-      highlights: item.highlights,
-      caseStudies: item.caseStudies.flatMap((slug) => {
-        const project = getProject(slug);
-        return project ? [{ slug, title: project.title }] : [];
-      }),
-      isCurrent: item.period === 'Now' || item.period.endsWith('Present'),
-    };
-  });
+/** Mới → cũ (đúng thứ tự trong cv.ts). */
+export function getExperience(): ExperienceView[] {
+  const studies = getCaseStudies();
+  return experience.map((e) => ({
+    ...e,
+    isCurrent: e.period.endsWith('Present'),
+    areas: e.areas.map((a) => {
+      const idx = a.caseStudy ? studies.findIndex((p) => p.id === a.caseStudy) : -1;
+      return {
+        id: a.id,
+        title: a.title,
+        body: a.body,
+        caseStudy: idx >= 0 ? { slug: studies[idx].id, title: studies[idx].title, fig: String(idx + 1).padStart(2, '0') } : null,
+      };
+    }),
+  }));
 }

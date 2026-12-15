@@ -6,6 +6,7 @@
 import { projectStories } from './caseStudies';
 import { getCaseStudies } from './projects';
 import { profile } from './cv';
+import { howIWorkItems } from './howIWork';
 
 /** Tháng cập nhật nội dung, hiện ở ô REV. của title block. */
 export const CONTENT_REVISION = 'Dec 2026';
@@ -86,28 +87,16 @@ export function getScale() {
   ];
 }
 
+// L4: How I work dùng nguồn chung `howIWork.ts`; Home hiện 4 ý có câu ngắn (`short`) và link tới mục đầy đủ.
 export const howIWork = {
   eyebrow: 'Process',
   title: 'How I work remotely',
-  items: [
-    {
-      title: 'Spec before code',
-      body: 'Written spec, ADR and impact analysis before implementation; independent review and QA before shipping.',
-    },
-    {
-      title: 'AI agents, with review',
-      body: 'Spec-driven workflow with AI coding agents (Claude Code); every change is reviewed and tested before it ships.',
-    },
-    {
-      // L3-D4: user xác nhận đúng cách làm việc thật.
-      title: 'Async by default',
-      body: 'Decisions and trade-offs written down so a team in another timezone can pick them up.',
-    },
-    {
-      title: 'Measured, not guessed',
-      body: 'Load tests, p95/p99 profiling and Grafana dashboards before and after a change.',
-    },
-  ],
+  // Giữ thứ tự Home đã duyệt ở L3 (Async trước Measured); trang đầy đủ có thứ tự riêng (L4 content-draft §3).
+  items: ['spec-before-code', 'ai-agents', 'async', 'measured'].map((id) => {
+    const i = howIWorkItems.find((x) => x.id === id)!;
+    return { title: i.title, body: i.short ?? i.body };
+  }),
+  more: { label: 'How I work', href: '/timeline#how-i-work' },
 } as const;
 
 export const closingCta = {

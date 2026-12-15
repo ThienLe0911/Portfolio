@@ -160,7 +160,9 @@ test('AC-11 timeline order new->old, single column on 360, no slug chip', async 
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/timeline');
   const t = await page.evaluate(() => document.body.innerText);
-  const i = [t.indexOf('NOW'), t.search(/OCT 2024/i), t.search(/FEB 2022/i), t.indexOf('EDUCATION')];
+  // v2 L4 (L4-BR-3): bỏ mốc "Now"; thứ tự Oct 2024 → Feb 2022 → Education & certifications.
+  expect.soft(/\bNOW\b/.test(t), 'no Now milestone').toBe(false);
+  const i = [t.search(/OCT 2024/i), t.search(/FEB 2022/i), t.search(/Education & certifications/i)];
   console.log('order idx', i);
   expect.soft(i.every((x) => x >= 0)).toBe(true);
   expect.soft([...i].sort((a, b) => a - b)).toEqual(i);
@@ -169,17 +171,17 @@ test('AC-11 timeline order new->old, single column on 360, no slug chip', async 
   // case study links
   const links = await page.evaluate(() => Array.from(document.querySelectorAll('#content a[href^="/projects/"]')).map((a) => [a.textContent?.trim(), a.getAttribute('href')]));
   console.log('timeline case links:', JSON.stringify(links));
-  expect.soft(links.map((l) => l[1])).toEqual(expect.arrayContaining(['/projects/myu', '/projects/hung-hau-house']));
+  expect.soft(links.map((l) => l[1])).toEqual(expect.arrayContaining(['/projects/myu', '/projects/myu-id', '/projects/event-platform', '/projects/hung-hau-house']));
   await ctx.close();
   for (const [w, cols] of [[360, 1], [768, 1]] as const) {
     const m = await newPage(browser, { w, h: 800 });
     await go(m.page, '/timeline');
     const geo = await m.page.evaluate(() => {
-      const items = Array.from(document.querySelectorAll('#content li, #content article')).filter((e) => /OCT 2024|FEB 2022|NOW/i.test((e as HTMLElement).innerText.slice(0, 40)));
+      const items = Array.from(document.querySelectorAll('#experience article'));
       return items.map((e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left), w: Math.round(r.width), t: Math.round(r.top + scrollY) }; });
     });
     console.log(`timeline geometry @${w}:`, JSON.stringify(geo));
-    expect.soft(geo.length, `items @${w}`).toBeGreaterThanOrEqual(3);
+    expect.soft(geo.length, `items @${w}`).toBe(2);
     expect.soft(new Set(geo.map((g) => g.l)).size, `distinct left @${w}`).toBe(1);
     expect.soft(geo.every((g, k) => k === 0 || g.t > geo[k - 1].t), 'monotonic top').toBe(true);
     await m.ctx.close();

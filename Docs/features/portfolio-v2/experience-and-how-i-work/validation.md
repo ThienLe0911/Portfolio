@@ -1,13 +1,13 @@
 # Validation — L4 `experience-and-how-i-work`
 
-- **Trạng thái:** NHÁP (2026-12-15), chờ user duyệt cùng tasks.md.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15). Triển khai trên nhánh `feat/v2-experience-and-how-i-work`.
 - **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Test mới viết ở `e2e/tests/v2-l4-experience.spec.ts`. Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
 - **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 768×1024, 1024×768, 1440×900; theme light và dark.
 - **Bảng đối chiếu nguồn:** ở [content-draft.md](content-draft.md) › Đối chiếu nguồn (C1–C16). Test so chuỗi với copy đã duyệt. Riêng các số trùng case study thì so trực tiếp với `projectStories` của L2.
 
-## Baseline (T0)
-
-_(điền khi chạy T0)_
+## Baseline (T0) — 2026-12-15, nhánh tại `7097630` (= L3)
+- `npm run build`: thành công. First Load JS chung **87,1 kB**; `/timeline` **94,5 kB** (581 B riêng trang).
+- `npm run test:e2e`: lấy số giao của L3, **228/228** (227 cloud + AC-12 trên MacBook).
 
 ## AC-1 — Cấu trúc trang
 
@@ -79,4 +79,14 @@ _(điền khi chạy T0)_
 
 ## Báo cáo
 
-_(điền theo từng task)_
+### T1 → T5 — 2026-12-15, cloud
+- Test mới `v2-l4-experience.spec.ts`, 14 test phủ V-1.1 → V-6.5 (axe và tràn ngang nằm trong `ac2-axe`, `ac15-layout`). Chạy trên code trước khi sửa (worktree tạm ở HEAD): **14/14 đỏ**. Sau khi code: **14/14 xanh**.
+- Test v1 và L3 cập nhật theo L4-BR-3, đúng bảng ở trên:
+  - `pages.spec.ts` AC-11: không mốc Now, thứ tự mới, 2 vị trí, link case study có thêm `myu-id`, `event-platform`.
+  - `content.spec.ts`: AC-7 thành "AC-7 Experience, Skills, Education" (Skills 7 nhóm ở `/timeline`).
+  - `motion-a11y.spec.ts`: danh sách chữ `/timeline` khi tắt JS.
+  - `v2-l3-first-impression.spec.ts` V-6.2: đúng 1 link `/timeline#how-i-work`.
+- `npx tsc --noEmit`: sạch. `npm run build`: thành công. `/timeline` **95,6 kB** (+1,1 kB so với baseline, do `SectionNav` chạy phía client; trong ngân sách 2 kB). V-7.3 đạt.
+- **`npm run test:e2e` (cloud): 241 pass, 1 fail.** Ca fail là AC-12: cloud chặn linkedin.com, như mọi lần.
+- **V-7.4 kiểm tay:** 8 ảnh toàn trang `/timeline` × (360, 768, 1024, 1440) × 2 theme, cộng 2 khung 360 (đầu trang, sau khi nhảy `#how-i-work`), ở `e2e/shots/v2-l4/` (không commit). Không cuộn ngang ở cả 8 khung (scrollWidth = viewport). Mục lục ở 360 là thanh ngang cuộn được; tiêu đề không bị che sau khi nhảy anchor.
+- AC-12: chạy lại trên MacBook (xem mục dưới).
