@@ -18,8 +18,8 @@ const DESC =
 const MAIL = 'mailto:lehollo09112000@gmail.com';
 const RESUME = '/resume/Le-Hoang-Thien-Fullstack-Developer.pdf';
 const OLD_PDF_SHA256 = '5b1175f0efb0e211faa3921a920383733bc5dc5c5cdd2548f5ff5e7431fddfd9';
-// T4 (L5-D1): bật khi đã thay CV PDF mới.
-const NEW_RESUME_IN_PLACE = false;
+// T4 (L5-D1): CV PDF mới đã thay (2026-12-15).
+const NEW_RESUME_IN_PLACE = true;
 
 const h2 = (page: Page, name: string) => page.locator('#content h2', { hasText: name });
 // `has` được tìm tương đối trong từng khối, nên dùng 'h2' (không kèm #content).

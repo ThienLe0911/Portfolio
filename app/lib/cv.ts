@@ -21,8 +21,8 @@ export const profile = {
 } as const;
 
 /**
- * Thông tin file CV (v2 L5 FR-3). `pages` phải khớp file trong `public/resume/`;
- * T4 cập nhật khi thay CV PDF mới (L5-D1).
+ * Thông tin file CV (v2 L5 FR-3). `pages` khớp file trong `public/resume/` (CV 2026-12: 2 trang, kiểm bằng pdfinfo);
+ * T4 (2026-12-15): đã thay CV PDF mới, số trang không đổi.
  */
 export const resumeMeta = { pages: 2, updated: 'Dec 2026' } as const;
 

@@ -86,3 +86,13 @@
 - **Ngân sách JS (V-8.3):** `/contact` **94,5 kB** (581 B riêng trang), **giảm 5,4 kB** so với baseline do bỏ `next/image`. Chung vẫn 87,1 kB.
 - **Ảnh** `e2e/shots/v2-l5/contact-{light,dark}-{360,768,1024,1440}.png` (không commit): không cuộn ngang ở cả 8 tổ hợp; 1440/1024 hai cột, 360/768 một cột đúng thứ tự. Đã xem bằng mắt.
 - **Trạng thái AC:** AC-1 → AC-5, AC-7 đạt. AC-6 (CV mới) và AC-8 (AC-12 trên Mac) chờ T4/T5.
+
+### T4 — CV PDF mới — 2026-12-15
+- File user gửi: `Le_Hoang_Thien_CV.pdf`, PDF title "Le Hoang Thien - Full-stack Developer", **2 trang**, 133 612 byte, sha256 `a02b00bd07cd8c7918ba561b618e8da97fac39bd0c28e06887c34a256ad4e0eb` (khác file cũ).
+- **V-6.3 (kiểm tay, `pdftotext` + `pdfinfo`):** có đủ "Full-stack Developer", "HungHau Holdings", "DXC Technology", "Sacombank Pay", "20,100", "0.23", "Master of Computer Science", "AWS Certified Cloud Practitioner". Đọc toàn văn: Summary, 7 nhóm Technical skills, 8 mảng HungHau, 6 ý DXC, Education & certifications **khớp Phụ lục A** và những gì site đang hiển thị (số liệu 260+, 3,000, 20,100, ~6,500 / 8 query, p95 3 ms, 1.3 s → 0.23 s, 100 đăng ký đồng thời, 50%, "about one week to a few hours"). Không có Edge.js; HRM ghi SQL Server (D3). Link nhúng trong PDF: `mailto:lehollo09112000@gmail.com` và LinkedIn `…/thien-le-hoang-074313208/`, trùng site. **Không lệch.**
+- CV có số điện thoại theo D5; trang web không hiển thị (V-5.2 xanh trên mọi route).
+- Số trang = `resumeMeta.pages` (2): caption "PDF · 2 pages · Updated Dec 2026" đúng.
+
+### T5 trên cloud — 2026-12-15
+- Toàn bộ e2e: **257 pass, 1 fail** (AC-12, proxy cloud chặn linkedin.com). V-6.1, V-6.2 đã bật và xanh. `tsc` sạch.
+- Còn: AC-12 trên MacBook (V-8.1, V-8.2).
