@@ -1,6 +1,6 @@
 # Lát L4 — `experience-and-how-i-work`: Experience, kỹ năng, học vấn và How I work
 
-- **Trạng thái:** NHÁP (2026-12-15), chờ user duyệt spec, các quyết định L4-D1…D6 và [content-draft.md](content-draft.md). Chưa sửa code.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15) theo đề xuất, gồm L4-D1…D6 và [content-draft.md](content-draft.md) (Y1–Y3). Xem cuối mục "Quyết định".
 - **Spec mẹ:** [../spec.md](../spec.md). Lát này dẫn chiếu BR-1…BR-8 và D1–D7, không chép lại.
 - **Phụ thuộc:** L1 `visual-shell`. L3 `first-impression`: cổng merge của L3 đòi L4 đưa kỹ năng lên trang Experience, và mục How I work trên Home cần link tới mục đầy đủ ở đây.
 - **Nhánh:** `feat/v2-experience-and-how-i-work`, tạo từ L3 (`feat/v2-first-impression`, `7097630`). Thứ tự merge vào `main`: L3 rồi L4, cùng một đợt. Rollback bằng revert từng merge.
@@ -161,6 +161,14 @@ Không có dịch vụ ngoài mới.
 | **L4-D4** | AWS Certified Cloud Practitioner: có ghi năm hay link xác thực (Credly) không | **Chỉ ghi tên chứng chỉ.** Nếu bạn gửi năm và link xác thực, tôi thêm link (mở tab mới). Link xác thực là bằng chứng mạnh với người tuyển remote. |
 | **L4-D5** | Mức chi tiết của HungHau: 8 mảng như CV, hay rút còn 4–5 | **Giữ 8 mảng, mỗi mảng 1–3 câu.** Đây là trang để kiểm tra độ phù hợp, người đọc chủ động vào. Tiêu đề mảng giúp quét nhanh. |
 | **L4-D6** | Edge.js: dòng stack HungHau trong CV mới không có Edge.js; L2-D1 giữ Edge.js ở case study myU | **Dòng stack trên Experience theo đúng CV (không Edge.js).** Case study myU vẫn giữ Edge.js theo L2-D1. Nếu bạn muốn thống nhất, tôi thêm Edge.js vào dòng stack HungHau. |
+
+**Kết quả duyệt (2026-12-15):** user duyệt toàn bộ theo đề xuất.
+- **L4-D1:** giữ URL `/timeline`.
+- **L4-D2:** bỏ mốc "Now — Growing toward system design".
+- **L4-D3:** "Master of Computer Science · In progress", không ghi trường.
+- **L4-D4:** AWS Certified Cloud Practitioner chỉ ghi tên.
+- **L4-D5:** HungHau giữ 8 mảng.
+- **L4-D6:** dòng stack HungHau theo CV (không Edge.js); case study myU giữ Edge.js.
 
 ## Phạm vi ảnh hưởng dự kiến
 

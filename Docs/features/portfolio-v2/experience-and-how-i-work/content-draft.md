@@ -1,6 +1,6 @@
 # Nháp nội dung — L4 `experience-and-how-i-work`
 
-- **Trạng thái:** NHÁP (2026-12-15), chờ user duyệt cùng spec.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15) theo đề xuất. Y1: export Excel thuộc hệ thống support ticket (đúng như nháp). Y2: không thêm gì ngoài CV. Y3: h1 như đề xuất.
 - **Quy ước:**
   - Copy công khai bằng tiếng Anh (BR-3). Ghi chú cho user bằng tiếng Việt, đặt trong khối `> Ghi chú`.
   - Mọi con số và dữ kiện có mã nguồn `[C#]`, tra ở bảng **Đối chiếu nguồn** cuối file (L4-BR-1).
