@@ -13,11 +13,18 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/thien-le-hoang-074313208/',
   github: 'https://github.com/ThienLe0911',
   resume: '/resume/Le-Hoang-Thien-Fullstack-Developer.pdf',
-  // BR-8: trạng thái availability do chủ site quyết định; đặt open=false để ẩn badge.
-  availability: { open: true, label: 'Available for work' },
+  // BR-8: trạng thái availability do chủ site quyết định; đặt open=false để ẩn dòng trạng thái.
+  // v2 L5 FR-3: nhãn theo D2.
+  availability: { open: true, label: 'Open to remote full-time roles' },
   // D2 (v2): tín hiệu remote đã xác nhận. Không ghi giờ chồng lấp hay khu vực múi giờ (L3-BR-2).
   remote: { location: 'Ho Chi Minh City, Vietnam', timezone: 'GMT+7', openTo: 'Remote · full-time' },
 } as const;
+
+/**
+ * Thông tin file CV (v2 L5 FR-3). `pages` phải khớp file trong `public/resume/`;
+ * T4 cập nhật khi thay CV PDF mới (L5-D1).
+ */
+export const resumeMeta = { pages: 2, updated: 'Dec 2026' } as const;
 
 export interface SkillGroup {
   label: string;

@@ -1,6 +1,6 @@
 # Validation — L5 `hire-me`
 
-- **Trạng thái:** CHỜ DUYỆT (2026-12-15).
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15). Triển khai trên nhánh `feat/v2-hire-me`.
 - **Công cụ:** Playwright + axe-core trong `e2e/` (theo AGENTS.md). Test mới viết ở `e2e/tests/v2-l5-hire-me.spec.ts`. Mã ca `V-<AC>.<n>`. Ca không tự động hoá được ghi **kiểm tay** kèm bước làm.
 - **Môi trường chuẩn:** `next start` (production) ở cổng 3100; viewport 360×800, 768×1024, 1024×768, 1440×900; theme light và dark.
 - **Copy chuẩn:** spec FR-4 và FR-6 (đã duyệt). Test so đúng chuỗi.
@@ -72,10 +72,17 @@
 | V-8.3 | `npx tsc --noEmit`, `npm run build` | Sạch. First Load JS của `/contact` không tăng quá 1 kB so với baseline T0 |
 | V-8.4 | Metadata `/contact` | `<title>` bắt đầu bằng "Contact"; `meta[name=description]` đúng FR-6; `og:image` có |
 
-## Baseline (T0)
-
-_(chưa chạy)_
+## Baseline (T0) — 2026-12-15, nhánh tại `e39a0ec` (= `main`)
+- `npm run build`: thành công. First Load JS chung **87,1 kB**; `/contact` **99,9 kB** (6,01 kB riêng trang, phần lớn do `next/image` của avatar).
+- `npm run test:e2e`: lấy số giao của L4, **242/242**.
+- PDF cũ: 2 trang, sha256 ghi ở đầu file này.
 
 ## Báo cáo
 
-_(chưa chạy)_
+### T0–T3 trên cloud — 2026-12-15
+- `e2e/tests/v2-l5-hire-me.spec.ts`: **15 pass, 1 skip** (V-6.1/V-6.2, chờ PDF mới).
+- Toàn bộ `npm run test:e2e` (cloud config, Chromium sẵn có): **256 pass, 1 skip, 1 fail**. Ca fail là **AC-12** (`pages.spec.ts`): proxy cloud chặn linkedin.com, giống L3/L4. AC-12 chạy lại trên MacBook ở T5, sau khi có PDF mới (V-8.2).
+- `npx tsc --noEmit`: sạch. `npm run build`: thành công.
+- **Ngân sách JS (V-8.3):** `/contact` **94,5 kB** (581 B riêng trang), **giảm 5,4 kB** so với baseline do bỏ `next/image`. Chung vẫn 87,1 kB.
+- **Ảnh** `e2e/shots/v2-l5/contact-{light,dark}-{360,768,1024,1440}.png` (không commit): không cuộn ngang ở cả 8 tổ hợp; 1440/1024 hai cột, 360/768 một cột đúng thứ tự. Đã xem bằng mắt.
+- **Trạng thái AC:** AC-1 → AC-5, AC-7 đạt. AC-6 (CV mới) và AC-8 (AC-12 trên Mac) chờ T4/T5.

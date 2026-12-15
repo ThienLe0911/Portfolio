@@ -1,6 +1,6 @@
 # Tasks — L5 `hire-me`
 
-- **Trạng thái:** CHỜ DUYỆT (2026-12-15).
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15). Triển khai trên nhánh `feat/v2-hire-me`.
 - **Spec:** [spec.md](spec.md), đã duyệt 2026-12-15 cùng L5-D1…D6.
 - **Nhánh:** `feat/v2-hire-me`, tạo từ `main` (`e39a0ec`). Merge riêng. **Cổng merge (L5-D1):** có PDF mới và AC-6 đạt.
 - **Vòng tự kiểm chứng (SPDD):** mỗi task đi theo các bước:
@@ -33,4 +33,13 @@
 
 ## Tiến độ
 
-_(chưa bắt đầu)_
+- **T0** xong 2026-12-15: baseline trên nhánh (= `main` `e39a0ec`), xem validation.md › Baseline.
+- **T1, T2** xong 2026-12-15 trên cloud:
+  - `app/lib/contact.ts` giữ copy và dữ liệu khối; "Working with me" đọc `profile.remote`. `cv.ts` thêm `resumeMeta` (`pages: 2` theo file **cũ**, T4 cập nhật) và nhãn trạng thái "Open to remote full-time roles".
+  - `app/contact/page.tsx` viết lại; avatar cartoon và `next/image` đã gỡ (`avatar.png` giữ nguyên). Không tách `TitleBlock` của Home: bảng Contact có 5 dòng, bố cục nhãn–giá trị khác, nên viết thẳng trong trang cho gọn và không đụng Home.
+  - **Đỏ:** 11/16 ca đỏ trên trang cũ; 4 ca chặn biên (một CTA chính, vùng chạm, không giờ, không số điện thoại) vốn đã đạt; V-6 bỏ qua chờ PDF. **Xanh:** 15/16, V-6 bỏ qua.
+  - **Sửa test (không đổi kỳ vọng):** V-5.2 lần đầu khớp nhầm dãy số trong slug LinkedIn (`…-074313208`), regex nay bỏ qua số nằm sau `-`, `/` hoặc chữ; V-5.2 quét chữ hiển thị và mọi `href` thay vì HTML thô (HTML có hash/chunk id dễ khớp nhầm). Helper `block()` sửa cách lọc theo `h2`.
+- **T3** xong 2026-12-15:
+  - Lần chạy toàn bộ đầu tiên bắt lỗi thật: link "How I work →" trong bảng cao 17 px, dưới chuẩn 44 px (`ac4-nav` AC-4 ở 360 và 768). Sửa code: link nằm dòng riêng, cao 44 px; V-3.4 bỏ ngoại lệ cho link trong `dd`.
+  - Xem ảnh bằng mắt, sửa thêm 2 chỗ nhỏ: URL LinkedIn bị cắt giữa số ở 1024 (`break-all` của v1 → `break-words`); viền danh sách "What to include" thẳng hàng.
+  - Kết quả ở validation.md › Báo cáo. **T4 (PDF) và T5 chờ file CV mới.**
