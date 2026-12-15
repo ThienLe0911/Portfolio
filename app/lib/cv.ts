@@ -24,35 +24,32 @@ export interface SkillGroup {
   items: string[];
 }
 
+// v2 L4: 7 nhóm theo CV mới (Phụ lục A › Technical skills) [C15].
 export const skillGroups: SkillGroup[] = [
-  { label: 'Backend', items: ['Redis', 'Node.js', 'Express', 'Sequelize', 'MySQL', 'SQL Server'] },
-  { label: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3/SCSS'] },
+  { label: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'Dart', 'SQL', 'HTML5', 'CSS3/SCSS'] },
   {
-    label: 'Frameworks & Libraries',
-    items: ['React 18/19 (Context API, Hooks)', 'Next.js', 'TanStack Query (React Query)'],
+    label: 'Backend',
+    items: ['Node.js (Koa, Express, Next.js API routes)', 'Sequelize', 'REST APIs', 'Socket.IO', 'Cron & background jobs'],
   },
-  { label: 'UI & Styling', items: ['Tailwind CSS', 'Material UI', 'Shadcn/ui', 'Bootstrap'] },
   {
-    label: 'Tools & Platforms',
-    items: ['AWS (S3, Cloud Practitioner)', 'Docker', 'Socket.IO', 'GitHub', 'Postman'],
+    label: 'Frontend',
+    items: ['React 18/19', 'Next.js (SSR)', 'TanStack Query', 'Angular', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Material UI'],
   },
+  { label: 'Mobile', items: ['Flutter', 'Store releases on iOS and Android'] },
+  { label: 'Data', items: ['MySQL', 'SQL Server', 'Redis', 'Elasticsearch'] },
+  {
+    label: 'Integrations',
+    items: ['MoMo', 'ZaloPay', 'VNPay', 'Sacombank Pay', 'GHN', 'Zalo ZNS', 'Azure AD / Microsoft 365 (OAuth 2.0)'],
+  },
+  { label: 'DevOps & QA', items: ['Docker', 'GitLab CI', 'PM2', 'Grafana', 'Jest', 'Playwright'] },
 ];
 
-export interface Bullet {
-  text: string;
-  /** Kết quả nổi bật: dùng cho khung xem nhanh (timeline preview). */
-  key?: boolean;
-}
-
-export interface ExperienceProject {
-  name: string;
-  /** Khoảng thời gian riêng của dự án nếu CV có ghi. */
-  period?: string;
-  summary?: string;
-  platforms?: string[];
-  stack: string[];
-  bullets: Bullet[];
-  /** Slug case study trên site, nếu có. */
+/** Một mảng việc trong một vị trí (v2 L4 FR-2). */
+export interface ExperienceArea {
+  id: string;
+  title: string;
+  body: string;
+  /** Slug case study chứa bằng chứng, nếu có. */
   caseStudy?: string;
 }
 
@@ -61,86 +58,68 @@ export interface ExperienceEntry {
   company: string;
   role: string;
   period: string;
-  projects: ExperienceProject[];
+  scope: string;
+  stack: string[];
+  areas: ExperienceArea[];
 }
 
+// Copy đã duyệt: Docs/features/portfolio-v2/experience-and-how-i-work/content-draft.md (mã nguồn [C#]).
+// L4-D6: stack HungHau theo đúng CV (không Edge.js); case study myU vẫn giữ Edge.js (L2-D1).
 export const experience: ExperienceEntry[] = [
   {
     id: 'hunghau',
     company: 'HungHau Holdings',
     role: 'Full-stack Developer',
     period: 'Oct 2024 – Present',
-    projects: [
+    scope:
+      'Three product lines: the myU e-commerce platform (customer web, admin, Flutter app and identity service), an event and minigame platform (one shared backend for many campaigns), and Ngôi Nhà Hùng Hậu, an internal HRM and content platform for web and mobile.',
+    stack: ['Node.js (Koa, Express)', 'Next.js 16', 'React 19', 'TypeScript', 'Flutter', 'MySQL', 'SQL Server', 'Redis', 'Elasticsearch', 'Socket.IO', 'AWS S3'],
+    areas: [
       {
-        name: 'myU — E-commerce Platform (Web & Mobile)',
-        platforms: ['Web', 'Android', 'iOS'],
-        stack: ['Flutter (Dart)', 'Node.js (Koa)', 'Edge.js (SSR)', 'Tailwind CSS', 'Redis', 'MySQL', 'REST APIs'],
+        id: 'payment-correctness',
+        title: 'Payment correctness',
+        body: 'Led the redesign of order payments across MoMo, ZaloPay, VNPay, Sacombank Pay and the in-app coin wallet. Consolidated three duplicated settlement paths into one idempotent handler with row locks and conditional status updates, and added gateway reconciliation jobs and safe payment-method switching. Rolled out behind a feature flag after 260+ automated sandbox and concurrency tests.', // C3
         caseStudy: 'myu',
-        bullets: [
-          {
-            text: 'Designed an end-to-end Order Management System covering order creation, payment integration, shipping, inventory synchronization and the full transaction lifecycle.',
-            key: true,
-          },
-          {
-            text: 'Implemented coupon selection and validation supporting multiple promotion rules while keeping pricing consistent throughout checkout.',
-          },
-          {
-            text: 'Redesigned the fulfillment workflow to support both traditional delivery and self-pickup, from order creation to completion.',
-          },
-          {
-            text: 'Integrated multiple e-wallets (MoMo, ZaloPay, VNPay) and third-party logistics (GHN) via APIs and Webhooks.',
-            key: true,
-          },
-          {
-            text: 'Implemented secure authentication and identity verification using JWT, OTP, phone binding and Zalo ZNS integration.',
-          },
-          {
-            text: 'Built a centralized logging system with correlation IDs for API tracing, transaction auditing and production troubleshooting.',
-          },
-          {
-            text: 'Optimized high-concurrency order processing with Redis caching, API rate limiting and database indexing to reduce lock contention and improve query performance at peak traffic.',
-            key: true,
-          },
-          {
-            text: 'Developed and maintained cross-platform mobile apps with Flutter, integrating REST APIs and shipping production releases on iOS and Android.',
-          },
-        ],
       },
       {
-        name: 'Ngôi Nhà Hùng Hậu — Internal HRM & Content Management Platform',
-        summary:
-          'Internal platform for employee management, internal communications and configurable mobile content delivery.',
-        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Node.js', 'SQL Server', 'Redis', 'Socket.IO', 'AWS S3'],
+        id: 'checkout',
+        title: 'Checkout & order rules',
+        body: 'Built coupon rules (whitelists, per-user limits, shop-level coupons, blocking reuse across orders) and self-pickup flows across web, mobile and admin, and eliminated duplicate orders and vendor transactions under concurrent requests.', // C4
+        caseStudy: 'myu',
+      },
+      {
+        id: 'identity',
+        title: 'Identity & authentication',
+        body: 'Extended the identity service with device verification and OTP over Zalo ZNS, with automatic SMS fallback when delivery fails, and monitored login flows in Grafana.', // C5
+        caseStudy: 'myu-id',
+      },
+      {
+        id: 'event-platform',
+        title: 'Event platform',
+        body: 'Built the backend and React frontends for campus event games (QR check-in, voting, quizzes, photo contests) with Microsoft 365 sign-in. A load test with 3,000 users had 0 errors across 20,100 writes, no duplicate check-ins or votes, and a reconciliation ledger that matched after every run. The leaderboard is served from a 30-second single-flight cache: ~6,500 polls in 65 seconds produced 8 database queries (p95 3 ms). Also maintain a lucky-draw service with exact weighted-probability selection.', // C6
+        caseStudy: 'event-platform',
+      },
+      {
+        id: 'internal-hrm',
+        title: 'Internal HRM platform',
+        body: 'Built on Next.js and SQL Server, with Azure AD single sign-on, role-based access and a middleware chain for request tracing and API audit logs. Real-time posts and comments (Socket.IO), multi-level performance reviews, dynamic registration forms and a server-driven mobile CMS. A load test of 100 concurrent registrations produced no duplicates and no lost records.', // C7
         caseStudy: 'hung-hau-house',
-        bullets: [
-          {
-            text: 'Designed Identity & Access Management: Azure AD Single Sign-On (OAuth 2.0), JWT authentication, Role-Based Access Control (RBAC) and user profile management.',
-            key: true,
-          },
-          {
-            text: 'Built an internal content management system with real-time synchronization of post publishing, comments, reactions and status updates using Socket.IO.',
-          },
-          {
-            text: 'Designed a Server-Driven UI (SDUI) architecture so mobile screens are configured through database-managed screens, reusable content blocks and block items, without app updates.',
-            key: true,
-          },
-          {
-            text: 'Introduced background workers for large Excel import/export tasks, improving responsiveness and preventing request timeouts.',
-          },
-          {
-            text: 'Migrated data-heavy pages from CSR to SSR, reducing first-load time and eliminating blank-screen loading states.',
-            key: true,
-          },
-          {
-            text: 'Applied TanStack Query for client-side caching with mutation-based invalidation and optimistic updates, so data is refetched only when it changes.',
-          },
-          {
-            text: 'Combined Redis caching, API rate limiting and composite indexes to cut unnecessary database queries and network requests.',
-          },
-          {
-            text: 'Designed observability features: audit logging, request tracing with correlation IDs, centralized error handling and middleware-based exception management.',
-          },
-        ],
+      },
+      {
+        id: 'performance',
+        title: 'Performance',
+        body: 'Profiled the event backend stage by stage (p50/p95/p99) and found the database connection pool, not compute, was the limit: raising it from 5 to 20 cut check-in p95 from 1.3 s to 0.23 s at 3,000 requests per minute and tripled write throughput. Traced 13–15 s timeouts after idle periods to stale pooled connections, reproduced them through a TCP proxy and fixed them with idle eviction. Streamed large Excel exports for a support ticket system in batches with backpressure, keeping memory flat at any size. Moved data-heavy HRM pages to server rendering with TanStack Query caching.', // C8
+        caseStudy: 'event-platform',
+      },
+      {
+        id: 'mobile-delivery',
+        title: 'Mobile delivery',
+        body: 'Ship regular releases of the myU Flutter app on iOS and Android, including the Android 16 / 16 KB page-size migration, deep links and in-app payments.', // C9
+      },
+      {
+        id: 'engineering-practice',
+        title: 'Engineering practice',
+        body: 'Set up GitLab CI/CD with PM2 deployments. Work spec-first with AI coding agents: written specs, ADRs and impact analysis before code, then independent review and QA.', // C10
       },
     ],
   },
@@ -149,28 +128,23 @@ export const experience: ExperienceEntry[] = [
     company: 'DXC Technology Vietnam',
     role: 'Front-end Developer',
     period: 'Feb 2022 – Oct 2024',
-    projects: [
+    scope: 'Project Modernize UI/UX: an enterprise product rebuilt in Angular.', // C11
+    stack: ['Angular', 'TypeScript', 'HTML', 'SCSS', 'Jira', 'Marvel', 'TortoiseGit', 'Postman'],
+    areas: [
       {
-        name: 'Modernize UI/UX',
-        period: 'Feb 2022 – Feb 2023',
-        stack: ['Angular', 'HTML', 'SCSS', 'TypeScript', 'Jira', 'Marvelapp', 'TortoiseGit', 'Postman'],
-        bullets: [
-          {
-            text: 'Refactored slow product onboarding into a configuration-driven design where a product is defined by its code, type and assigned workflow, cutting onboarding from ~1 week to a few hours with no code changes.',
-            key: true,
-          },
-          { text: 'Developed and maintained highly reusable Angular components for efficient UI development.' },
-          { text: 'Implemented robust CRUD operations for multiple transaction types.' },
-          {
-            text: 'Optimized performance with lazy loading, code splitting and aggressive image compression, achieving a 50% reduction in initial load time.',
-            key: true,
-          },
-          { text: 'Implemented responsive UI for tablet devices.' },
-          { text: 'Resolved API-related issues and defects, improving application stability.' },
-          {
-            text: 'Created custom Angular directives and pipes for date pickers, input fields and data formatting.',
-          },
-        ],
+        id: 'configuration-driven-onboarding',
+        title: 'Configuration-driven onboarding',
+        body: 'Moved product onboarding to a configuration-driven design, where a product is defined by its code, type and workflow. Onboarding went from about a week to a few hours, with no code changes.', // C12
+      },
+      {
+        id: 'dxc-performance',
+        title: 'Performance',
+        body: 'Cut initial load time by 50% with lazy loading, code splitting and image compression.', // C13
+      },
+      {
+        id: 'reusable-ui',
+        title: 'Reusable UI',
+        body: 'Reusable Angular components, custom directives and pipes, CRUD for multiple transaction types, responsive layouts for tablet devices, and API error handling.', // C14
       },
     ],
   },
@@ -178,16 +152,13 @@ export const experience: ExperienceEntry[] = [
 
 export interface EducationEntry {
   degree: string;
-  school: string;
-  major: string;
-  period: string;
+  detail: string;
 }
 
+// [C16]. L4-D3: Master's chưa có tên trường; L4-D4: chứng chỉ chỉ ghi tên.
 export const education: EducationEntry[] = [
-  {
-    degree: 'Bachelor of Software Engineering',
-    school: 'University of Information Technology (UIT)',
-    major: 'Software Engineering',
-    period: '2018 – 2023',
-  },
+  { degree: 'Master of Computer Science', detail: 'In progress' },
+  { degree: 'Bachelor of Software Engineering', detail: 'University of Information Technology, VNU-HCM · 2018 – 2023' },
 ];
+
+export const certifications: string[] = ['AWS Certified Cloud Practitioner'];

@@ -124,20 +124,27 @@ test('AC-7 no phone number in any route (text + raw HTML + tel: links)', async (
   await ctx.close();
 });
 
-// v2 L3: khối Skills rời Home (FR-1). Phần kiểm kỹ năng chuyển sang test của L4 (Experience);
-// L3 chỉ merge cùng/sau L4 (quyết định 2026-12-14) nên site không có lúc thiếu kỹ năng.
-test('AC-7 Timeline entries, Education', async ({ browser }) => {
+// v2 L4 (L4-BR-3): Skills quay lại ở /timeline theo 7 nhóm của CV mới; học vấn, chứng chỉ và cổng thanh toán theo CV mới.
+test('AC-7 Experience, Skills, Education', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/timeline');
+  const sk = await page.evaluate(() => {
+    const sec = document.querySelector('#skills')!;
+    return { groups: Array.from(sec.querySelectorAll('h3')).map((e) => (e.textContent || '').trim()), text: (sec.textContent || '').replace(/\s+/g, ' ') };
+  });
+  console.log('skill groups:', JSON.stringify(sk.groups));
+  expect.soft(sk.groups).toEqual(['Languages', 'Backend', 'Frontend', 'Mobile', 'Data', 'Integrations', 'DevOps & QA']);
+  for (const item of ['TypeScript', 'Dart', 'Node.js (Koa, Express, Next.js API routes)', 'Socket.IO', 'React 18/19', 'Next.js (SSR)', 'TanStack Query', 'Angular', 'Flutter', 'MySQL', 'SQL Server', 'Redis', 'Elasticsearch', 'Sacombank Pay', 'Zalo ZNS', 'Docker', 'GitLab CI', 'Grafana', 'Playwright'])
+    expect.soft(sk.text, `skill ${item}`).toContain(item);
   const t = await page.evaluate(() => document.body.innerText);
   const norm = t.replace(/\s+/g, ' ');
-  for (const s of ['HungHau Holdings', 'DXC Technology Vietnam', 'Full-stack Developer', 'Front-end Developer', 'Bachelor of Software Engineering', 'University of Information Technology (UIT)'])
+  for (const s of ['HungHau Holdings', 'DXC Technology Vietnam', 'Full-stack Developer', 'Front-end Developer', 'Master of Computer Science', 'Bachelor of Software Engineering', 'University of Information Technology, VNU-HCM', 'AWS Certified Cloud Practitioner'])
     expect.soft(norm, s).toContain(s);
   expect.soft(norm).toMatch(/OCT 2024\s*[–-]\s*PRESENT/i);
   expect.soft(norm).toMatch(/FEB 2022\s*[–-]\s*OCT 2024/i);
   expect.soft(norm).toMatch(/2018\s*[–-]\s*2023/);
   expect.soft(norm, '50%').toMatch(/50%/);
-  expect.soft(norm, 'MoMo/ZaloPay/VNPay/GHN').toMatch(/MoMo, ZaloPay, VNPay and GHN/);
+  expect.soft(norm, 'payment providers').toMatch(/MoMo, ZaloPay, VNPay, Sacombank Pay/);
   expect.soft(norm, 'onboarding week -> hours').toMatch(/about a week to a few hours/);
   expect.soft(/MSSQL/i.test(norm), 'timeline MSSQL').toBe(false);
   await ctx.close();

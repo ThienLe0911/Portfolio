@@ -1,10 +1,12 @@
+import Link from 'next/link';
 import { howIWork } from '../../lib/home';
+import { ArrowRightIcon } from '../icons';
 import ScrollReveal from '../ScrollReveal';
 import Container from '../ui/Container';
 import Section from '../ui/Section';
 import SectionHeader from '../ui/SectionHeader';
 
-// How I work remotely (v2 L3 FR-5). Chưa có link "How I work →" vì mục đầy đủ thuộc L4 (tránh link chết).
+// How I work remotely (v2 L3 FR-5): 4 ý ngắn; L4 thêm link tới mục đầy đủ ở /timeline#how-i-work.
 export default function HowIWork() {
   return (
     <Section tone="muted" aria-labelledby="how-title">
@@ -23,6 +25,13 @@ export default function HowIWork() {
             </li>
           ))}
         </ol>
+        <Link
+          href={howIWork.more.href}
+          className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-body-s font-semibold text-accent underline-offset-4 hover:underline"
+        >
+          {howIWork.more.label}
+          <ArrowRightIcon size={16} />
+        </Link>
       </Container>
     </Section>
   );
