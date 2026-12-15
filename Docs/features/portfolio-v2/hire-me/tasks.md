@@ -44,4 +44,4 @@
   - Xem ảnh bằng mắt, sửa thêm 2 chỗ nhỏ: URL LinkedIn bị cắt giữa số ở 1024 (`break-all` của v1 → `break-words`); viền danh sách "What to include" thẳng hàng.
   - Kết quả ở validation.md › Báo cáo.
 - **T4** xong 2026-12-15: user gửi `Le_Hoang_Thien_CV.pdf` (CV 2026-12, 2 trang, 133 612 byte). Đối chiếu với Phụ lục A: khớp (validation.md › V-6.3). Đã thay nội dung `public/resume/Le-Hoang-Thien-Fullstack-Developer.pdf`, giữ tên file (L5-D2). `resumeMeta.pages` giữ 2. Bật V-6.1, V-6.2.
-- **T5:** cloud xong (257 pass + AC-12 chặn mạng). Còn AC-12 trên MacBook.
+- **T5** xong 2026-12-15: cloud 257 pass + AC-12 xanh trên MacBook tại `90ea069`, tổng **258/258** (validation.md › AC-12 trên MacBook). L5 chờ user duyệt merge.

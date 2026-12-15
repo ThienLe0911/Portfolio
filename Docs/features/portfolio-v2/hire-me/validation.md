@@ -96,3 +96,10 @@
 ### T5 trên cloud — 2026-12-15
 - Toàn bộ e2e: **257 pass, 1 fail** (AC-12, proxy cloud chặn linkedin.com). V-6.1, V-6.2 đã bật và xanh. `tsc` sạch.
 - Còn: AC-12 trên MacBook (V-8.1, V-8.2).
+
+### AC-12 trên MacBook — 2026-12-15
+- Worktree tạm `../portfolio-check` tại commit `90ea069`, user duyệt sau khi xem id và hai bản diff (87 file; diff đường dẫn nhạy cảm trống). `npm ci` rồi `npx playwright test --config e2e/playwright.config.ts -g "AC-12"`: **1 passed**.
+- **V-8.2:** asset trả 200 `application/pdf`, 133 612 byte (file mới; file cũ 135 107 byte). Tải từ Nav và Hero (Home), Nav và trang Contact đều nhận `Le-Hoang-Thien-Fullstack-Developer.pdf` 133 612 byte. Link LinkedIn mở tab mới tới đúng hồ sơ.
+- Worktree đã gỡ. Thư mục Portfolio của user (nhánh `feat/v2-visual-shell`) không bị đụng tới.
+- **Tổng hợp lát L5: 258/258 pass** (257 trên cloud + AC-12 trên MacBook). tsc sạch, build thành công, `/contact` 94,5 kB (−5,4 kB).
+- **AC-1 → AC-8 đạt.** Cổng merge L5-D1 đã thoả (có PDF mới, AC-6 đạt). L5 sẵn sàng merge vào `main` khi user đồng ý.
