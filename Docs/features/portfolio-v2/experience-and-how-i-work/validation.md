@@ -90,3 +90,9 @@
 - **`npm run test:e2e` (cloud): 241 pass, 1 fail.** Ca fail là AC-12: cloud chặn linkedin.com, như mọi lần.
 - **V-7.4 kiểm tay:** 8 ảnh toàn trang `/timeline` × (360, 768, 1024, 1440) × 2 theme, cộng 2 khung 360 (đầu trang, sau khi nhảy `#how-i-work`), ở `e2e/shots/v2-l4/` (không commit). Không cuộn ngang ở cả 8 khung (scrollWidth = viewport). Mục lục ở 360 là thanh ngang cuộn được; tiêu đề không bị che sau khi nhảy anchor.
 - AC-12: chạy lại trên MacBook (xem mục dưới).
+
+### AC-12 trên MacBook — 2026-12-15
+- Worktree tạm `../portfolio-check` tại commit `2b02032`, user duyệt sau khi xem id và hai bản diff. `npm ci` rồi `npx playwright test --config e2e/playwright.config.ts -g "AC-12"`: **1 passed**. PDF tải được từ Nav và Hero (Home), Nav và trang Contact; link LinkedIn mở tab mới tới đúng hồ sơ.
+- Worktree đã gỡ. Thư mục Portfolio của user (nhánh `feat/v2-visual-shell`) không bị đụng tới.
+- **Tổng hợp lát L4: 242/242 pass** (241 trên cloud + AC-12 trên MacBook). tsc sạch, build thành công, `/timeline` 95,6 kB (+1,1 kB).
+- **AC-1 → AC-7 đạt.** Cổng merge của L3 đã thoả (kỹ năng có ở `/timeline`). L3 và L4 sẵn sàng merge vào `main` theo thứ tự L3 rồi L4, khi user đồng ý.

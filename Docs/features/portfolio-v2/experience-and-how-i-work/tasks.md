@@ -40,4 +40,4 @@
   - **Cách cho thấy đỏ:** code dữ liệu (T1) làm trang cũ không còn build được, nên lần chạy đỏ dùng một worktree tạm ở HEAD (code trước khi sửa) cộng file test mới: **14/14 đỏ**. Sau khi code: **14/14 xanh**.
   - Sửa test sau lần chạy đầu: tiêu đề nhóm skills viết hoa bằng CSS nên `innerText` trả chữ hoa; test đổi sang `textContent`. Không đổi code.
   - Component mới trong `app/components/experience/` (ExperienceList, HowIWorkFull, SkillGroups, EducationList); trang dùng lại `SectionNav` của case study.
-- **T5** xong trên cloud (xem validation.md › Báo cáo). Còn AC-12 trên MacBook.
+- **T5** xong 2026-12-15: cloud 241 pass + AC-12 xanh trên MacBook tại `2b02032`, tổng 242/242 (validation.md › Báo cáo, AC-12 trên MacBook). L3 + L4 chờ user duyệt merge.
