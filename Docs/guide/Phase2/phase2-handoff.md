@@ -10,7 +10,7 @@ Date: 2026-06-15
 - Career timeline: `Docs/guide/Phase2/timeline.md`, `Docs/guide/Phase2/timeline.detailed.md`, `Docs/guide/Phase2/timeline.json`
 - Learning section: `Docs/guide/Phase2/learning.en.md`
 - Contact section: `Docs/guide/Phase2/contact.en.md`
-- Unified bundle for dev: `Docs/guide/Phase2/phase2_content.json`
+- Unified bundle for dev: `Docs/guide/Phase2/phase2_content.json` — **Retired 2026-12-15 (portfolio v2):** file đã gỡ, nội dung chuyển vào `app/lib/*.ts`; bản gốc xem git history.
 - Asset checklist: `Docs/guide/Phase2/assets-checklist.md`
 - Task tracking: `Docs/guide/Phase2/task.md`
 
