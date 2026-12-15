@@ -1,58 +1,34 @@
-import Image from 'next/image';
-import { portfolioContent } from '../../lib/portfolio';
-import { profile } from '../../lib/cv';
-import avatar from '../../../Docs/assets/profile/avatar.png';
+import { hero } from '../../lib/home';
 import { DownloadIcon } from '../icons';
 import Button from '../ui/Button';
 import Container from '../ui/Container';
+import TitleBlock from './TitleBlock';
 
-// Hero: định vị + 1 CTA chính. Reveal một lần khi vào trang (CSS, không cần JS).
+// Hero v2 (L3 FR-2): định vị + một CTA chính bên trái, "title block" kiểu bản vẽ bên phải.
+// D7: chưa có ảnh chân dung thật nên không có ảnh; avatar cartoon đã gỡ.
 export default function Hero() {
-  const { hero } = portfolioContent;
-
   return (
-    <section aria-labelledby="hero-title" className="pb-14 pt-12 md:pb-20 md:pt-20 lg:pb-28 lg:pt-24">
+    <section aria-labelledby="hero-title" className="pb-14 pt-10 md:pb-20 md:pt-16 lg:pb-24 lg:pt-20">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-14">
           <div className="animate-reveal">
-            {profile.availability.open ? (
-              <p className="inline-flex items-center gap-2 rounded-none border border-line bg-surface px-3.5 py-1.5 text-caption text-muted">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
-                {profile.availability.label}
-              </p>
-            ) : null}
-            <p className="mt-6 font-mono text-caption uppercase tracking-[0.14em] text-accent">{hero.role_label}</p>
-            <h1 id="hero-title" className="mt-4 text-display">
+            <p className="font-mono text-caption uppercase tracking-[0.14em] text-accent">{hero.label}</p>
+            <h1 id="hero-title" className="mt-4 max-w-[20ch] text-display">
               {hero.headline}
             </h1>
-            <p className="mt-6 max-w-[56ch] text-body-l text-muted">{hero.subheadline}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button href={hero.ctas.primary.href} size="lg">
-                {hero.ctas.primary.label}
+            <p className="mt-6 max-w-[58ch] text-body-l text-muted">{hero.subheadline}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={hero.primaryCta.href} size="lg">
+                {hero.primaryCta.label}
               </Button>
-              <Button href={profile.resume} download variant="secondary" size="lg">
+              <Button href={hero.secondaryCta.href} download variant="secondary" size="lg">
                 <DownloadIcon size={18} />
-                {hero.ctas.secondary.label}
+                {hero.secondaryCta.label}
               </Button>
             </div>
-            <p className="mt-4 text-caption text-muted">{hero.microcopy}</p>
           </div>
-
-          <div className="mx-auto w-full max-w-[320px] animate-reveal lg:max-w-none" style={{ animationDelay: '80ms' }}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
-              <Image
-                src={avatar}
-                alt={hero.image.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 380px, 320px"
-                className="object-cover"
-              />
-            </div>
-            <p className="mt-4 text-body-s">
-              <span className="font-medium text-fg">{profile.name}</span>
-              <span className="text-muted"> · {hero.role_label}</span>
-            </p>
+          <div className="animate-reveal" style={{ animationDelay: '80ms' }}>
+            <TitleBlock />
           </div>
         </div>
       </Container>

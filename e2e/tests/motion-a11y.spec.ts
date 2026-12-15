@@ -66,7 +66,7 @@ test('AC-14 JS disabled: Home content fully visible (no reveal hiding), all sect
     });
     expect.soft(res.bad, `${r} hidden elements w/o JS`).toEqual([]);
     expect.soft(res.bg, `${r} dark via CSS w/o JS`).toBe('rgb(14, 26, 43)');
-    if (r === '/') for (const t of ['Fullstack Developer designing reliable systems at scale', 'Growing from front end', 'Work that runs in production', '223K+', '317K+', '270K+', '4+', 'Featured projects', 'What I work with', 'How I got here', 'What I am working on next', 'Get in touch', 'Download Resume'])
+    if (r === '/') for (const t of ['I build payment, identity and event systems that stay correct under load.', 'GMT+7', 'Remote · full-time', 'Measured in production', '0 errors', '1.3 s → 0.23 s', '260+', '3 → 1', '223K+', '317K+', 'Case studies', 'Campus event platform', 'How I work remotely', 'Async by default', 'Get in touch', 'Download Resume'])
       expect.soft(res.text, `Home (no JS) contains ${t}`).toContain(t);
     if (r === '/projects') for (const t of ['myU — Payments & checkout', 'Campus event platform', 'MyU ID — Identity', 'Ngôi Nhà Hùng Hậu — Internal HRM']) expect.soft(res.text, `/projects (no JS) ${t}`).toContain(t);
     await ctx.close();

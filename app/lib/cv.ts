@@ -4,8 +4,9 @@
 
 export const profile = {
   name: 'Le Hoang Thien',
-  title: 'Fullstack Developer',
-  yearsLabel: '4 yrs',
+  // v2 L3 CHG-label (2026-12-14): theo CV mới ("Full-stack", "4+ years"), thống nhất với Hero.
+  title: 'Full-stack Developer',
+  yearsLabel: '4+ yrs',
   summary:
     'Software Developer with 4 years of experience building and optimizing scalable web applications and cross-platform solutions. Strong expertise in JavaScript/TypeScript ecosystems, including React, Next.js, and Angular. Experienced in designing clean UI architectures, integrating RESTful APIs, and improving performance. A proactive team player with strong problem-solving skills and a continuous learning mindset.',
   email: 'lehollo09112000@gmail.com',
@@ -14,6 +15,8 @@ export const profile = {
   resume: '/resume/Le-Hoang-Thien-Fullstack-Developer.pdf',
   // BR-8: trạng thái availability do chủ site quyết định; đặt open=false để ẩn badge.
   availability: { open: true, label: 'Available for work' },
+  // D2 (v2): tín hiệu remote đã xác nhận. Không ghi giờ chồng lấp hay khu vực múi giờ (L3-BR-2).
+  remote: { location: 'Ho Chi Minh City, Vietnam', timezone: 'GMT+7', openTo: 'Remote · full-time' },
 } as const;
 
 export interface SkillGroup {

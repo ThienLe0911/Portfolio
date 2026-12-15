@@ -7,10 +7,10 @@ test('AC-5 Home section order, hero content, no emoji, no infinite animations', 
   const heads = await page.evaluate(() => Array.from(document.querySelectorAll('main h1, main h2, #content h1, #content h2')).map((h) => `${h.tagName}:${(h.textContent || '').trim()}`));
   console.log('Home headings:', JSON.stringify(heads));
   const idx = (re: RegExp) => heads.findIndex((h) => re.test(h));
-  const order = [/H1:/, /Growing from front end/, /Work that runs/, /Featured projects/, /What I work with/, /How I got here/, /What I am working on next/, /./];
-  const positions = [idx(/H1:/), idx(/Growing from front end/), idx(/Work that runs in production/), idx(/Featured projects/), idx(/What I work with/), idx(/How I got here/), idx(/working on next/)];
+  // v2 L3 (L3-BR-3): Home còn 5 khối — Hero > Proof > Case studies > How I work > Contact.
+  const positions = [idx(/H1:/), idx(/Measured in production/), idx(/H2:Case studies/), idx(/How I work remotely/), idx(/remote team/)];
   expect.soft(positions.every((p) => p >= 0), 'all sections found ' + positions).toBe(true);
-  expect.soft([...positions].sort((a, b) => a - b), 'order Hero>About>Metrics>Featured>Skills>Timeline>Learning').toEqual(positions);
+  expect.soft([...positions].sort((a, b) => a - b), 'order Hero>Proof>Case studies>How I work>Contact').toEqual(positions);
   // Contact CTA is last section before footer
   const ctaLast = await page.evaluate(() => { const s = Array.from(document.querySelectorAll('#content section, main section')); const last = s[s.length - 1]; return last ? (last.textContent || '').slice(0, 200) : null; });
   console.log('last section:', ctaLast);
@@ -20,10 +20,10 @@ test('AC-5 Home section order, hero content, no emoji, no infinite animations', 
     const vis = (sel: string) => Array.from(document.querySelectorAll(sel)).filter((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }).map((e) => (e.textContent || '').trim());
     return { h1: vis('h1'), links: vis('a'), role: document.body.innerText.slice(0, 500) };
   });
-  console.log('above fold h1/links:', JSON.stringify(fold.h1), JSON.stringify(fold.links.filter((l) => /Projects|Resume/.test(l))));
-  expect.soft(fold.h1.join()).toMatch(/Fullstack Developer/);
-  expect.soft(fold.links.some((l) => /View Projects/.test(l)), 'View Projects CTA above fold').toBe(true);
-  expect.soft(fold.role).toMatch(/Fullstack Developer/i);
+  console.log('above fold h1/links:', JSON.stringify(fold.h1), JSON.stringify(fold.links.filter((l) => /case studies|Resume/.test(l))));
+  expect.soft(fold.h1.join()).toMatch(/payment, identity and event systems/);
+  expect.soft(fold.links.some((l) => /View case studies/.test(l)), 'View case studies CTA above fold').toBe(true);
+  expect.soft(fold.role).toMatch(/Full-stack Developer/i);
   // hero image has alt
   const imgs = await page.evaluate(() => Array.from(document.images).map((i) => ({ src: i.currentSrc.slice(-40), alt: i.getAttribute('alt'), loaded: i.complete && i.naturalWidth > 0 })));
   console.log('imgs:', JSON.stringify(imgs));
@@ -63,7 +63,8 @@ test('AC-5 no emoji and no infinite/ticker animations on any route (also after s
 
 test('AC-6 role label consistency and positioning; legacy wording absent', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
-  const label = 'Fullstack Developer · 4 yrs';
+  // v2 L3 CHG-label (2026-12-14): nhãn vai trò theo CV mới, thống nhất toàn site.
+  const label = 'Full-stack Developer · 4+ yrs';
   for (const r of OK_ROUTES) {
     await go(page, r);
     const t = await page.evaluate(() => document.body.textContent || '');
@@ -71,16 +72,17 @@ test('AC-6 role label consistency and positioning; legacy wording absent', async
     if (['/', '/contact', '/projects', '/projects/myu', '/timeline'].includes(r)) {
       expect.soft(t, `${r} role label`).toContain(label);
     }
-    const count = (t.match(/Fullstack Developer · 4 yrs/gi) || []).length;
+    const count = (t.match(/Full-stack Developer · 4\+ yrs/gi) || []).length;
+    expect.soft(/Fullstack Developer|· 4 yrs/.test(t), `${r} old role label`).toBe(false);
     console.log(`${r}: "${label}" x${count}; footer: ${await page.locator('footer').first().innerText().then((x) => x.replace(/\n/g, ' | ').slice(0, 90))}`);
   }
   await go(page, '/');
   const h1 = await page.locator('h1').innerText();
   const eyebrow = await page.evaluate(() => (document.querySelector('h1')!.previousElementSibling?.textContent || '').trim());
   console.log('H1:', h1, '| eyebrow:', eyebrow);
-  expect.soft(h1).toMatch(/Fullstack Developer/);
-  expect.soft(h1).toMatch(/reliable systems at scale/i);
-  expect.soft(eyebrow.toLowerCase()).toContain('fullstack developer · 4 yrs');
+  // v2 L3-D2 (L3-BR-3): h1 định vị theo mảng sở hữu; vai trò nằm ở nhãn ngay trên h1.
+  expect.soft(h1).toBe('I build payment, identity and event systems that stay correct under load.');
+  expect.soft(eyebrow.toLowerCase()).toContain('full-stack developer · 4+ yrs');
   const title = await page.title();
   const desc = await page.locator('meta[name=description]').getAttribute('content');
   console.log('title:', title, '| description:', desc);
@@ -88,22 +90,21 @@ test('AC-6 role label consistency and positioning; legacy wording absent', async
   await ctx.close();
 });
 
-test('AC-8 exactly 4 metrics 223K+, 317K+, 270K+, 4+ and no revenue', async ({ browser }) => {
+test('AC-8 (v2 L3) proof: 4 engineering numbers + scale line 223K+ / 317K+, no 270K+, no revenue', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
   await go(page, '/');
   const m = await page.evaluate(() => {
-    const h = Array.from(document.querySelectorAll('h2')).find((x) => /Work that runs/.test(x.textContent || ''))!;
+    const h = Array.from(document.querySelectorAll('h2')).find((x) => /Measured in production/.test(x.textContent || ''))!;
     const sec = h.closest('section')!;
-    const nums = Array.from(sec.querySelectorAll('*')).filter((e) => e.children.length === 0 && /^[\d.,]+[KM]?\+?$/.test((e.textContent || '').trim())).map((e) => (e.textContent || '').trim());
-    const labels = Array.from(sec.querySelectorAll('li, dl > div, article')).map((e) => (e.textContent || '').trim().replace(/\s+/g, ' ')).slice(0, 8);
-    return { nums, labels, text: sec.innerText };
+    const nums = Array.from(sec.querySelectorAll('[data-proof-value]')).map((e) => (e.textContent || '').trim());
+    return { nums, scale: (sec.querySelector('[data-scale]')?.textContent || '').trim(), text: sec.innerText };
   });
-  console.log('metrics:', JSON.stringify(m.nums), JSON.stringify(m.labels));
-  expect.soft(m.nums).toEqual(['223K+', '317K+', '270K+', '4+']);
+  console.log('proof:', JSON.stringify(m.nums), m.scale);
+  expect.soft(m.nums).toEqual(['0 errors', '1.3 s → 0.23 s', '260+', '3 → 1']);
+  expect.soft(m.scale).toMatch(/223K\+.*317K\+/);
   expect.soft(/revenue|\$|VND|đồng|doanh thu/i.test(m.text), 'no revenue').toBe(false);
-  // old D3 values not present on Home
   const t = await page.evaluate(() => document.body.innerText);
-  expect.soft(/184,908|270,524/.test(t), 'old phase2 metrics on Home').toBe(false);
+  expect.soft(/184,908|270,524|270K\+/.test(t), 'old metrics on Home').toBe(false);
   await ctx.close();
 });
 
@@ -123,19 +124,10 @@ test('AC-7 no phone number in any route (text + raw HTML + tel: links)', async (
   await ctx.close();
 });
 
-test('AC-7 Skills (5 groups), Timeline entries, Education', async ({ browser }) => {
+// v2 L3: khối Skills rời Home (FR-1). Phần kiểm kỹ năng chuyển sang test của L4 (Experience);
+// L3 chỉ merge cùng/sau L4 (quyết định 2026-12-14) nên site không có lúc thiếu kỹ năng.
+test('AC-7 Timeline entries, Education', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, { w: 1440, h: 900 });
-  await go(page, '/');
-  const sk = await page.evaluate(() => {
-    const h = Array.from(document.querySelectorAll('h2')).find((x) => /What I work with/.test(x.textContent || ''))!;
-    const sec = h.closest('section')!;
-    const groups = Array.from(sec.querySelectorAll('h3, dt')).map((e) => (e.textContent || '').trim());
-    return { groups, text: (sec.textContent || '').replace(/\s+/g, ' ') };
-  });
-  console.log('skill groups:', JSON.stringify(sk.groups));
-  expect.soft(sk.groups.map((g) => g.toLowerCase())).toEqual(['backend', 'languages', 'frameworks & libraries', 'ui & styling', 'tools & platforms']);
-  for (const item of ['Redis', 'Node.js', 'Express', 'Sequelize', 'MySQL', 'SQL Server', 'JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3/SCSS', 'React 18/19 (Context API, Hooks)', 'Next.js', 'TanStack Query (React Query)', 'Tailwind CSS', 'Material UI', 'Shadcn/ui', 'Bootstrap', 'AWS (S3, Cloud Practitioner)', 'Docker', 'Socket.IO', 'GitHub', 'Postman'])
-    expect.soft(sk.text, `skill ${item}`).toContain(item);
   await go(page, '/timeline');
   const t = await page.evaluate(() => document.body.innerText);
   const norm = t.replace(/\s+/g, ' ');
