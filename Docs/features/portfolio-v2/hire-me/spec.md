@@ -1,6 +1,6 @@
 # Lát L5 — `hire-me`: trang Contact cho người tuyển remote và CV PDF mới
 
-- **Trạng thái:** CHỜ DUYỆT (2026-12-15). Chưa sửa code.
+- **Trạng thái:** ĐÃ DUYỆT (2026-12-15) theo đề xuất, gồm L5-D1…D6. Xem cuối mục "Quyết định".
 - **Spec mẹ:** [../spec.md](../spec.md). Lát này dẫn chiếu BR-1…BR-8 và D2, D5, D7, không chép lại.
 - **Phụ thuộc:** L1 `visual-shell` (đã ở `main`). Dữ liệu remote `profile.remote` có từ L3. Mục How I work (`/timeline#how-i-work`) có từ L4.
 - **Nhánh:** `feat/v2-hire-me`, tạo từ `main` (`e39a0ec`, đã có L1–L4). Merge riêng; rollback bằng revert merge.
@@ -131,6 +131,14 @@ Không có dịch vụ ngoài mới.
 | **L5-D4** | AC-6 kiểm nội dung PDF thế nào khi không được thêm dependency | **Kiểm trong bước validation** bằng công cụ đọc PDF có sẵn trên máy chạy (vd `pdftotext` hoặc `strings`), ghi kết quả vào validation.md. Test e2e chỉ kiểm 200, `application/pdf`, ≤ 1 MB và checksum khác file cũ. |
 | **L5-D5** | Hình thức hợp tác: chỉ "Remote · full-time" hay thêm "contract" | **Chỉ full-time** như D2 đã chốt. Nếu bạn nhận cả contract, tôi sửa một chỗ trong `profile.remote` và Home đổi theo. |
 | **L5-D6** | Copy FR-4 và FR-6 | Duyệt như đề xuất, hoặc sửa trực tiếp trong spec. |
+
+**Kết quả duyệt (2026-12-15):** user duyệt toàn bộ theo đề xuất.
+- **L5-D1:** làm trang Contact ngay; thay PDF là task riêng chờ file. L5 chỉ merge khi có PDF mới và AC-6 đạt.
+- **L5-D2:** giữ tên file `Le-Hoang-Thien-Fullstack-Developer.pdf`.
+- **L5-D3:** gỡ avatar cartoon ngay; ảnh thật làm riêng.
+- **L5-D4:** nội dung PDF kiểm trong validation bằng công cụ có sẵn; e2e kiểm 200, kiểu, kích thước, checksum.
+- **L5-D5:** chỉ "Remote · full-time".
+- **L5-D6:** copy FR-4, FR-6 như đề xuất.
 
 ## Phạm vi ảnh hưởng dự kiến
 
