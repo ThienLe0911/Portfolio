@@ -132,3 +132,9 @@ Mọi con số trên Home phải có một dòng ở bảng này (AC-4, BR-1). T
 - **AC-7:** bỏ phần Skills trên Home, phần Timeline và Education xanh. Cổng merge: L3 chỉ merge cùng hoặc sau L4 (tasks.md).
 - `npx tsc --noEmit`: sạch. **`npm run test:e2e` (cloud): 227 pass, 1 fail** (AC-12, cloud chặn linkedin.com). Build trong webServer thành công.
 - AC-12: chạy lại trên MacBook (xem mục dưới).
+
+### AC-12 trên MacBook — 2026-12-15
+- Worktree tạm `../portfolio-check` tại commit `52dbae1`, user duyệt sau khi xem id và hai bản diff. `npm ci` rồi `npx playwright test --config e2e/playwright.config.ts -g "AC-12"`: **1 passed**. PDF tải được từ Nav và Hero (Home), Nav và trang Contact; link LinkedIn mở tab mới tới đúng hồ sơ.
+- Worktree đã gỡ. Thư mục Portfolio của user (nhánh `feat/v2-visual-shell`) không bị đụng tới.
+- **Tổng hợp lát L3: 228/228 pass** (227 trên cloud + AC-12 trên MacBook). tsc sạch, build thành công, `/` 94,5 kB (baseline 99,9 kB).
+- **AC-1 → AC-9 đạt.** Lát xong, nhưng **chưa merge**: theo cổng merge (tasks.md), L3 vào `main` cùng hoặc sau L4.

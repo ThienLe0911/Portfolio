@@ -43,3 +43,4 @@
   - **AC-7 (Skills):** Home bỏ khối Skills theo FR-1, mà chưa trang nào khác hiện kỹ năng (L4 mới đưa sang Experience). Merge L3 trước L4 thì site không có mục kỹ năng.
   - **Quyết định AC-6 → CHG-label:** `profile.title` = "Full-stack Developer", `profile.yearsLabel` = "4+ yrs" theo CV mới; footer mọi trang, Contact (nhãn, mô tả meta, alt ảnh) đổi theo. AC-6 kiểm nhãn mới trên mọi route và không còn "Fullstack Developer" / "· 4 yrs" trong chữ hiển thị. Test đỏ trước, xanh sau khi sửa.
   - **Quyết định AC-7 → cổng merge:** L3 **không merge vào `main` trước L4**. L4 đưa kỹ năng lên Experience; khi đó merge L3 và L4 cùng đợt (L4 trước hoặc cùng lúc). Phần kiểm kỹ năng của AC-7 rời khỏi `content.spec.ts` và **L4 phải thêm lại** ở test của trang Experience (ghi vào tasks của L4). Phần Timeline và Education của AC-7 giữ nguyên.
+- **T5** xong 2026-12-15: AC-12 xanh trên MacBook tại `52dbae1`; tổng 228/228 (validation.md › AC-12 trên MacBook). Lát L3 chờ merge cùng L4.
