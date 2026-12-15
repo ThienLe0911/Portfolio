@@ -1,5 +1,4 @@
 // Dữ liệu trang Experience (/timeline), v2 L4: đọc từ cv.ts (CV mới), gắn tên case study và nhãn FIG.
-// Không còn đọc khối `timeline` của phase2_content.json.
 
 import { experience, type ExperienceEntry } from './cv';
 import { getCaseStudies } from './projects';

@@ -9,7 +9,7 @@ Bổ sung cho quy trình SPDD chung của chủ repo. Khi xung đột về đư�
 - Feature: `Docs/features/<tên>/` (nhỏ) hoặc `Docs/features/<tên>/<lát>/` (lớn, có spec mẹ).
 
 ## Stack
-Next.js 14 App Router · TypeScript · Tailwind CSS 3 · không có backend/DB. Dữ liệu nội dung: `app/lib/*.ts` và `Docs/guide/Phase2/phase2_content.json`, `Docs/guide/Phase3/phase3_case_studies.json`.
+Next.js 14 App Router · TypeScript · Tailwind CSS 3 · không có backend/DB. Dữ liệu nội dung: `app/lib/*.ts` (nguồn sự thật cho copy và dữ kiện CV) và `Docs/guide/Phase3/phase3_case_studies.json` (danh sách case study). Bundle JSON của Phase 2 đã gỡ (2026-12-15).
 
 ## Kiểm chứng (vòng tự kiểm chứng của SPDD)
 - Test end-to-end: **Playwright** trong `e2e/` — chạy `npm run test:e2e` (tự build và chạy `next start` ở cổng 3100; dùng server có sẵn bằng `E2E_BASE_URL`). Có axe-core cho a11y.
